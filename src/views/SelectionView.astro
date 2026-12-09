@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import QuoteForm from '@/components/QuoteForm.astro';
@@ -10,12 +11,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
-const collectionUrl = localizePath('/collection', locale);
+const collectionUrl = localizePath(ROUTES.collection, locale);
 ---
 
 <BaseLayout
   locale={locale}
-  currentPath="/ma-selection"
+  currentPath={ROUTES.mySelection}
   title={dict.nav.selection}
   description={dict.selection.intro}
   hideStickyBanner={true}
@@ -41,7 +42,7 @@ const collectionUrl = localizePath('/collection', locale);
         data-remove-label={dict.selection.remove}
         data-clear-label={dict.selection.clearAll}
         data-total-label={dict.selection.totalPieces}
-        data-product-base={localizePath('/produit/', locale)}
+        data-product-base={localizePath('/product/', locale)}
       >
         <div data-selection-rows></div>
       </div>

@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { getImage } from '@/lib/images';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
 import type { SampleProduct } from '@/data/sample-products';
 
@@ -14,7 +15,7 @@ const { product, locale } = Astro.props;
 const dict = getDict(locale);
 const name = tField(product.name, locale);
 const alt = tField(product.alt, locale);
-const href = localizePath(`/produit/${product.slug}`, locale);
+const href = localizePath(ROUTES.product(product.slug), locale);
 const defaultFinish = product.finishes[0] ? tField(product.finishes[0].label, locale) : '';
 const finishCount = product.finishes.length;
 const finishText =

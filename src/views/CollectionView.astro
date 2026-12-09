@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProductCard from '@/components/ProductCard.astro';
@@ -23,20 +24,20 @@ const activeCategory = activeCategorySlug
 
 const activeCategoryId = activeCategory ? activeCategory.data.id : 'all';
 
-const currentPath = activeCategorySlug ? `/collection/${activeCategorySlug}` : '/collection';
+const currentPath = activeCategorySlug ? ROUTES.category(activeCategorySlug) : ROUTES.collection;
 const pageTitle = activeCategory ? tField(activeCategory.data.title, locale) : dict.nav.collection;
 const headingHtml = activeCategory ? tField(activeCategory.data.title, locale) : dict.collection.title;
 const introText = activeCategory ? tField(activeCategory.data.description, locale) : dict.collection.intro;
 
 const finishFamilies = [
-  { id: 'or', label: { fr: 'Or', en: 'Gold', ar: 'ذهبي' } },
-  { id: 'velours', label: { fr: 'Velours', en: 'Velvet', ar: 'مخمل' } },
-  { id: 'bois', label: { fr: 'Bois', en: 'Wood', ar: 'خشب' } },
-  { id: 'lin', label: { fr: 'Lin & céramique', en: 'Linen & stone', ar: 'كتان وخزف' } },
-  { id: 'cristal', label: { fr: 'Cristal', en: 'Crystal', ar: 'كريستال' } },
-  { id: 'laiton', label: { fr: 'Laiton', en: 'Brass', ar: 'نحاس' } },
-  { id: 'cuir', label: { fr: 'Cuir', en: 'Leather', ar: 'جلد' } },
-  { id: 'rotin', label: { fr: 'Rotin', en: 'Rattan', ar: 'خيزران' } },
+  { id: 'gold', label: { en: 'Gold', fr: 'Or', ar: 'ذهبي' } },
+  { id: 'velvet', label: { en: 'Velvet', fr: 'Velours', ar: 'مخمل' } },
+  { id: 'wood', label: { en: 'Timber', fr: 'Bois', ar: 'خشب' } },
+  { id: 'linen', label: { en: 'Linen & stone', fr: 'Lin & céramique', ar: 'كتان وخزف' } },
+  { id: 'crystal', label: { en: 'Crystal', fr: 'Cristal', ar: 'كريستال' } },
+  { id: 'brass', label: { en: 'Brass', fr: 'Laiton', ar: 'نحاس' } },
+  { id: 'leather', label: { en: 'Leather', fr: 'Cuir', ar: 'جلد' } },
+  { id: 'rattan', label: { en: 'Rattan', fr: 'Rotin', ar: 'خيزران' } },
 ];
 ---
 
@@ -57,7 +58,6 @@ const finishFamilies = [
     data-label-single={dict.collection.resultCountSingle}
   >
     <div class="container">
-      <!-- Filter Rows with mouse drag & touch horizontal scroll -->
       <div class="filter-bar">
         <div class="filter-group">
           <span class="t-nav t-muted filter-label">{dict.collection.filterCategory}</span>
@@ -127,7 +127,6 @@ const finishFamilies = [
         </div>
       </div>
 
-      <!-- Product Grid: 4 desktop, 2 tablet, 2 phone -->
       <div class="catalogue-grid" data-catalogue-grid>
         {productsCol.map((p) => <ProductCard product={p.data} locale={locale} />)}
       </div>
@@ -140,12 +139,11 @@ const finishFamilies = [
         </button>
       </div>
 
-      <!-- Category Direct Links for SEO Crawlability -->
       <nav class="cat-seo-nav" aria-label={dict.collection.filterCategory}>
-        <a href={localizePath('/collection', locale)} class="t-nav">{dict.collection.allCategories}</a>
+        <a href={localizePath(ROUTES.collection, locale)} class="t-nav">{dict.collection.allCategories}</a>
         {
           categoriesCol.map((cat) => (
-            <a href={localizePath(`/collection/${cat.data.slug}`, locale)} class="t-nav">
+            <a href={localizePath(ROUTES.category(cat.data.slug), locale)} class="t-nav">
               {tField(cat.data.title, locale)}
             </a>
           ))
@@ -169,9 +167,9 @@ const finishFamilies = [
 
     const params = new URLSearchParams(window.location.search);
     const state = {
-      category: params.get('categorie') || root.dataset.initialCategory || 'all',
+      category: params.get('category') || params.get('categorie') || root.dataset.initialCategory || 'all',
       style: params.get('style') || 'all',
-      finish: params.get('finition') || 'all',
+      finish: params.get('finish') || params.get('finition') || 'all',
     };
 
     const apply = (pushUrl = false) => {
@@ -211,9 +209,9 @@ const finishFamilies = [
 
       if (pushUrl) {
         const nextParams = new URLSearchParams();
-        if (state.category !== 'all') nextParams.set('categorie', state.category);
+        if (state.category !== 'all') nextParams.set('category', state.category);
         if (state.style !== 'all') nextParams.set('style', state.style);
-        if (state.finish !== 'all') nextParams.set('finition', state.finish);
+        if (state.finish !== 'all') nextParams.set('finish', state.finish);
         const qs = nextParams.toString();
         const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
         window.history.replaceState({}, '', url);

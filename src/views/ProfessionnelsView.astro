@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict } from '@/i18n/utils';
 import { getImage } from '@/lib/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -15,16 +16,16 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 
 const proImgAlt = {
+  en: 'Organised Concorde Events warehouse ready for large-scale trade and corporate productions',
   fr: "Entrepôt structuré Concorde Events avec rangées de chaises et salons prêts pour l'événementiel professionnel",
-  en: 'Organised Concorde Events warehouse ready for large-scale professional events',
   ar: 'مستودع كونكورد إيفنتس المنظم لتغطية الفعاليات الكبرى للمحترفين',
 }[locale];
 ---
 
 <BaseLayout
   locale={locale}
-  currentPath="/professionnels"
-  title={dict.nav.professionnels}
+  currentPath={ROUTES.professionals}
+  title={dict.nav.professionals}
   description={dict.pro.intro}
   loadSplideCss={true}
 >

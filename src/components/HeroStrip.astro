@@ -76,7 +76,7 @@ const heroSlides = [
                 widths={[640, 1000, 1400, 1600]}
                 sizes="(max-width: 768px) 75vw, 75svh"
                 alt={slide.alt[locale]}
-                loading={i < 3 ? 'eager' : 'lazy'}
+                loading="eager"
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="hero-img"
               />

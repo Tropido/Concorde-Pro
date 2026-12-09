@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 
 interface Props {
@@ -8,8 +9,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
-const selectionUrl = localizePath('/ma-selection', locale);
-const collectionUrl = localizePath('/collection', locale);
+const selectionUrl = localizePath(ROUTES.mySelection, locale);
+const collectionUrl = localizePath(ROUTES.collection, locale);
 ---
 
 <div

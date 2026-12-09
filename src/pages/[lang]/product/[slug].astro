@@ -5,7 +5,7 @@ import ProductView from '@/views/ProductView.astro';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
-  const langs: Locale[] = ['en', 'ar'];
+  const langs: Locale[] = ['fr', 'ar'];
   return langs.flatMap((lang) =>
     products.map((entry) => ({
       params: { lang, slug: entry.data.slug },

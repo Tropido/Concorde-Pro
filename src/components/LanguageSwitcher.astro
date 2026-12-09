@@ -10,8 +10,8 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 
 const items: Array<{ code: Locale; label: string; aria: string }> = [
-  { code: 'fr', label: 'FR', aria: 'Français' },
   { code: 'en', label: 'EN', aria: 'English' },
+  { code: 'fr', label: 'FR', aria: 'Français' },
   { code: 'ar', label: 'ع', aria: 'العربية' },
 ];
 ---
@@ -43,7 +43,7 @@ const items: Array<{ code: Locale; label: string; aria: string }> = [
   }
 
   .lang-link {
-    opacity: 0.58;
+    opacity: 0.62;
     transition: opacity var(--dur-link) ease;
   }
 

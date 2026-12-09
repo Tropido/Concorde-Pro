@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE, type Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
 import type { SampleProduct } from '@/data/sample-products';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -30,7 +31,7 @@ const isDev = import.meta.env.DEV;
 const name = tField(product.name, locale);
 const desc = tField(product.description, locale);
 const alt = tField(product.alt, locale);
-const currentPath = `/produit/${product.slug}`;
+const currentPath = ROUTES.product(product.slug);
 
 const productJsonLd = {
   '@context': 'https://schema.org',
@@ -187,8 +188,8 @@ const productJsonLd = {
             {seenInProjects.map((proj) => {
               const target =
                 !proj.data.placeholder || isDev
-                  ? localizePath(`/realisations/${proj.data.slug}`, locale)
-                  : localizePath('/realisations', locale);
+                  ? localizePath(ROUTES.project(proj.data.slug), locale)
+                  : localizePath(ROUTES.ourWork, locale);
               return (
                 <a href={target} class="seen-row">
                   <span class="seen-title">{tField(proj.data.title, locale)}</span>

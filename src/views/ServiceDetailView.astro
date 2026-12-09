@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
 import { getImage } from '@/lib/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -111,8 +112,8 @@ const relatedProjects = projectsCol.slice(0, 3);
           relatedProjects.map((proj) => {
             const href =
               !proj.data.placeholder || isDev
-                ? localizePath(`/realisations/${proj.data.slug}`, locale)
-                : localizePath('/realisations', locale);
+                ? localizePath(ROUTES.project(proj.data.slug), locale)
+                : localizePath(ROUTES.ourWork, locale);
             return (
               <a href={href} class="svc-rel-card">
                 <div class="svc-rel-media img-frame img-zoom">

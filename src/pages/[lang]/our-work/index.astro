@@ -3,7 +3,7 @@ import type { Locale } from '@/config/site';
 import RealisationsView from '@/views/RealisationsView.astro';
 
 export function getStaticPaths() {
-  return [{ params: { lang: 'en' } }, { params: { lang: 'ar' } }];
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'ar' } }];
 }
 
 const { lang } = Astro.params as { lang: Locale };

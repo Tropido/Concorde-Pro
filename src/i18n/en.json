@@ -1,14 +1,14 @@
 {
   "meta": {
-    "siteTitle": "Concorde Events — Luxury Event Furniture Rental & Design in Tunisia",
-    "defaultDescription": "Curated event furniture hire and scenography in Tunisia for weddings, private receptions and corporate galas."
+    "siteTitle": "Concorde Events — Luxury Event Furniture Hire & Design · Tunisia & Qatar",
+    "defaultDescription": "Luxury event furniture hire and scenography in Tunisia and Qatar for weddings, private receptions, majlis gatherings and corporate galas."
   },
   "nav": {
     "collection": "Collection",
     "services": "Services",
-    "realisations": "Portfolio",
-    "professionnels": "Trade & Pros",
-    "apropos": "About",
+    "ourWork": "Our Work",
+    "professionals": "Professionals",
+    "about": "About",
     "faq": "FAQ",
     "contact": "Contact",
     "selection": "My Selection",
@@ -16,61 +16,70 @@
     "close": "Close"
   },
   "home": {
-    "heroKicker": "EVENT FURNITURE & SCENOGRAPHY IN TUNISIA",
-    "heroTitle": "Furniture hire <em>&amp; scenography</em> for <em>weddings, receptions</em> and corporate events",
+    "heroKicker": "EVENT FURNITURE & DESIGN · TUNISIA & QATAR",
+    "heroTitle": "Luxury event furniture <em>&amp; design</em>, from <em>Tunisia</em> to the world",
     "heroCta": "Explore the collection",
     "differentKicker": "OUR APPROACH",
     "differentTitle": "We do things <em>differently</em>",
-    "differentBody": "From the very first sketch to the last chair collected at dawn, Concorde Events partners on receptions across Tunisia with an interior-architecture eye. Every piece is maintained in our workshop, chosen for proportion and delivered by our own crew.",
-    "differentCta": "Learn more",
+    "differentBody": "From the first floor plan to the last chair collected at dawn, Concorde Events approaches every celebration with an interior architect's eye. Each piece is maintained in our workshops, chosen for quiet proportion and installed by our own crews across Tunisia and Qatar.",
+    "differentCta": "Our story",
+    "storyKicker": "OUR JOURNEY",
+    "storyTitle": "From <em>Tunisia</em> to the world",
+    "storyIntro": "Born dressing national celebrations across Tunisia, Concorde Events has grown into an international furniture and design house — now serving clients across Tunisia and Qatar.",
+    "storyCta": "Read our full story",
+    "whereKicker": "WHERE WE WORK",
+    "whereTitle": "Two studios, <em>one standard</em>",
+    "whereIntro": "Direct operations, curated local inventory and dedicated installation crews in both Tunis and Doha.",
+    "whereCtaTunisia": "Request a quote in Tunisia",
+    "whereCtaQatar": "Request a quote in Qatar",
     "highlightKicker": "SIGNATURE PIECE",
     "highlightTitle": "The olive velvet <em>Medallion</em> armchair",
-    "highlightBody": "Patina-finished Louis XVI frame with deep olive velvet upholstery: our signature piece pairs effortlessly with a raw timber imperial table or a contemporary evening lounge.",
+    "highlightBody": "Carved patina Louis XVI frame upholstered in deep olive velvet: our signature armchair pairs naturally with bare timber banquet tables or candlelit evening lounges.",
     "highlightCta": "View piece",
     "collectionTitle": "Our <em>collection</em>",
     "collectionCta": "View collection",
     "darkStatement": "Hiring rather than buying <em>means choosing</em> the exceptional for every occasion.",
-    "darkBody": "Without compromise on materials or logistics, gain access to a curated furniture and tableware collection designed to compose a singular setting — delivered, styled and collected with care.",
+    "darkBody": "Without compromise on material or execution, gain access to a curated collection of seating, tables, linen and lighting — delivered, styled and collected seamlessly.",
     "darkCta": "Start my selection",
     "servicesKicker": "EXPERTISE",
     "servicesTitle": "Our <em>services</em>",
     "servicesCta": "Explore service",
     "stylesTitle": "Styles <em>&amp; inspiration</em>",
     "stylesCta": "Explore this style",
-    "realisationsKicker": "PORTFOLIO",
-    "realisationsTitle": "Selected <em>work</em>",
-    "realisationsCta": "View all projects",
+    "ourWorkKicker": "PORTFOLIO",
+    "ourWorkTitle": "Our <em>work</em>",
+    "ourWorkCta": "View all work",
     "processKicker": "IN FOUR STEPS",
     "processTitle": "How <em>it works</em>",
     "processSteps": [
       {
         "num": "01",
-        "title": "Curate your pieces",
-        "body": "Browse the collection by category or aesthetic mood and build your shortlist freely."
+        "title": "Curate your shortlist",
+        "body": "Browse by category or aesthetic mood and add pieces to your selection without commitment."
       },
       {
         "num": "02",
         "title": "Receive your quote",
-        "body": "Within 24 to 48 business hours we verify stock availability and send a tailored proposal."
+        "body": "Within 24 to 48 business hours our Tunis or Doha team verifies availability and sends a clear proposal."
       },
       {
         "num": "03",
-        "title": "We deliver and install",
-        "body": "Our in-house teams transport and place every piece to your floor plan across Tunisia."
+        "title": "We deliver & install",
+        "body": "Our in-house crews transport, steam and position every piece to your floor plan."
       },
       {
         "num": "04",
         "title": "We collect everything",
-        "body": "Once your event concludes, we handle breakdown and full collection seamlessly."
+        "body": "Once the celebration concludes, we manage breakdown and collection discreetly."
       }
     ],
     "proKicker": "FOR PROFESSIONALS",
-    "proTitle": "A dependable partner for <em>wedding planners, hotels</em> and agencies",
-    "proBody": "Large-scale inventory, punctual installation, trained on-site crews and a single point of contact: we support event professionals on their most demanding productions.",
-    "proCta": "Become a partner",
+    "proTitle": "A dependable partner for <em>planners, five-star hotels</em> and agencies",
+    "proBody": "Large-scale inventory, punctual load-ins, bilingual on-site crews and a single point of contact across Tunisia and Qatar.",
+    "proCta": "Partner with us",
     "newsletterKicker": "EDITORIAL LETTER",
-    "newsletterTitle": "New arrivals <em>&amp; inspiration</em>",
-    "newsletterBody": "Receive seasonal additions to the collection and curated lookbooks, never spam.",
+    "newsletterTitle": "New arrivals <em>&amp; lookbooks</em>",
+    "newsletterBody": "Seasonal additions to our collection and quiet styling notes from Tunis and Doha.",
     "newsletterPlaceholder": "Your email address",
     "newsletterSubmit": "Subscribe",
     "newsletterSuccess": "Thank you. You are now subscribed.",
@@ -80,14 +89,14 @@
   "collection": {
     "kicker": "CATALOGUE",
     "title": "Our <em>collection</em>",
-    "intro": "Reception seating, lounge sofas, imperial tables, table linen, tableware and lighting. Add pieces that inspire you to request a bespoke quote.",
+    "intro": "Banquet seating, velvet lounges, solid timber tables, washed linen, tableware and lighting available across Tunisia and Qatar. Add pieces to request a tailored quote.",
     "allCategories": "All categories",
     "allStyles": "All styles",
     "allFinishes": "All finishes",
     "filterCategory": "Category",
     "filterStyle": "Style",
     "filterFinish": "Finish",
-    "resetFilters": "Reset",
+    "resetFilters": "Reset filters",
     "resultsCount": "pieces",
     "resultCountSingle": "piece",
     "variantsLabel": "finishes",
@@ -105,15 +114,15 @@
     "quantity": "Desired quantity",
     "addToSelection": "Add to my selection",
     "requestQuote": "Enquire about this piece",
-    "sampleNotice": "Sample catalogue item — final inventory photography is being prepared.",
+    "sampleNotice": "Sample catalogue piece — final studio photography is being prepared.",
     "pairsWith": "Pairs <em>with</em>",
     "seenIn": "Seen <em>in</em>",
-    "viewFullscreen": "View full screen"
+    "viewFullscreen": "Full screen"
   },
   "selection": {
     "kicker": "ENQUIRY",
     "title": "My <em>selection</em>",
-    "intro": "Adjust quantities and send us your shortlist. We quote every event individually according to dates, venue access and logistics.",
+    "intro": "Adjust quantities and send us your shortlist. We quote every event individually according to country, dates, venue access and logistics.",
     "emptyTitle": "Your selection is empty",
     "emptyBody": "Explore the collection to add chairs, tables, lounge sets or tableware.",
     "browseCta": "Browse collection",
@@ -124,9 +133,15 @@
     "bannerCta": "Enquire Now",
     "drawerTitle": "My Selection",
     "drawerCheckout": "Complete quote request",
-    "addedAnnouncement": "Piece added to your selection."
+    "addedAnnouncement": "Added to your selection."
   },
   "form": {
+    "country": "Country of the event",
+    "countries": {
+      "tunisia": "Tunisia",
+      "qatar": "Qatar",
+      "other": "Other (International)"
+    },
     "name": "Full name",
     "company": "Company / Agency",
     "role": "Role",
@@ -136,9 +151,9 @@
     "eventTypes": [
       "Wedding",
       "Henna night / Outia",
-      "Private reception",
-      "Corporate gala",
-      "Cocktail / Launch",
+      "Private reception / Majlis",
+      "Corporate gala / Summit",
+      "Cocktail / Brand launch",
       "Editorial shoot / Film",
       "Other"
     ],
@@ -147,28 +162,28 @@
     "guests": "Estimated guest count",
     "budget": "Estimated furniture budget",
     "budgets": [
-      "Under 5,000 TND",
-      "5,000 – 15,000 TND",
-      "15,000 – 35,000 TND",
-      "Over 35,000 TND",
+      "Under $3,000 / 10,000 TND",
+      "$3,000 – $10,000",
+      "$10,000 – $25,000",
+      "Over $25,000",
       "To be defined together"
     ],
-    "message": "Your project, mood or venue access notes",
+    "message": "Tell us about your event, aesthetic direction or venue access",
     "selectedPieces": "Pieces included in your enquiry",
     "submit": "Send quote request",
     "whatsappFallback": "Send via WhatsApp",
     "submitting": "Sending…",
-    "successTitle": "Enquiry sent",
-    "successBody": "Thank you. Our team will respond within 24 to 48 business hours. You may also message us directly on WhatsApp.",
-    "fallbackNotice": "Direct form endpoint is not yet configured. Your enquiry has been prepared for immediate delivery via WhatsApp or email."
+    "successTitle": "Enquiry received",
+    "successBody": "Thank you. Our team will respond within 24 to 48 business hours. You may also reach the local office directly on WhatsApp.",
+    "fallbackNotice": "Direct form submission is not yet connected. Your enquiry is ready to send immediately via WhatsApp or email to the appropriate office."
   },
-  "realisations": {
+  "ourWork": {
     "kicker": "PORTFOLIO",
-    "title": "Selected <em>work</em>",
-    "intro": "Olive grove weddings, Mediterranean coastal receptions, henna nights and corporate galas across Tunisia.",
-    "placeholderBanner": "Placeholder case studies visible in development builds only — to be replaced with real photographs of Concorde Events' own events.",
+    "title": "Our <em>work</em>",
+    "intro": "Weddings beneath olive trees, coastal receptions, desert majlis lounges and grand corporate galas across Tunisia and Qatar.",
+    "placeholderBanner": "Development-only preview projects — to be replaced with genuine photographs of Concorde Events productions.",
     "comingSoonTitle": "Portfolio being <em>curated</em>",
-    "comingSoonBody": "We publish exclusively genuine photographs of our own events. Our documented case studies will be published shortly. In the meantime, request our private lookbook when enquiring.",
+    "comingSoonBody": "We publish exclusively genuine photographs of our own productions. Documented case studies from Tunisia and Qatar will be released shortly — request our private lookbook in the meantime.",
     "comingSoonCta": "Request our lookbook",
     "factsType": "Event type",
     "factsPlace": "Location",
@@ -180,38 +195,38 @@
   "services": {
     "kicker": "EXPERTISE",
     "title": "Our <em>services</em>",
-    "intro": "From dry hire to full event scenography, calm and precise support at every stage of your reception.",
+    "intro": "From curated dry hire to complete scenography, calm and exacting support across Tunisia and Qatar.",
     "includedTitle": "What is <em>included</em>",
     "processTitle": "How it works",
-    "relatedTitle": "Related <em>projects</em>",
+    "relatedTitle": "Related <em>inspiration</em>",
     "ctaTitle": "Planning an event requiring this service?",
     "ctaButton": "Request a quote"
   },
   "pro": {
     "kicker": "TRADE PARTNERS",
     "title": "For <em>professionals</em>",
-    "intro": "Wedding planners, hotels, estates, event agencies and corporate teams: dedicated trade support and logistics calibrated for large-scale productions.",
+    "intro": "Wedding planners, five-star hotels, private estates, agencies and corporate teams across Tunisia and Qatar: dedicated trade support calibrated for demanding productions.",
     "benefitsTitle": "Why professionals work <em>with Concorde</em>",
     "benefits": [
       {
         "num": "01",
         "title": "Large-scale inventory",
-        "body": "Consistent stock for gala dinners, weddings from 100 to 800 guests and institutional events."
+        "body": "Consistent stock for gala dinners, weddings from 100 to 800 guests and institutional summits."
       },
       {
         "num": "02",
         "title": "Reliable logistics",
-        "body": "In-house fleet, exact delivery windows and installation crews experienced in premier venues."
+        "body": "In-house fleets, exact load-in windows and crews experienced in premier hotels and estates."
       },
       {
         "num": "03",
-        "title": "Dedicated account lead",
-        "body": "One project manager from technical site survey through late-night or next-morning strike."
+        "title": "Single point of contact",
+        "body": "One dedicated account lead from technical site walk-through to late-night strike."
       },
       {
         "num": "04",
-        "title": "Showroom visits & swatches",
-        "body": "Private appointments with your clients, textile swatches and table mock-ups on request."
+        "title": "Showroom & swatches",
+        "body": "Private client appointments, tactile textile swatches and table mock-ups on request."
       }
     ],
     "howTitle": "How the partnership <em>works</em>",
@@ -219,58 +234,62 @@
   },
   "about": {
     "kicker": "THE HOUSE",
-    "title": "About <em>us</em>",
-    "intro": "Concorde Events was founded on a simple conviction: furniture sets the tone, pace and poise of an event.",
-    "storyTitle": "A Tunisian event <em>furniture house</em>",
-    "storyBody": "Based in Tunis and operating nationwide — from Gammarth to Hammamet, Sousse to Tozeur — our house combines a curated collection, an in-house maintenance and upholstery workshop, and dedicated logistics teams.",
+    "title": "About <em>Concorde Events</em>",
+    "intro": "Founded in Tunisia and now operating in both Tunisia and Qatar, Concorde Events brings calm architectural craft to weddings, private receptions and international productions.",
+    "storyTitle": "From <em>Tunisia</em> to international stages",
+    "storyBody": "What began as a curated furniture house dressing national weddings and receptions across Tunisia steadily grew through invitations from planners, luxury hotels and brands abroad — culminating in our studio and operations in Doha, Qatar.",
+    "trustKicker": "INTERNATIONAL STANDARDS",
+    "trustTitle": "Why international clients <em>trust us</em>",
+    "trustBody": "International planners, hotels and hosts work with Concorde Events for three quiet reasons: consistent material quality maintained in our own workshops, owned inventory installed by our own trained crews rather than ad-hoc subcontractors, and fluid multilingual service in English, French and Arabic across Tunis and Doha.",
     "valuesTitle": "Our <em>standards</em>",
     "values": [
       {
         "title": "Honest materials",
-        "body": "Deep velvets, washed linen, solid timber, aged brass: we reject disposable banquet looks in favour of pieces that hold the light."
+        "body": "Deep velvets, heavyweight washed linen, solid timber and aged brass chosen to hold daylight and candlelight alike."
       },
       {
-        "title": "Workshop care",
-        "body": "Every chair, table and textile is inspected, cleaned and prepared in our warehouse before and after every hire."
+        "title": "Workshop discipline",
+        "body": "Every chair, table and textile is inspected, cleaned and prepared in our own warehouses before and after every event."
       },
       {
         "title": "Calm execution",
-        "body": "Quiet, punctual and meticulous setups so hosts and planners stay completely at ease."
+        "body": "Quiet, punctual, well-briefed setups so hosts and event producers stay completely at ease."
       }
     ],
     "workshopTitle": "Warehouse <em>&amp; workshop</em>",
-    "workshopBody": "Our organised warehouse and finishing workshop allow us to prepare simultaneous productions while inspecting every piece individually."
+    "workshopBody": "Our organised warehouses and in-house finishing workshop enable us to prepare simultaneous productions while inspecting every piece individually."
   },
   "faq": {
     "kicker": "PRACTICAL INFORMATION",
     "title": "Frequently asked <em>questions</em>",
-    "intro": "Delivery regions, booking lead times, installation, customisation and hire terms in Tunisia.",
+    "intro": "Delivery across Tunisia and Qatar, booking lead times, installation, customisation and hire terms.",
     "contactPrompt": "Have a specific question about your venue or event dates?",
     "contactCta": "Get in touch"
   },
   "contact": {
     "kicker": "GET IN TOUCH",
     "title": "Let's talk about <em>your event</em>",
-    "intro": "Share your dates, venue and vision. Our team responds within 24 to 48 business hours.",
-    "detailsTitle": "Contact details",
+    "intro": "Select the country of your event and share your dates, venue and vision. Our Tunis or Doha team responds within 24 to 48 business hours.",
+    "detailsTitle": "Our offices",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
-    "addressLabel": "Showroom & warehouse",
-    "hoursLabel": "Opening hours",
+    "addressLabel": "Address",
+    "hoursLabel": "Hours",
     "mapLink": "Open in Google Maps",
-    "whatsappDirect": "Message on WhatsApp"
+    "whatsappDirect": "WhatsApp"
   },
   "legal": {
     "mentionsTitle": "Legal <em>notice</em>",
     "privacyTitle": "Privacy <em>policy</em>",
-    "cookieText": "We only use essential storage to remember your quote selection. Would you like to accept anonymous analytics cookies?",
+    "cookieText": "We use essential browser storage solely to remember your quote selection. May we enable anonymous analytics?",
     "cookieAccept": "Accept",
     "cookieRefuse": "Decline"
   },
   "footer": {
     "navigation": "Navigation",
     "explore": "Explore",
-    "contact": "Contact",
+    "tunisiaOffice": "Tunisia",
+    "qatarOffice": "Qatar",
     "follow": "Follow",
     "mentions": "Legal notice",
     "privacy": "Privacy policy",

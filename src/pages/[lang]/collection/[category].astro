@@ -5,15 +5,15 @@ import CollectionView from '@/views/CollectionView.astro';
 
 export async function getStaticPaths() {
   const categories = await getCollection('categories');
-  const langs: Locale[] = ['en', 'ar'];
+  const langs: Locale[] = ['fr', 'ar'];
   return langs.flatMap((lang) =>
     categories.map((cat) => ({
-      params: { lang, categorie: cat.data.slug },
+      params: { lang, category: cat.data.slug },
     }))
   );
 }
 
-const { lang, categorie } = Astro.params as { lang: Locale; categorie: string };
+const { lang, category } = Astro.params as { lang: Locale; category: string };
 ---
 
-<CollectionView locale={lang} activeCategorySlug={categorie} />
+<CollectionView locale={lang} activeCategorySlug={category} />

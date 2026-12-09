@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { getImage } from '@/lib/images';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
 
 export interface ServiceRow {
@@ -33,7 +34,7 @@ const dict = getDict(locale);
     <div class="services-list" data-reveal>
       {
         services.map((svc) => (
-          <a href={localizePath(`/services/${svc.slug}`, locale)} class="service-row">
+          <a href={localizePath(ROUTES.service(svc.slug), locale)} class="service-row">
             <div class="service-row__num t-nav t-muted">{svc.number}</div>
             <div class="service-row__main">
               <h3 class="t-h2 service-row__title">{tField(svc.title, locale)}</h3>

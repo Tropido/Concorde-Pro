@@ -1,14 +1,14 @@
 {
   "meta": {
-    "siteTitle": "Concorde Events — Location de mobilier & scénographie en Tunisie",
-    "defaultDescription": "Location de mobilier d'exception et scénographie d'événements en Tunisie pour mariages, réceptions privées et galas d'entreprise."
+    "siteTitle": "Concorde Events — Location de mobilier & scénographie · Tunisie & Qatar",
+    "defaultDescription": "Location de mobilier d'exception et scénographie d'événements en Tunisie et au Qatar pour mariages, réceptions privées, majlis et galas d'entreprise."
   },
   "nav": {
     "collection": "Collection",
     "services": "Services",
-    "realisations": "Réalisations",
-    "professionnels": "Professionnels",
-    "apropos": "À propos",
+    "ourWork": "Réalisations",
+    "professionals": "Professionnels",
+    "about": "À propos",
     "faq": "FAQ",
     "contact": "Contact",
     "selection": "Ma sélection",
@@ -16,13 +16,22 @@
     "close": "Fermer"
   },
   "home": {
-    "heroKicker": "MOBILIER & SCÉNOGRAPHIE D'ÉVÉNEMENTS EN TUNISIE",
-    "heroTitle": "Location de mobilier <em>&amp; scénographie</em> pour <em>mariages, réceptions</em> et événements d'entreprise",
+    "heroKicker": "MOBILIER & SCÉNOGRAPHIE · TUNISIE & QATAR",
+    "heroTitle": "Mobilier d'événement <em>&amp; scénographie</em>, de la <em>Tunisie</em> à l'international",
     "heroCta": "Découvrir la collection",
     "differentKicker": "NOTRE APPROCHE",
     "differentTitle": "Nous faisons les choses <em>autrement</em>",
-    "differentBody": "De la première esquisse jusqu'à la dernière chaise reprise au petit matin, Concorde Events accompagne vos réceptions en Tunisie avec une exigence d'architecture intérieure. Chaque pièce est entretenue dans notre atelier, choisie pour sa justesse de proportion et livrée par nos propres équipes.",
-    "differentCta": "En savoir plus",
+    "differentBody": "De la première esquisse jusqu'à la dernière chaise reprise au petit matin, Concorde Events accompagne vos réceptions en Tunisie et au Qatar avec une exigence d'architecture intérieure. Chaque pièce est entretenue dans nos ateliers et installée par nos propres équipes.",
+    "differentCta": "Notre histoire",
+    "storyKicker": "NOTRE PARCOURS",
+    "storyTitle": "De la <em>Tunisie</em> au monde",
+    "storyIntro": "Née en habillant les plus beaux événements nationaux en Tunisie, Concorde Events a grandi jusqu'aux productions internationales — et opère aujourd'hui en Tunisie et au Qatar.",
+    "storyCta": "Lire toute notre histoire",
+    "whereKicker": "OÙ NOUS INTERVENONS",
+    "whereTitle": "Deux implantations, <em>une même exigence</em>",
+    "whereIntro": "Équipes intégrées, stocks dédiés et logistique maîtrisée à Tunis comme à Doha.",
+    "whereCtaTunisia": "Demander un devis en Tunisie",
+    "whereCtaQatar": "Demander un devis au Qatar",
     "highlightKicker": "PIÈCE SIGNATURE",
     "highlightTitle": "Le fauteuil <em>Médaillon</em> velours olive",
     "highlightBody": "Silhouette Louis XVI patinée, assise généreuse en velours olive profond : notre pièce emblématique dialogue aussi bien avec une table impériale en bois brut qu'avec un salon de réception contemporain.",
@@ -30,16 +39,16 @@
     "collectionTitle": "Notre <em>collection</em>",
     "collectionCta": "Voir la collection",
     "darkStatement": "Louer plutôt qu'acheter, <em>c'est choisir</em> l'exceptionnel à chaque événement.",
-    "darkBody": "Sans compromis sur les matières ni sur la logistique, vous accédez à une collection de mobilier et d'art de la table pensée pour composer un décor unique, livré, installé et repris avec soin.",
+    "darkBody": "Sans compromis sur les matières ni sur la logistique, accédez à une collection de mobilier et d'art de la table pensée pour composer un décor unique, livré, installé et repris avec soin.",
     "darkCta": "Commencer ma sélection",
     "servicesKicker": "SAVOIR-FAIRE",
     "servicesTitle": "Nos <em>services</em>",
     "servicesCta": "Explorer le service",
     "stylesTitle": "Styles <em>&amp; inspiration</em>",
     "stylesCta": "Explorer ce style",
-    "realisationsKicker": "PORTFOLIO",
-    "realisationsTitle": "Nos <em>réalisations</em>",
-    "realisationsCta": "Voir toutes les réalisations",
+    "ourWorkKicker": "PORTFOLIO",
+    "ourWorkTitle": "Nos <em>réalisations</em>",
+    "ourWorkCta": "Voir toutes les réalisations",
     "processKicker": "EN QUATRE ÉTAPES",
     "processTitle": "Comment <em>ça marche</em>",
     "processSteps": [
@@ -51,26 +60,26 @@
       {
         "num": "02",
         "title": "Recevez votre devis",
-        "body": "Sous 24 à 48 h ouvrées, nous vérifions les disponibilités et vous envoyons une proposition détaillée."
+        "body": "Sous 24 à 48 h ouvrées, nos équipes de Tunis ou Doha vérifient les disponibilités et vous transmettent une proposition détaillée."
       },
       {
         "num": "03",
         "title": "Nous livrons et installons",
-        "body": "Nos équipes acheminent et mettent en place chaque pièce selon votre plan de salle, partout en Tunisie."
+        "body": "Nos équipes acheminent et mettent en place chaque pièce selon votre plan de salle."
       },
       {
         "num": "04",
         "title": "Nous reprenons tout",
-        "body": "À l'issue de l'événement, nous assurons le démontage et la reprise complète, sans contrainte pour vous."
+        "body": "À l'issue de l'événement, nous assurons le démontage et la reprise complète, sans contrainte."
       }
     ],
     "proKicker": "ESPACE PROFESSIONNELS",
     "proTitle": "Un partenaire fiable pour <em>wedding planners, hôtels</em> et agences",
-    "proBody": "Capacité grand volume, ponctualité de mise en place, équipe dédiée sur site et interlocuteur unique : nous accompagnons les professionnels de l'événementiel sur leurs productions les plus exigeantes.",
+    "proBody": "Capacité grand volume, ponctualité de mise en place, équipes bilingues sur site et interlocuteur unique en Tunisie et au Qatar.",
     "proCta": "Devenir partenaire",
     "newsletterKicker": "LETTRE ÉDITORIALE",
     "newsletterTitle": "Nouvelles pièces <em>&amp; inspirations</em>",
-    "newsletterBody": "Recevez nos arrivages saisonniers et nos cahiers d'inspiration, sans fréquence excessive.",
+    "newsletterBody": "Recevez nos arrivages saisonniers et nos cahiers d'inspiration de Tunis et Doha.",
     "newsletterPlaceholder": "Votre adresse e-mail",
     "newsletterSubmit": "S'inscrire",
     "newsletterSuccess": "Merci. Votre inscription a bien été enregistrée.",
@@ -80,7 +89,7 @@
   "collection": {
     "kicker": "CATALOGUE",
     "title": "Notre <em>collection</em>",
-    "intro": "Mobilier de réception, salons, tables impériales, linge, art de la table et luminaires. Sélectionnez les pièces qui vous inspirent pour recevoir un devis sur mesure.",
+    "intro": "Assises, salons en velours, tables impériales, linge, art de la table et luminaires disponibles en Tunisie et au Qatar. Ajoutez vos pièces pour recevoir un devis sur mesure.",
     "allCategories": "Toutes les catégories",
     "allStyles": "Tous les styles",
     "allFinishes": "Toutes les finitions",
@@ -105,15 +114,15 @@
     "quantity": "Quantité souhaitée",
     "addToSelection": "Ajouter à ma sélection",
     "requestQuote": "Demander un devis pour cette pièce",
-    "sampleNotice": "Pièce de démonstration — catalogue définitif en cours de mise en ligne.",
+    "sampleNotice": "Pièce de démonstration — photographies studio définitives en cours de préparation.",
     "pairsWith": "Se marie <em>avec</em>",
     "seenIn": "Vu <em>dans</em>",
-    "viewFullscreen": "Voir en plein écran"
+    "viewFullscreen": "Plein écran"
   },
   "selection": {
     "kicker": "DEMANDE DE DEVIS",
     "title": "Ma <em>sélection</em>",
-    "intro": "Ajustez vos quantités puis transmettez-nous votre liste. Sans tarif affiché en ligne, chaque devis est établi sur mesure selon vos dates, votre lieu et la logistique.",
+    "intro": "Ajustez vos quantités puis transmettez-nous votre liste. Chaque devis est établi sur mesure selon le pays, vos dates, votre lieu et la logistique.",
     "emptyTitle": "Votre sélection est vide",
     "emptyBody": "Parcourez la collection pour ajouter des assises, tables, salons ou pièces d'art de la table.",
     "browseCta": "Parcourir la collection",
@@ -127,6 +136,12 @@
     "addedAnnouncement": "Pièce ajoutée à votre sélection."
   },
   "form": {
+    "country": "Pays de l'événement",
+    "countries": {
+      "tunisia": "Tunisie",
+      "qatar": "Qatar",
+      "other": "Autre (International)"
+    },
     "name": "Nom complet",
     "company": "Société / Agence",
     "role": "Fonction",
@@ -136,8 +151,8 @@
     "eventTypes": [
       "Mariage",
       "Nuit de henné / Outia",
-      "Réception privée",
-      "Gala d'entreprise",
+      "Réception privée / Majlis",
+      "Gala d'entreprise / Sommet",
       "Cocktail / Lancement",
       "Shooting / Production",
       "Autre"
@@ -147,10 +162,10 @@
     "guests": "Nombre d'invités estimé",
     "budget": "Enveloppe mobilier estimée",
     "budgets": [
-      "Moins de 5 000 TND",
-      "5 000 – 15 000 TND",
-      "15 000 – 35 000 TND",
-      "Plus de 35 000 TND",
+      "Moins de 10 000 TND / 3 000 $",
+      "3 000 – 10 000 $",
+      "10 000 – 25 000 $",
+      "Plus de 25 000 $",
       "À définir ensemble"
     ],
     "message": "Votre projet, vos inspirations ou contraintes d'accès",
@@ -159,16 +174,16 @@
     "whatsappFallback": "Envoyer via WhatsApp",
     "submitting": "Envoi en cours…",
     "successTitle": "Demande transmise",
-    "successBody": "Merci. Notre équipe revient vers vous sous 24 à 48 h ouvrées. Vous pouvez également nous écrire directement sur WhatsApp.",
-    "fallbackNotice": "Le formulaire direct n'est pas encore raccordé à un serveur. Votre message a été préparé pour un envoi immédiat via WhatsApp ou par e-mail."
+    "successBody": "Merci. Notre équipe revient vers vous sous 24 à 48 h ouvrées. Vous pouvez aussi écrire directement au bureau concerné sur WhatsApp.",
+    "fallbackNotice": "Le formulaire direct n'est pas encore raccordé. Votre message est prêt à être envoyé immédiatement par WhatsApp ou par e-mail au bureau concerné."
   },
-  "realisations": {
+  "ourWork": {
     "kicker": "PORTFOLIO",
     "title": "Nos <em>réalisations</em>",
-    "intro": "Mariages sous les oliviers, réceptions en bord de mer, nuits de henné et galas d'entreprise à travers la Tunisie.",
+    "intro": "Mariages sous les oliviers, réceptions en bord de mer, majlis dans le désert et galas d'entreprise en Tunisie et au Qatar.",
     "placeholderBanner": "Projets de démonstration affichés en environnement de développement uniquement — à remplacer par les photographies réelles des événements Concorde Events.",
     "comingSoonTitle": "Portfolio en cours de <em>publication</em>",
-    "comingSoonBody": "Nous publions exclusivement des photographies réelles de nos propres événements. Notre sélection de réalisations sera mise en ligne très prochainement. D'ici là, demandez notre dossier de références lors de votre prise de contact.",
+    "comingSoonBody": "Nous publions exclusivement des photographies réelles de nos propres événements. Notre sélection de réalisations en Tunisie et au Qatar sera mise en ligne très prochainement.",
     "comingSoonCta": "Demander notre dossier",
     "factsType": "Type",
     "factsPlace": "Lieu",
@@ -180,38 +195,38 @@
   "services": {
     "kicker": "ACCOMPAGNEMENT",
     "title": "Nos <em>services</em>",
-    "intro": "De la location sèche à la direction scénographique complète, un accompagnement précis à chaque étape de votre réception.",
+    "intro": "De la location sèche à la scénographie complète, un accompagnement précis en Tunisie et au Qatar.",
     "includedTitle": "Ce qui est <em>inclus</em>",
     "processTitle": "Déroulement",
-    "relatedTitle": "Réalisations <em>associées</em>",
+    "relatedTitle": "Inspirations <em>associées</em>",
     "ctaTitle": "Un projet nécessitant ce service ?",
     "ctaButton": "Demander un devis"
   },
   "pro": {
     "kicker": "PARTENAIRES",
     "title": "Espace <em>professionnels</em>",
-    "intro": "Wedding planners, hôtels, domaines, agences événementielles et entreprises : bénéficiez de conditions dédiées et d'une logistique calibrée pour les grands formats.",
+    "intro": "Wedding planners, hôtels cinq étoiles, domaines, agences et entreprises en Tunisie et au Qatar : une logistique calibrée pour les grands formats.",
     "benefitsTitle": "Pourquoi travailler <em>avec Concorde</em>",
     "benefits": [
       {
         "num": "01",
         "title": "Capacité grand volume",
-        "body": "Stocks cohérents pour dîners de gala, mariages de 100 à 800 convives et réceptions institutionnelles."
+        "body": "Stocks cohérents pour dîners de gala, mariages de 100 à 800 convives et sommets institutionnels."
       },
       {
         "num": "02",
         "title": "Fiabilité logistique",
-        "body": "Flotte interne, créneaux respectés à la minute et équipes de montage habituées aux lieux d'exception."
+        "body": "Flottes internes, créneaux respectés à la minute et équipes habituées aux lieux d'exception."
       },
       {
         "num": "03",
         "title": "Interlocuteur unique",
-        "body": "Un chargé de projet dédié du repérage technique sur place jusqu'à la reprise nocturne ou matinale."
+        "body": "Un chargé de projet dédié du repérage technique jusqu'à la reprise nocturne ou matinale."
       },
       {
         "num": "04",
-        "title": "Visites showroom & échantillons",
-        "body": "Présentation sur rendez-vous avec vos clients, prêt d'échantillons textiles et maquettes de table."
+        "title": "Showroom & échantillons",
+        "body": "Présentation sur rendez-vous avec vos clients, échantillons textiles et maquettes de table."
       }
     ],
     "howTitle": "Comment fonctionne <em>le partenariat</em>",
@@ -219,58 +234,62 @@
   },
   "about": {
     "kicker": "LA MAISON",
-    "title": "À <em>propos</em>",
-    "intro": "Concorde Events est née d'une conviction simple : le mobilier donne le ton, le rythme et la tenue d'un événement.",
-    "storyTitle": "Une maison tunisienne <em>de mobilier d'événement</em>",
-    "storyBody": "Basée à Tunis et active dans toute la Tunisie — de Gammarth à Hammamet, de Sousse à Tozeur — notre maison réunit une collection sélectionnée avec soin, un atelier d'entretien et de tapisserie, et des équipes logistiques intégrées.",
+    "title": "À propos de <em>Concorde Events</em>",
+    "intro": "Née en Tunisie et aujourd'hui présente en Tunisie et au Qatar, Concorde Events apporte une écriture d'architecture intérieure aux mariages, réceptions et productions internationales.",
+    "storyTitle": "De la <em>Tunisie</em> aux scènes internationales",
+    "storyBody": "Ce qui a commencé comme une maison de mobilier habillant les mariages et réceptions nationales en Tunisie a grandi au fil des invitations d'hôtels, de wedding planners et d'agences internationales — jusqu'à notre implantation à Doha, au Qatar.",
+    "trustKicker": "EXIGENCE INTERNATIONALE",
+    "trustTitle": "Pourquoi les clients internationaux <em>nous font confiance</em>",
+    "trustBody": "Les organisateurs, hôtels et hôtes internationaux choisissent Concorde Events pour trois raisons concrètes : une constance de qualité entretenue dans nos propres ateliers, un stock en propre installé par nos équipes formées sans sous-traitance improvisée, et un accompagnement fluide en anglais, français et arabe entre Tunis et Doha.",
     "valuesTitle": "Nos <em>exigences</em>",
     "values": [
       {
         "title": "Justesse des matières",
-        "body": "Velours profonds, lin lavé, bois massif, laiton patiné : nous refusons l'aspect jetable au profit de pièces qui tiennent la lumière."
+        "body": "Velours profonds, lin lavé, bois massif et laiton patiné choisis pour tenir la lumière du jour comme celle des bougies."
       },
       {
         "title": "Soin d'atelier",
-        "body": "Chaque chaise, table et textile est inspecté, nettoyé et préparé dans notre entrepôt avant et après chaque sortie."
+        "body": "Chaque chaise, table et textile est inspecté, nettoyé et préparé dans nos entrepôts avant et après chaque sortie."
       },
       {
         "title": "Calme sur le terrain",
-        "body": "Des installations silencieuses, précises et ponctuelles pour que les hôtes et organisateurs restent sereins."
+        "body": "Des installations silencieuses, précises et ponctuelles pour que les hôtes et producteurs restent sereins."
       }
     ],
     "workshopTitle": "L'entrepôt <em>&amp; l'atelier</em>",
-    "workshopBody": "Notre entrepôt organisé par familles de pièces et notre atelier de finition permettent de préparer des événements simultanés tout en assurant un contrôle qualité pièce par pièce."
+    "workshopBody": "Nos entrepôts organisés et notre atelier de finition permettent de préparer des productions simultanées avec un contrôle pièce par pièce."
   },
   "faq": {
     "kicker": "INFORMATIONS PRATIQUES",
     "title": "Questions <em>fréquentes</em>",
-    "intro": "Livraison, délais, installation, personnalisation et conditions de location en Tunisie.",
+    "intro": "Livraison en Tunisie et au Qatar, délais, installation, personnalisation et conditions de location.",
     "contactPrompt": "Vous avez une question spécifique pour votre lieu ou vos dates ?",
     "contactCta": "Nous écrire"
   },
   "contact": {
     "kicker": "PRENDRE CONTACT",
     "title": "Parlons de <em>votre événement</em>",
-    "intro": "Partagez vos dates, votre lieu et vos envies. Notre équipe vous répond sous 24 à 48 h ouvrées.",
-    "detailsTitle": "Coordonnées",
+    "intro": "Choisissez le pays de votre événement et partagez vos dates, votre lieu et vos envies. Notre équipe de Tunis ou de Doha vous répond sous 24 à 48 h ouvrées.",
+    "detailsTitle": "Nos bureaux",
     "phoneLabel": "Téléphone",
     "emailLabel": "E-mail",
-    "addressLabel": "Showroom & entrepôt",
+    "addressLabel": "Adresse",
     "hoursLabel": "Horaires",
     "mapLink": "Ouvrir dans Google Maps",
-    "whatsappDirect": "Écrire sur WhatsApp"
+    "whatsappDirect": "WhatsApp"
   },
   "legal": {
     "mentionsTitle": "Mentions <em>légales</em>",
     "privacyTitle": "Politique de <em>confidentialité</em>",
-    "cookieText": "Nous utilisons uniquement des cookies essentiels pour mémoriser votre sélection. Souhaitez-vous accepter la mesure d'audience anonyme ?",
+    "cookieText": "Nous utilisons uniquement le stockage essentiel pour mémoriser votre sélection. Souhaitez-vous accepter la mesure d'audience anonyme ?",
     "cookieAccept": "Accepter",
     "cookieRefuse": "Refuser"
   },
   "footer": {
     "navigation": "Navigation",
     "explore": "Explorer",
-    "contact": "Contact",
+    "tunisiaOffice": "Tunisie",
+    "qatarOffice": "Qatar",
     "follow": "Suivre",
     "mentions": "Mentions légales",
     "privacy": "Confidentialité",

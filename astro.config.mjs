@@ -7,18 +7,18 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: 'fr',
+        defaultLocale: 'en',
         locales: {
-          fr: 'fr-TN',
           en: 'en',
-          ar: 'ar-TN',
+          fr: 'fr',
+          ar: 'ar',
         },
       },
     }),
   ],
   i18n: {
-    defaultLocale: 'fr',
-    locales: ['fr', 'en', 'ar'],
+    defaultLocale: 'en',
+    locales: ['en', 'fr', 'ar'],
     routing: {
       prefixDefaultLocale: false,
     },

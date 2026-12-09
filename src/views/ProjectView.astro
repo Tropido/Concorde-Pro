@@ -2,7 +2,8 @@
 import { Picture, getImage as astroGetImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
-import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
+import { ROUTES } from '@/config/routes';
+import { getDict, tField, type LocalizedText } from '@/i18n/utils';
 import { getImage } from '@/lib/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProductCard from '@/components/ProductCard.astro';
@@ -46,7 +47,7 @@ const title = tField(project.title, locale);
 
 <BaseLayout
   locale={locale}
-  currentPath={`/realisations/${project.slug}`}
+  currentPath={ROUTES.project(project.slug)}
   title={title}
   loadLightboxCss={true}
 >
@@ -54,7 +55,7 @@ const title = tField(project.title, locale);
     <div class="container">
       {
         project.placeholder && (
-          <p class="t-nav dev-tag">{dict.realisations.placeholderBanner}</p>
+          <p class="t-nav dev-tag">{dict.ourWork.placeholderBanner}</p>
         )
       }
       <p class="t-nav page-hero__kicker" data-hero-enter>{tField(project.type, locale)}</p>
@@ -82,19 +83,19 @@ const title = tField(project.title, locale);
     <div class="container">
       <dl class="facts-grid">
         <div>
-          <dt class="t-nav t-muted">{dict.realisations.factsType}</dt>
+          <dt class="t-nav t-muted">{dict.ourWork.factsType}</dt>
           <dd>{tField(project.type, locale)}</dd>
         </div>
         <div>
-          <dt class="t-nav t-muted">{dict.realisations.factsPlace}</dt>
+          <dt class="t-nav t-muted">{dict.ourWork.factsPlace}</dt>
           <dd>{tField(project.place, locale)}</dd>
         </div>
         <div>
-          <dt class="t-nav t-muted">{dict.realisations.factsGuests}</dt>
+          <dt class="t-nav t-muted">{dict.ourWork.factsGuests}</dt>
           <dd>{project.guests}</dd>
         </div>
         <div>
-          <dt class="t-nav t-muted">{dict.realisations.factsDate}</dt>
+          <dt class="t-nav t-muted">{dict.ourWork.factsDate}</dt>
           <dd>{tField(project.date, locale)}</dd>
         </div>
       </dl>
@@ -118,7 +119,7 @@ const title = tField(project.title, locale);
   <!-- Gallery with GLightbox -->
   <section class="section-pad surface-white">
     <div class="container" data-reveal-group>
-      <h2 class="t-h2 case-subhead" data-reveal set:html={dict.realisations.galleryTitle} />
+      <h2 class="t-h2 case-subhead" data-reveal set:html={dict.ourWork.galleryTitle} />
       <div class="case-gallery" data-reveal>
         {
           galleryItems.map((item) => (
@@ -149,7 +150,7 @@ const title = tField(project.title, locale);
     usedProducts.length > 0 && (
       <section class="section-pad surface-paper">
         <div class="container" data-reveal-group>
-          <h2 class="t-h2 case-subhead" data-reveal set:html={dict.realisations.piecesUsed} />
+          <h2 class="t-h2 case-subhead" data-reveal set:html={dict.ourWork.piecesUsed} />
           <div class="used-grid" data-reveal>
             {usedProducts.map((p) => <ProductCard product={p.data} locale={locale} />)}
           </div>

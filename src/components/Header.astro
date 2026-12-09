@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -14,12 +15,12 @@ const { locale, currentPath, overHero = false } = Astro.props;
 const dict = getDict(locale);
 
 const navItems = [
-  { href: '/collection', label: dict.nav.collection },
-  { href: '/services', label: dict.nav.services },
-  { href: '/realisations', label: dict.nav.realisations },
-  { href: '/professionnels', label: dict.nav.professionnels },
-  { href: '/a-propos', label: dict.nav.apropos },
-  { href: '/contact', label: dict.nav.contact },
+  { href: ROUTES.collection, label: dict.nav.collection },
+  { href: ROUTES.services, label: dict.nav.services },
+  { href: ROUTES.ourWork, label: dict.nav.ourWork },
+  { href: ROUTES.professionals, label: dict.nav.professionals },
+  { href: ROUTES.about, label: dict.nav.about },
+  { href: ROUTES.contact, label: dict.nav.contact },
 ];
 ---
 
@@ -29,11 +30,11 @@ const navItems = [
   data-over-hero={overHero ? 'true' : 'false'}
 >
   <div class="header-inner container">
-    <a href={localizePath('/', locale)} class="header-logo" aria-label="Concorde Events — Accueil">
+    <a href={localizePath(ROUTES.home, locale)} class="header-logo" aria-label="Concorde Events — Home">
       <Logo size="header" />
     </a>
 
-    <nav class="header-nav" aria-label="Navigation principale">
+    <nav class="header-nav" aria-label="Primary navigation">
       <ul>
         {
           navItems.map((item) => {
@@ -83,18 +84,20 @@ const navItems = [
 
 <div id="mobile-menu" class="mobile-menu" data-mobile-menu hidden aria-hidden="true">
   <div class="mobile-menu__inner container">
-    <nav aria-label="Menu mobile">
+    <nav aria-label="Mobile navigation">
       <ul class="mobile-menu__list">
         {
-          [...navItems, { href: '/faq', label: dict.nav.faq }, { href: '/ma-selection', label: dict.nav.selection }].map(
-            (item) => (
-              <li class="mobile-menu__item" data-mobile-item>
-                <a href={localizePath(item.href, locale)} class="t-h2 mobile-menu__link">
-                  {item.label}
-                </a>
-              </li>
-            )
-          )
+          [
+            ...navItems,
+            { href: ROUTES.faq, label: dict.nav.faq },
+            { href: ROUTES.mySelection, label: dict.nav.selection },
+          ].map((item) => (
+            <li class="mobile-menu__item" data-mobile-item>
+              <a href={localizePath(item.href, locale)} class="t-h2 mobile-menu__link">
+                {item.label}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
@@ -269,7 +272,6 @@ const navItems = [
   }
 
   .mobile-menu__footer {
-    border-top: 1px solid var(--border-dark);
     padding-top: 24px;
   }
 
@@ -281,6 +283,22 @@ const navItems = [
 
     .menu-toggle {
       display: inline-flex;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .header-inner {
+      gap: 10px;
+    }
+
+    .header-actions {
+      gap: 12px;
+    }
+
+    .selection-trigger,
+    .menu-toggle {
+      font-size: 10px;
+      letter-spacing: 0.05em;
     }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import { SITE, type Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
@@ -9,9 +10,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
+const tn = SITE.offices.tunisia;
+const qa = SITE.offices.qatar;
 ---
 
-<BaseLayout locale={locale} currentPath="/mentions-legales" title={dict.footer.mentions}>
+<BaseLayout locale={locale} currentPath={ROUTES.legalNotice} title={dict.footer.mentions}>
   <section class="page-hero surface-paper">
     <div class="container">
       <h1 class="t-hero" data-hero-enter set:html={dict.legal.mentionsTitle} />
@@ -20,10 +23,11 @@ const dict = getDict(locale);
 
   <section class="section-pad surface-white">
     <div class="container legal-body">
-      <h2>{locale === 'ar' ? 'الناشر' : locale === 'en' ? 'Publisher' : 'Éditeur du site'}</h2>
+      <h2>{locale === 'ar' ? 'الناشر' : locale === 'fr' ? 'Éditeur du site' : 'Publisher'}</h2>
       <p>
-        {SITE.legal.companyName} — {SITE.address[locale]}<br />
-        {SITE.email} · {SITE.phoneDisplay}<br />
+        {SITE.legal.companyName}<br />
+        {tn.name[locale]}: {tn.address[locale]} · {tn.phoneDisplay} · {tn.email}<br />
+        {qa.name[locale]}: {qa.address[locale]} · {qa.phoneDisplay} · {qa.email}<br />
         MF : {SITE.legal.matriculeFiscal} · RNE : {SITE.legal.rne}
       </p>
 

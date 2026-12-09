@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
 import { getImage } from '@/lib/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -16,21 +17,20 @@ const isDev = import.meta.env.DEV;
 
 const allProjects = await getCollection('projects');
 const realProjects = allProjects.filter((p) => !p.data.placeholder);
-// Per spec: show only real Concorde Events photos in production; up to 2 clearly marked placeholder projects in DEV only
 const visibleProjects = realProjects.length > 0 ? realProjects : isDev ? allProjects.slice(0, 2) : [];
 ---
 
 <BaseLayout
   locale={locale}
-  currentPath="/realisations"
-  title={dict.nav.realisations}
-  description={dict.realisations.intro}
+  currentPath={ROUTES.ourWork}
+  title={dict.nav.ourWork}
+  description={dict.ourWork.intro}
 >
   <section class="page-hero surface-paper">
     <div class="container">
-      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.realisations.kicker}</p>
-      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.realisations.title} />
-      <p class="page-hero__intro" data-hero-enter>{dict.realisations.intro}</p>
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.ourWork.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.ourWork.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.ourWork.intro}</p>
     </div>
   </section>
 
@@ -41,14 +41,14 @@ const visibleProjects = realProjects.length > 0 ? realProjects : isDev ? allProj
           <>
             {realProjects.length === 0 && isDev && (
               <div class="dev-banner surface-paper">
-                <p class="t-nav">{dict.realisations.placeholderBanner}</p>
+                <p class="t-nav">{dict.ourWork.placeholderBanner}</p>
               </div>
             )}
 
             <div class="real-grid">
               {visibleProjects.map((project) => (
                 <a
-                  href={localizePath(`/realisations/${project.data.slug}`, locale)}
+                  href={localizePath(ROUTES.project(project.data.slug), locale)}
                   class={`real-card real-card--${project.data.ratio === '3:4' ? 'portrait' : 'landscape'}`}
                 >
                   <div class="real-card__media img-frame img-zoom" data-clip-reveal>
@@ -75,11 +75,11 @@ const visibleProjects = realProjects.length > 0 ? realProjects : isDev ? allProj
           </>
         ) : (
           <div class="coming-soon surface-paper" data-reveal-group>
-            <h2 class="t-h2" data-reveal set:html={dict.realisations.comingSoonTitle} />
-            <p class="coming-soon__body" data-reveal>{dict.realisations.comingSoonBody}</p>
+            <h2 class="t-h2" data-reveal set:html={dict.ourWork.comingSoonTitle} />
+            <p class="coming-soon__body" data-reveal>{dict.ourWork.comingSoonBody}</p>
             <div data-reveal>
-              <a href={localizePath('/contact', locale)} class="btn-solid">
-                <span>{dict.realisations.comingSoonCta}</span>
+              <a href={localizePath(ROUTES.contact, locale)} class="btn-solid">
+                <span>{dict.ourWork.comingSoonCta}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>

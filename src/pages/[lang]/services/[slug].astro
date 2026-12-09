@@ -5,7 +5,7 @@ import ServiceDetailView from '@/views/ServiceDetailView.astro';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
-  const langs: Locale[] = ['en', 'ar'];
+  const langs: Locale[] = ['fr', 'ar'];
   return langs.flatMap((lang) =>
     services.map((entry) => ({
       params: { lang, slug: entry.data.slug },

@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 
 interface Props {
@@ -17,7 +18,7 @@ const dict = getDict(locale);
       <span class="sticky-banner__count" data-selection-count>(0)</span>
     </button>
 
-    <a href={localizePath('/ma-selection', locale)} class="editorial-link editorial-link--plain">
+    <a href={localizePath(ROUTES.mySelection, locale)} class="editorial-link editorial-link--plain">
       <span>{dict.selection.bannerCta}</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>

@@ -1,5 +1,6 @@
 ---
 import { SITE, type Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
@@ -11,7 +12,7 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 ---
 
-<BaseLayout locale={locale} currentPath="/confidentialite" title={dict.footer.privacy}>
+<BaseLayout locale={locale} currentPath={ROUTES.privacy} title={dict.footer.privacy}>
   <section class="page-hero surface-paper">
     <div class="container">
       <h1 class="t-hero" data-hero-enter set:html={dict.legal.privacyTitle} />

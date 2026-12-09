@@ -1,37 +1,37 @@
 [
   {
     "id": "seating",
-    "slug": "assises",
+    "slug": "seating",
     "number": "01",
-    "title": { "fr": "Assises", "en": "Seating", "ar": "المقاعد والكراسي" },
+    "title": { "en": "Seating", "fr": "Assises", "ar": "المقاعد والكراسي" },
     "description": {
+      "en": "Brushed gold Napoleon chairs, olive velvet Medallion armchairs and crystal ghost chairs for dinners and ceremonies.",
       "fr": "Chaises Napoléon, fauteuils Médaillon en velours et chaises Fantôme pour dîners et cérémonies.",
-      "en": "Napoleon chairs, velvet Medallion armchairs and transparent ghost chairs for dinners and ceremonies.",
       "ar": "كراسي نابليون، كراسي ميداليون المخملية والكراسي الشفافة لحفلات العشاء والمراسم."
     },
     "bigImage": "cat-seating-big",
     "thumbImage": "cat-seating-thumb",
     "alt": {
-      "fr": "Rangée de chaises dorées de réception autour d'une table éclairée à la bougie",
       "en": "Row of brushed gold reception chairs along a candlelit dining table",
+      "fr": "Rangée de chaises dorées de réception autour d'une table éclairée à la bougie",
       "ar": "صف من كراسي الاستقبال الذهبية حول مائدة مضاءة بالشموع"
     }
   },
   {
     "id": "sofas",
-    "slug": "canapes-salons",
+    "slug": "sofas-lounges",
     "number": "02",
-    "title": { "fr": "Canapés & salons", "en": "Sofas & Lounges", "ar": "الأرائك والصالونات" },
+    "title": { "en": "Sofas & Lounges", "fr": "Canapés & salons", "ar": "الأرائك والصالونات" },
     "description": {
+      "en": "Tufted Chesterfield sofas, sculptural curved velvet seating and handwoven rattan armchairs for welcoming lounges.",
       "fr": "Canapés Chesterfield, assises courbes en velours et fauteuils en rotin pour composer des salons d'honneur.",
-      "en": "Chesterfield sofas, curved velvet lounges and natural rattan armchairs for welcoming reception corners.",
       "ar": "أرائك تشيسترفيلد وصالونات المخمل المنحنية وكراسي الخيزران لفضاءات الاستقبال."
     },
     "bigImage": "cat-sofas-big",
     "thumbImage": "cat-sofas-thumb",
     "alt": {
+      "en": "Evening reception lounge with velvet sofas and brushed brass coffee tables",
       "fr": "Salon de réception composé de canapés en velours et tables basses en laiton",
-      "en": "Reception lounge with velvet sofas and brass coffee tables",
       "ar": "صالون استقبال بأرائك مخملية وطاولات نحاسية منخفضة"
     }
   },
@@ -39,107 +39,107 @@
     "id": "tables",
     "slug": "tables",
     "number": "03",
-    "title": { "fr": "Tables", "en": "Tables", "ar": "الموائد والطاولات" },
+    "title": { "en": "Tables", "fr": "Tables", "ar": "الموائد والطاولات" },
     "description": {
+      "en": "Solid timber imperial dining tables, generous round gala tables and weighted cocktail high-tops.",
       "fr": "Tables impériales en bois massif, tables rondes de gala et mange-debout de cocktail.",
-      "en": "Solid timber imperial dining tables, round gala tables and cocktail high-tops.",
       "ar": "موائد إمبراطورية من الخشب الطبيعي، موائد عشاء دائرية وطاولات كوكتيل عالية."
     },
     "bigImage": "cat-tables-big",
     "thumbImage": "cat-tables-thumb",
     "alt": {
-      "fr": "Longue table impériale en bois dressée pour un dîner sous les oliviers",
       "en": "Long wooden imperial banquet table dressed for an outdoor dinner",
+      "fr": "Longue table impériale en bois dressée pour un dîner sous les oliviers",
       "ar": "مائدة إمبراطورية خشبية طويلة مجهزة لعشاء في الهواء الطلق"
     }
   },
   {
     "id": "linen",
-    "slug": "linge-de-table",
+    "slug": "table-linen",
     "number": "04",
-    "title": { "fr": "Linge de table", "en": "Table Linen", "ar": "مفارش المائدة" },
+    "title": { "en": "Table Linen", "fr": "Linge de table", "ar": "مفارش المائدة" },
     "description": {
+      "en": "Heavy washed linen tablecloths, airy sage gauze runners and napkins in calm mineral tones.",
       "fr": "Nappes en lin lavé, chemins de table en gaze sauge et serviettes aux teintes minérales.",
-      "en": "Washed linen tablecloths, airy sage gauze runners and napkins in mineral tones.",
       "ar": "مفارش كتان مغسول وأشرطة مائدة من شاش الكتان ومناديل بألوان طبيعية هادئة."
     },
     "bigImage": "cat-linen-big",
     "thumbImage": "cat-linen-thumb",
     "alt": {
+      "en": "Layered ivory, sage and olive table linen with brass rings",
       "fr": "Superposition de nappes et serviettes en lin ivoire, sauge et olive",
-      "en": "Layered ivory, sage and olive table linen",
       "ar": "طبقات من مفارش ومناديل الكتان العاجي والزيتوني"
     }
   },
   {
     "id": "tableware",
-    "slug": "art-de-la-table",
+    "slug": "tableware",
     "number": "05",
-    "title": { "fr": "Art de la table", "en": "Tableware", "ar": "فنون المائدة" },
+    "title": { "en": "Tableware", "fr": "Art de la table", "ar": "فنون المائدة" },
     "description": {
+      "en": "Aged-gold charger plates, hand-blown crystal stemware and satin brushed brass cutlery.",
       "fr": "Assiettes de présentation en or vieilli, verres en cristal soufflé et couverts en laiton brossé.",
-      "en": "Aged gold charger plates, hand-blown crystal stemware and brushed brass cutlery.",
       "ar": "أطباق تقديم بالذهب المعتّق، كؤوس كريستال وأدوات مائدة من النحاس المصقول."
     },
     "bigImage": "cat-tableware-big",
     "thumbImage": "cat-tableware-thumb",
     "alt": {
+      "en": "Formal place setting with aged-gold charger, crystal stemware and ivory taper candles",
       "fr": "Mise en place de table avec assiette dorée, verres en cristal et bougies cierges",
-      "en": "Formal place setting with gold charger, crystal stemware and taper candles",
       "ar": "تنسيق مائدة فاخر مع طبق ذهبي وكؤوس كريستال وشموع طويلة"
     }
   },
   {
     "id": "lighting",
-    "slug": "luminaires",
+    "slug": "lighting",
     "number": "06",
-    "title": { "fr": "Luminaires", "en": "Lighting", "ar": "الإنارة والثريات" },
+    "title": { "en": "Lighting", "fr": "Luminaires", "ar": "الإنارة والثريات" },
     "description": {
+      "en": "Empire crystal chandeliers, tall solid brass candelabras and hand-pierced brass lanterns.",
       "fr": "Lustres en cristal, candélabres en laiton massif et lanternes tunisiennes ajourées.",
-      "en": "Crystal chandeliers, solid brass candelabras and hand-pierced Tunisian lanterns.",
       "ar": "ثريات كريستال، شمعدانات نحاسية وفوانيس تونسية مخرّمة يدوياً."
     },
     "bigImage": "cat-lighting-big",
     "thumbImage": "cat-lighting-thumb",
     "alt": {
-      "fr": "Lanternes en laiton ajouré et bougies éclairant un salon du soir",
       "en": "Pierced brass lanterns and candlelight glowing in an evening lounge",
+      "fr": "Lanternes en laiton ajouré et bougies éclairant un salon du soir",
       "ar": "فوانيس نحاسية مخرّمة وشموع تضيء جلسة مسائية"
     }
   },
   {
     "id": "decor",
-    "slug": "decor-accessoires",
+    "slug": "decor-props",
     "number": "07",
-    "title": { "fr": "Décor & accessoires", "en": "Décor & Props", "ar": "الديكور والإكسسوارات" },
+    "title": { "en": "Décor & Props", "fr": "Décor & accessoires", "ar": "الديكور والإكسسوارات" },
     "description": {
+      "en": "Brushed brass ceremony arches, sculptural stoneware vases and fluted oak architectural screens.",
       "fr": "Arches cérémonielles en laiton, vases sculpturaux en céramique et paravents architecturaux.",
-      "en": "Brushed brass ceremony arches, sculptural ceramic vases and architectural room dividers.",
       "ar": "أقواس مراسم نحاسية، مزهريات خزفية منحوتة وحواجز معمارية راقية."
     },
     "bigImage": "cat-decor-big",
     "thumbImage": "cat-decor-thumb",
     "alt": {
+      "en": "Minimalist ceremony backdrop and floral styling beneath a draped reception tent",
       "fr": "Mise en scène cérémonielle aux lignes épurées sous tente blanche",
-      "en": "Minimalist ceremony décor and floral styling under a white reception tent",
       "ar": "ديكور مراسم أنيق بتفاصيل نقية تحت خيمة بيضاء"
     }
   },
   {
     "id": "poufs",
-    "slug": "poufs-tapis",
+    "slug": "poufs-rugs",
     "number": "08",
-    "title": { "fr": "Poufs & tapis", "en": "Poufs & Rugs", "ar": "البوف والسجاد" },
+    "title": { "en": "Poufs & Rugs", "fr": "Poufs & tapis", "ar": "البوف والسجاد" },
     "description": {
+      "en": "Hand-stitched cognac leather poufs, natural wool Berber rugs and low embroidered banquettes.",
       "fr": "Poufs en cuir cognac, tapis berbères en laine écrue et banquettes basses pour nuits de henné.",
-      "en": "Cognac leather poufs, handwoven natural wool Berber rugs and low henna-night banquettes.",
       "ar": "مقاعد بوف جلدية، سجاد بربري من الصوف الطبيعي وجلسات منخفضة لليالي الحناء."
     },
     "bigImage": "cat-poufs-big",
     "thumbImage": "cat-poufs-thumb",
     "alt": {
+      "en": "Relaxed terrace lounge corner with layered Berber rugs and floor cushions",
       "fr": "Coin lounge chaleureux avec tapis berbères superposés et coussins au sol",
-      "en": "Relaxed lounge corner with layered Berber rugs and floor cushions",
       "ar": "ركن جلسة دافئ بسجاد بربري ووسائد أرضية"
     }
   }
