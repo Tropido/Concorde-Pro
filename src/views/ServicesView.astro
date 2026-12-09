@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceList from '@/components/ServiceList.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const servicesCol = await getCollection('services');
+
+const rows = servicesCol.map((s) => ({
+  slug: s.data.slug,
+  number: s.data.number,
+  title: s.data.title,
+  short: s.data.short,
+  heroImage: s.data.heroImage,
+  alt: s.data.alt,
+}));
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath="/services"
+  title={dict.nav.services}
+  description={dict.services.intro}
+>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.services.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.services.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.services.intro}</p>
+    </div>
+  </section>
+
+  <ServiceList locale={locale} services={rows} surface="white" />
+
+  <section class="section-pad surface-ink">
+    <div class="container svc-cta" data-reveal-group>
+      <h2 class="t-h2" data-reveal>{dict.services.ctaTitle}</h2>
+      <div data-reveal>
+        <a href={localizePath('/contact', locale)} class="editorial-link">
+          <span>{dict.services.ctaButton}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .svc-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+</style>

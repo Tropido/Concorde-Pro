@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import CollectionView from '@/views/CollectionView.astro';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  const langs: Locale[] = ['en', 'ar'];
+  return langs.flatMap((lang) =>
+    categories.map((cat) => ({
+      params: { lang, categorie: cat.data.slug },
+    }))
+  );
+}
+
+const { lang, categorie } = Astro.params as { lang: Locale; categorie: string };
+---
+
+<CollectionView locale={lang} activeCategorySlug={categorie} />

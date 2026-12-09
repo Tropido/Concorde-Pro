@@ -1,0 +1,114 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SplitScreen from '@/components/SplitScreen.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+
+const storyAlt = {
+  fr: 'Cour tunisienne blanche et bleue aménagée avec salons en lin ivoire et fauteuils en rotin',
+  en: 'White and blue Tunisian courtyard furnished with ivory linen sofas and rattan armchairs',
+  ar: 'فناء تونسي أبيض وأزرق مجهز بأرائك كتان عاجي وكراسي خيزران',
+}[locale];
+
+const workshopAlt = {
+  fr: "Intérieur organisé de l'entrepôt et atelier Concorde Events avec rangées de chaises et mobilier protégé",
+  en: 'Clean organised interior of the Concorde Events furniture warehouse and workshop',
+  ar: 'الداخل المنظم لمستودع وورشة كونكورد إيفنتس',
+}[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath="/a-propos"
+  title={dict.nav.apropos}
+  description={dict.about.intro}
+>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.about.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.about.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.about.intro}</p>
+    </div>
+  </section>
+
+  <SplitScreen
+    titleHtml={dict.about.storyTitle}
+    body={dict.about.storyBody}
+    ctaLabel={dict.home.heroCta}
+    ctaHref={localizePath('/collection', locale)}
+    imageKey="land-03"
+    imageAlt={storyAlt}
+    surface="white"
+  />
+
+  <section class="section-pad surface-ink">
+    <div class="container" data-reveal-group>
+      <h2 class="t-h2 about-values-head" data-reveal set:html={dict.about.valuesTitle} />
+      <div class="about-values" data-reveal>
+        {
+          dict.about.values.map((val, idx) => (
+            <div class="about-value">
+              <span class="t-nav t-muted">0{idx + 1}</span>
+              <h3 class="about-value__title">{val.title}</h3>
+              <p class="about-value__body">{val.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <SplitScreen
+    titleHtml={dict.about.workshopTitle}
+    body={dict.about.workshopBody}
+    ctaLabel={dict.home.finalCtaButton}
+    ctaHref={localizePath('/contact', locale)}
+    imageKey="land-08"
+    imageAlt={workshopAlt}
+    reverse={true}
+    surface="paper"
+  />
+</BaseLayout>
+
+<style>
+  .about-values-head {
+    margin-bottom: clamp(36px, 4.5vw, 64px);
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .about-value {
+    border-top: 1px solid var(--border-dark);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .about-value__title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.4vw, 36px);
+    font-weight: 300;
+  }
+
+  .about-value__body {
+    opacity: 0.78;
+  }
+
+  @media (max-width: 860px) {
+    .about-values {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

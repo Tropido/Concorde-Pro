@@ -1,0 +1,317 @@
+[
+  {
+    "id": "location-mobilier",
+    "slug": "location-de-mobilier",
+    "number": "01",
+    "title": {
+      "fr": "Location de mobilier",
+      "en": "Furniture Hire",
+      "ar": "كراء الأثاث الفاخر"
+    },
+    "short": {
+      "fr": "Une collection cohérente d'assises, salons, tables, linge, art de la table et luminaires entretenus dans notre atelier.",
+      "en": "A curated inventory of seating, lounges, tables, linen, tableware and lighting maintained in our workshop.",
+      "ar": "مجموعة متكاملة من المقاعد والصالونات والموائد والمفارش وفنون المائدة والإنارة بعناية يومية."
+    },
+    "heroImage": "service-location",
+    "alt": {
+      "fr": "Sélection de fauteuils en velours olive, tables en laiton et lampes en lin dans notre showroom",
+      "en": "Curated vignette of olive velvet armchairs, brass side tables and linen lamps",
+      "ar": "تشكيلة مختارة من كراسي المخمل الزيتوني والطاولات النحاسية في قاعة العرض"
+    },
+    "body": {
+      "fr": "Chaque pièce de notre collection est choisie pour sa tenue architecturale, sa matière et sa capacité à dialoguer avec les lieux d'exception en Tunisie. Que vous prépariez un dîner intime de 30 convives ou un gala de 600 personnes, nous garantissons une homogénéité irréprochable de teintes et de finitions.",
+      "en": "Every item in our collection is selected for architectural poise, tactile materials and harmony with Tunisia's finest venues. Whether hosting 30 guests or a 600-guest gala, we guarantee consistent finishes and pristine condition.",
+      "ar": "تُختار كل قطعة في مجموعتنا لتناغمها المعماري وجودة خاماتها مع أرقى فضاءات تونس، سواء لمأدبة حميمة أو حفل كبير."
+    },
+    "included": {
+      "fr": [
+        "Conseil sur le choix des pièces et l'harmonie des matières",
+        "Contrôle qualité, nettoyage et repassage avant chaque départ",
+        "Stockage protégé et emballage individuel pour le transport",
+        "Accès au showroom sur rendez-vous pour valider vos associations"
+      ],
+      "en": [
+        "Curatorial advice on piece pairing and material palette",
+        "Quality inspection, cleaning and steaming prior to dispatch",
+        "Individual protective wrapping for transport",
+        "Private showroom appointments to review combinations"
+      ],
+      "ar": [
+        "استشارة في اختيار القطع وتناسق الخامات والألوان",
+        "فحص الجودة والتنظيف والكي قبل كل خروج",
+        "تغليف فردي محكم لحماية الأثاث أثناء النقل",
+        "مواعيد خاصة في قاعة العرض لمعاينة القطع"
+      ]
+    },
+    "steps": {
+      "fr": [
+        "Sélection en ligne ou au showroom",
+        "Validation des quantités et du calendrier",
+        "Préparation en atelier et livraison sur site"
+      ],
+      "en": [
+        "Shortlist online or at our showroom",
+        "Stock allocation and schedule confirmation",
+        "Workshop preparation and on-site delivery"
+      ],
+      "ar": [
+        "اختيار القطع عبر الموقع أو في قاعة العرض",
+        "تأكيد الكميات والجدول الزمني",
+        "التجهيز في الورشة والتوصيل إلى مكان الحفل"
+      ]
+    }
+  },
+  {
+    "id": "design-scenographie",
+    "slug": "design-scenographie",
+    "number": "02",
+    "title": {
+      "fr": "Design & scénographie d'événement",
+      "en": "Event Design & Scenography",
+      "ar": "تصميم وسينوغرافيا الفعاليات"
+    },
+    "short": {
+      "fr": "Direction artistique, planches d'ambiance, implantation des espaces et mise en lumière de votre réception.",
+      "en": "Art direction, mood boards, spatial floor plans and candlelit atmosphere design for your reception.",
+      "ar": "إدارة فنية ولوحات إلهام وتخطيط هندسي للمساحات وإضاءة متكاملة لمناسبتكم."
+    },
+    "heroImage": "service-scenographie",
+    "alt": {
+      "fr": "Table de scénographe avec échantillons de velours et lin, nuancier et croquis d'implantation",
+      "en": "Event designer table with velvet and linen swatches, palette chips and floor plan sketches",
+      "ar": "طاولة مصمم الفعاليات بعينات أقمشة ومخططات هندسية للمائدة"
+    },
+    "body": {
+      "fr": "Au-delà du mobilier, nous pensons la circulation des invités, les perspectives, les hauteurs de tables et le dialogue entre l'architecture existante et le décor éphémère. Chaque projet fait l'objet d'une planche matières et d'un plan d'implantation clair.",
+      "en": "Beyond furniture alone, we choreograph guest flow, sightlines, seating proportions and the dialogue between existing architecture and ephemeral styling. Every project receives material boards and clear spatial layouts.",
+      "ar": "إلى جانب الأثاث، ندرس حركة الضيوف والزوايا البصرية وتوزيع المساحات لخلق حوار متوازن بين الهندسة المعمارية والديكور."
+    },
+    "included": {
+      "fr": [
+        "Repérage technique du lieu et prise de cotes",
+        "Planche d'inspiration, palette couleurs et échantillons textiles",
+        "Plan d'implantation des tables, salons et espaces cérémoniels",
+        "Coordination avec votre fleuriste, traiteur et éclairagiste"
+      ],
+      "en": [
+        "On-site venue survey and spatial measurements",
+        "Editorial mood board, colour palette and textile swatches",
+        "Floor plan for dining tables, lounges and ceremony zones",
+        "Coordination with florist, caterer and lighting designer"
+      ],
+      "ar": [
+        "معاينة تقنية للمكان وأخذ القياسات",
+        "لوحة إلهام ولوحة ألوان وعينات من الأقمشة",
+        "مخطط توزيع الموائد والصالونات ومناطق المراسم",
+        "التنسيق مع منسق الزهور والضيافة والإضاءة"
+      ]
+    },
+    "steps": {
+      "fr": [
+        "Entretien créatif et visite du lieu",
+        "Présentation de la direction artistique et du plan",
+        "Direction de la mise en place le jour J"
+      ],
+      "en": [
+        "Creative brief and venue walk-through",
+        "Art direction and layout presentation",
+        "On-site styling supervision on event day"
+      ],
+      "ar": [
+        "جلسة تعارف إبداعية وزيارة المكان",
+        "تقديم التصور الفني ومخطط التوزيع",
+        "الإشراف على التنسيق والتركيب يوم الحفل"
+      ]
+    }
+  },
+  {
+    "id": "livraison-installation",
+    "slug": "livraison-installation-reprise",
+    "number": "03",
+    "title": {
+      "fr": "Livraison, installation & reprise",
+      "en": "Delivery, Setup & Collection",
+      "ar": "التوصيل والتركيب والاسترجاع"
+    },
+    "short": {
+      "fr": "Logistique intégrée partout en Tunisie : transport protégé, mise en place au cordeau et reprise discrète.",
+      "en": "In-house nationwide logistics across Tunisia: protected transport, millimetre-precise placement and seamless strike.",
+      "ar": "لوجستيك متكامل في كافة أنحاء تونس: نقل محمي وتركيب دقيق واسترجاع منظم دون عناء."
+    },
+    "heroImage": "service-livraison",
+    "alt": {
+      "fr": "Deux techniciens en tenue sombre portant un canapé en velours dans une cour tunisienne",
+      "en": "Two crew members in dark uniforms carrying an olive velvet sofa into a Tunisian stone venue",
+      "ar": "فنيان بزي رسمي يحملان أريكة مخملية داخل فضاء استقبال تونسي"
+    },
+    "body": {
+      "fr": "Du Grand Tunis au Cap Bon, de Sousse à Monastir, Djerba ou Tozeur, nos véhicules dédiés et nos équipes formées aux lieux patrimoniaux assurent une mise en place calme, propre et parfaitement synchronisée avec vos autres prestataires.",
+      "en": "From Greater Tunis to Cap Bon, Sousse, Monastir, Djerba or Tozeur, our own fleet and trained crews deliver quiet, punctual setups tailored to historic villas, hotels and open-air estates.",
+      "ar": "من تونس الكبرى إلى الوطن القبلي وسوسة والمنستير وجربة وتوزر، تضمن فرقنا وأسطولنا تركيباً هادئاً ودقيقاً في الموعد."
+    },
+    "included": {
+      "fr": [
+        "Transport en camions capitonnés partout en Tunisie",
+        "Installation exacte selon votre plan de salle validé",
+        "Déhoussage, défroissage sur place et alignement des assises",
+        "Reprise de nuit ou le lendemain matin selon les règles du lieu"
+      ],
+      "en": [
+        "Padded-fleet transport nationwide across Tunisia",
+        "Exact placement matching your approved floor plan",
+        "On-site linen steaming and chair alignment",
+        "Late-night or next-morning strike per venue requirements"
+      ],
+      "ar": [
+        "نقل في شاحنات مجهزة ومبطنة في كافة ولايات تونس",
+        "التركيب الدقيق وفق مخطط القاعة المعتمد",
+        "إزالة الأغطية وكيّ المفارش ومحاذاة الكراسي في الموقع",
+        "استرجاع ليلي أو صباح اليوم الموالي حسب شروط الفضاء"
+      ]
+    },
+    "steps": {
+      "fr": [
+        "Validation des accès et créneaux avec le lieu",
+        "Livraison et mise en place par nos équipes",
+        "Démontage et reprise intégrale après l'événement"
+      ],
+      "en": [
+        "Access check and loading windows with the venue",
+        "Delivery and full setup by our crew",
+        "Complete breakdown and collection post-event"
+      ],
+      "ar": [
+        "التحقق من المداخل وأوقات التحميل مع الفضاء",
+        "التوصيل والتركيب الكامل عبر فرقنا",
+        "التفكيك والاسترجاع التام بعد انتهاء الحفل"
+      ]
+    }
+  },
+  {
+    "id": "sur-mesure",
+    "slug": "sur-mesure-personnalisation",
+    "number": "04",
+    "title": {
+      "fr": "Sur-mesure & personnalisation",
+      "en": "Bespoke & Customisation",
+      "ar": "التصميم حسب الطلب والتخصيص"
+    },
+    "short": {
+      "fr": "Tapisserie dans vos teintes, nappages spéciaux, bars et structures fabriqués dans notre atelier.",
+      "en": "Custom upholstery in your palette, tailored linen, bespoke bars and structures crafted in our workshop.",
+      "ar": "تنجيد بألوانكم الخاصة، مفارش مفصّلة وبارات وهياكل تُصنع في ورشتنا خصيصاً لحدثكم."
+    },
+    "heroImage": "service-sur-mesure",
+    "alt": {
+      "fr": "Atelier de personnalisation avec échantillons textiles et planches matières",
+      "en": "Bespoke workshop table with custom velvet and linen fabric selections",
+      "ar": "ورشة التخصيص مع عينات أقمشة فاخرة ومخططات تصميم"
+    },
+    "body": {
+      "fr": "Certains événements appellent une teinte de velours inédite, un comptoir de bar dessiné pour une terrasse précise ou un textile brodé à la main. Notre atelier interne et notre réseau d'artisans tunisiens réalisent ces pièces dédiées sur délai convenu.",
+      "en": "Some occasions call for an exclusive velvet shade, a bar proportioned for a specific terrace or bespoke embroidered textiles. Our workshop and Tunisian artisan partners craft custom editions to brief.",
+      "ar": "بعض المناسبات تتطلب درجة لونية فريدة أو باراً بمقاسات خاصة أو منسوجات مطرزة يدوياً؛ تنفذ ورشتنا هذه الطلبات بدقة."
+    },
+    "included": {
+      "fr": [
+        "Confection de coussins, housses et chemins de table dans votre palette",
+        "Habillage de bars, estrades et fonds de scène sur mesure",
+        "Collaboration avec des artisans tunisiens (laiton, céramique, tissage)",
+        "Prototype ou validation d'échantillons avant fabrication"
+      ],
+      "en": [
+        "Custom cushions, slipcovers and runners in your chosen palette",
+        "Bespoke bar facades, stages and architectural backdrops",
+        "Collaborations with Tunisian brass, ceramic and weaving artisans",
+        "Sample sign-off prior to workshop production"
+      ],
+      "ar": [
+        "خياطة وسائد وأغطية ومفارش وفق لوحة ألوان مناسبتكم",
+        "تصميم وتكسية البارات والمنصات وخلفيات التصوير",
+        "تعاون مع حرفيين تونسيين في النحاس والخزف والنسيج",
+        "اعتماد العينات قبل بدء التصنيع"
+      ]
+    },
+    "steps": {
+      "fr": [
+        "Définition du cahier des charges (4 à 8 semaines avant)",
+        "Validation des matières, plans et prototypes",
+        "Fabrication en atelier et intégration au décor"
+      ],
+      "en": [
+        "Brief and specification (4 to 8 weeks ahead)",
+        "Material, drawing and sample approval",
+        "Workshop fabrication and seamless on-site integration"
+      ],
+      "ar": [
+        "تحديد المواصفات قبل 4 إلى 8 أسابيع من الحفل",
+        "المصادقة على الخامات والمخططات والعينات",
+        "التصنيع في الورشة ودمج القطع في الديكور"
+      ]
+    }
+  },
+  {
+    "id": "accompagnement-professionnels",
+    "slug": "accompagnement-professionnels",
+    "number": "05",
+    "title": {
+      "fr": "Accompagnement des professionnels",
+      "en": "Trade & Corporate Support",
+      "ar": "مرافقة المحترفين والشركات"
+    },
+    "short": {
+      "fr": "Un interlocuteur dédié et des stocks calibrés pour wedding planners, hôtels, agences et entreprises.",
+      "en": "Dedicated account management and high-volume inventory for wedding planners, hotels, agencies and brands.",
+      "ar": "مخاطب مخصص ومخزون واسع لمنظمي الأعراس والفنادق ووكالات الفعاليات والشركات."
+    },
+    "heroImage": "service-pro",
+    "alt": {
+      "fr": "Entrepôt structuré prêt pour les productions de grande envergure des partenaires professionnels",
+      "en": "Organised event furniture warehouse prepared for large-scale trade productions",
+      "ar": "مستودع منظم ومجهز لتغطية الفعاليات الكبرى للشركاء المحترفين"
+    },
+    "body": {
+      "fr": "Nous comprenons les impératifs des producteurs, wedding planners et directeurs d'hôtels : réactivité de chiffrage, optionnement clair des stocks, respect absolu des horaires de montage et discrétion totale sur site.",
+      "en": "We understand the demands of planners, producers and hotel teams: rapid quoting, transparent stock holds, strict load-in schedules and complete on-site discretion.",
+      "ar": "نتفهم متطلبات منظمي الفعاليات وإدارات الفنادق: سرعة التسعير، وضوح التوفر، الالتزام التام بمواعيد التركيب والاحترافية."
+    },
+    "included": {
+      "fr": [
+        "Devis prioritaire et mise en option des références",
+        "Tarification partenaire et conventions annuelles",
+        "Visites de showroom privatisées avec vos clients",
+        "Coordination technique complète avec les équipes du lieu"
+      ],
+      "en": [
+        "Priority quoting and short-term inventory holds",
+        "Trade partnership terms and annual agreements",
+        "Private showroom presentations with your clients",
+        "Full technical coordination with venue operations"
+      ],
+      "ar": [
+        "أولوية في إعداد عروض الأسعار وحجز الخيارات",
+        "شروط شراكة تفضيلية واتفاقيات سنوية",
+        "جلسات عرض خاصة مع حرفائكم في قاعة العرض",
+        "تنسيق تقني كامل مع فرق الفندق أو الفضاء"
+      ]
+    },
+    "steps": {
+      "fr": [
+        "Ouverture d'un contact partenaire dédié",
+        "Envoi de vos plans et briefs pour chiffrage rapide",
+        "Production fluide événement après événement"
+      ],
+      "en": [
+        "Dedicated trade partner onboarding",
+        "Fast quoting from your floor plans and briefs",
+        "Consistent execution event after event"
+      ],
+      "ar": [
+        "تعيين منسق شراكة مخصص",
+        "إرسال مخططاتكم للحصول على تسعير سريع",
+        "تنفيذ متقن ومتناسق في كل مناسبة"
+      ]
+    }
+  }
+]

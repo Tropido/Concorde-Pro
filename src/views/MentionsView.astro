@@ -1,0 +1,72 @@
+---
+import { SITE, type Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<BaseLayout locale={locale} currentPath="/mentions-legales" title={dict.footer.mentions}>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <h1 class="t-hero" data-hero-enter set:html={dict.legal.mentionsTitle} />
+    </div>
+  </section>
+
+  <section class="section-pad surface-white">
+    <div class="container legal-body">
+      <h2>{locale === 'ar' ? 'الناشر' : locale === 'en' ? 'Publisher' : 'Éditeur du site'}</h2>
+      <p>
+        {SITE.legal.companyName} — {SITE.address[locale]}<br />
+        {SITE.email} · {SITE.phoneDisplay}<br />
+        MF : {SITE.legal.matriculeFiscal} · RNE : {SITE.legal.rne}
+      </p>
+
+      <h2>{locale === 'ar' ? 'الاستضافة' : locale === 'en' ? 'Hosting' : 'Hébergement'}</h2>
+      <p>{SITE.legal.hosting}</p>
+
+      <h2>
+        {
+          locale === 'ar'
+            ? 'الملكية الفكرية'
+            : locale === 'en'
+              ? 'Intellectual Property'
+              : 'Propriété intellectuelle'
+        }
+      </h2>
+      <p>
+        {
+          locale === 'ar'
+            ? 'جميع النصوص والصور والعناصر البصرية المنشورة على هذا الموقع مملوكة لشركة كونكورد إيفنتس أو مرخصة لها. يُمنع أي نسخ دون إذن كتابي مسبق.'
+            : locale === 'en'
+              ? 'All texts, photographs and design elements published on this site are the property of Concorde Events or used under licence. Any reproduction without prior written consent is prohibited.'
+              : "L'ensemble des contenus, textes, photographies et éléments graphiques présents sur ce site est la propriété de Concorde Events ou exploité sous licence. Toute reproduction sans autorisation écrite préalable est interdite."
+        }
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-body {
+    max-width: 72ch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .legal-body h2 {
+    font-size: clamp(26px, 2.2vw, 34px);
+    margin-top: 20px;
+  }
+
+  .legal-body p {
+    opacity: 0.84;
+    line-height: 1.65;
+  }
+</style>

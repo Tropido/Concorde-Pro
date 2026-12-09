@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import ProductView from '@/views/ProductView.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  const langs: Locale[] = ['en', 'ar'];
+  return langs.flatMap((lang) =>
+    products.map((entry) => ({
+      params: { lang, slug: entry.data.slug },
+      props: { product: entry.data },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { product } = Astro.props;
+---
+
+<ProductView locale={lang} product={product} />

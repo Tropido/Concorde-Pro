@@ -1,0 +1,255 @@
+---
+import { Picture, getImage as astroGetImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductCard from '@/components/ProductCard.astro';
+
+export interface ProjectData {
+  slug: string;
+  placeholder: boolean;
+  title: LocalizedText;
+  type: LocalizedText;
+  place: LocalizedText;
+  guests: string;
+  date: LocalizedText;
+  heroImage: string;
+  alt: LocalizedText;
+  story: { fr: string[]; en: string[]; ar: string[] };
+  gallery: string[];
+  productsUsed: string[];
+}
+
+interface Props {
+  locale: Locale;
+  project: ProjectData;
+}
+
+const { locale, project } = Astro.props;
+const dict = getDict(locale);
+
+const productsCol = await getCollection('products');
+const usedProducts = productsCol.filter((p) => project.productsUsed.includes(p.data.slug));
+
+const galleryItems = await Promise.all(
+  project.gallery.map(async (key, idx) => {
+    const meta = getImage(key);
+    const full = await astroGetImage({ src: meta, width: 1600, format: 'webp', quality: 88 });
+    return { meta, fullSrc: full.src, alt: `${tField(project.alt, locale)} — ${idx + 1}` };
+  })
+);
+
+const title = tField(project.title, locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={`/realisations/${project.slug}`}
+  title={title}
+  loadLightboxCss={true}
+>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      {
+        project.placeholder && (
+          <p class="t-nav dev-tag">{dict.realisations.placeholderBanner}</p>
+        )
+      }
+      <p class="t-nav page-hero__kicker" data-hero-enter>{tField(project.type, locale)}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter>{title}</h1>
+    </div>
+  </section>
+
+  <!-- Hero Landscape Photo -->
+  <section class="case-hero-media">
+    <div class="case-hero-frame" data-clip-reveal>
+      <Picture
+        src={getImage(project.heroImage)}
+        formats={['avif', 'webp']}
+        widths={[768, 1280, 1800]}
+        sizes="100vw"
+        alt={tField(project.alt, locale)}
+        loading="eager"
+        class="case-hero-img"
+      />
+    </div>
+  </section>
+
+  <!-- Facts Strip -->
+  <section class="surface-white case-facts-band">
+    <div class="container">
+      <dl class="facts-grid">
+        <div>
+          <dt class="t-nav t-muted">{dict.realisations.factsType}</dt>
+          <dd>{tField(project.type, locale)}</dd>
+        </div>
+        <div>
+          <dt class="t-nav t-muted">{dict.realisations.factsPlace}</dt>
+          <dd>{tField(project.place, locale)}</dd>
+        </div>
+        <div>
+          <dt class="t-nav t-muted">{dict.realisations.factsGuests}</dt>
+          <dd>{project.guests}</dd>
+        </div>
+        <div>
+          <dt class="t-nav t-muted">{dict.realisations.factsDate}</dt>
+          <dd>{tField(project.date, locale)}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Story in 3 Short Parts -->
+  <section class="section-pad surface-paper">
+    <div class="container story-grid" data-reveal-group>
+      {
+        project.story[locale].map((para, idx) => (
+          <div class="story-part" data-reveal>
+            <span class="t-nav t-muted">0{idx + 1}</span>
+            <p>{para}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Gallery with GLightbox -->
+  <section class="section-pad surface-white">
+    <div class="container" data-reveal-group>
+      <h2 class="t-h2 case-subhead" data-reveal set:html={dict.realisations.galleryTitle} />
+      <div class="case-gallery" data-reveal>
+        {
+          galleryItems.map((item) => (
+            <a
+              href={item.fullSrc}
+              class="case-gallery-item img-frame img-zoom"
+              data-gallery-lightbox
+              data-gallery={project.slug}
+            >
+              <Picture
+                src={item.meta}
+                formats={['avif', 'webp']}
+                widths={[520, 900]}
+                sizes="(max-width: 768px) 100vw, 46vw"
+                alt={item.alt}
+                loading="lazy"
+                class="case-gallery-img"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pieces Used -->
+  {
+    usedProducts.length > 0 && (
+      <section class="section-pad surface-paper">
+        <div class="container" data-reveal-group>
+          <h2 class="t-h2 case-subhead" data-reveal set:html={dict.realisations.piecesUsed} />
+          <div class="used-grid" data-reveal>
+            {usedProducts.map((p) => <ProductCard product={p.data} locale={locale} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .dev-tag {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-light);
+    background-color: var(--white);
+  }
+
+  .case-hero-frame {
+    width: 100%;
+    max-height: 76svh;
+    overflow: hidden;
+  }
+
+  .case-hero-frame :global(picture),
+  .case-hero-img {
+    width: 100%;
+    height: 100%;
+    max-height: 76svh;
+    object-fit: cover;
+  }
+
+  .case-facts-band {
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 32px;
+  }
+
+  .facts-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .facts-grid dd {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 300;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .story-part {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 20px;
+  }
+
+  .case-subhead {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .case-gallery-item {
+    aspect-ratio: 3 / 2;
+  }
+
+  .case-gallery-item :global(picture),
+  .case-gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .used-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 960px) {
+    .facts-grid,
+    .used-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-grid,
+    .case-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

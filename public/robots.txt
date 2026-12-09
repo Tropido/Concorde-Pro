@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://concorde-events.tn/sitemap-index.xml

@@ -1,0 +1,134 @@
+---
+import { SITE, type Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<section class="newsletter-band section-pad surface-stone">
+  <div class="container newsletter-grid" data-reveal-group>
+    <div class="newsletter-copy" data-reveal>
+      <p class="t-nav t-muted newsletter-kicker">{dict.home.newsletterKicker}</p>
+      <h2 class="t-h2" set:html={dict.home.newsletterTitle} />
+      <p class="newsletter-body">{dict.home.newsletterBody}</p>
+    </div>
+
+    <form
+      class="newsletter-form"
+      data-newsletter-form
+      data-endpoint={SITE.formEndpoint}
+      data-success={dict.home.newsletterSuccess}
+      data-reveal
+    >
+      <label for={`newsletter-email-${locale}`} class="sr-only">{dict.home.newsletterPlaceholder}</label>
+      <input
+        id={`newsletter-email-${locale}`}
+        type="email"
+        name="email"
+        required
+        placeholder={dict.home.newsletterPlaceholder}
+        autocomplete="email"
+      />
+      <button type="submit" class="editorial-link editorial-link--plain newsletter-btn">
+        <span>{dict.home.newsletterSubmit}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="newsletter-status t-nav" data-newsletter-status aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  function bindNewsletter() {
+    document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+        const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+        const endpoint = form.dataset.endpoint || '';
+        const email = emailInput?.value.trim() || '';
+        if (!email) return;
+
+        if (endpoint) {
+          try {
+            await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ type: 'newsletter', email }),
+            });
+          } catch {
+            // graceful fallback
+          }
+        }
+
+        if (status) status.textContent = form.dataset.success || 'Merci.';
+        if (emailInput) emailInput.value = '';
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindNewsletter);
+</script>
+
+<style>
+  .newsletter-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: end;
+  }
+
+  .newsletter-kicker {
+    margin-bottom: 14px;
+  }
+
+  .newsletter-body {
+    margin-top: 16px;
+    max-width: 46ch;
+    opacity: 0.78;
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 10px;
+  }
+
+  .newsletter-form input {
+    flex: 1 1 200px;
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    font-size: var(--fs-body);
+  }
+
+  .newsletter-form input:focus {
+    outline: none;
+  }
+
+  .newsletter-btn {
+    flex-shrink: 0;
+  }
+
+  .newsletter-status {
+    width: 100%;
+    color: var(--ink);
+    min-height: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .newsletter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

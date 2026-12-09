@@ -1,0 +1,84 @@
+---
+import { SITE, type Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<BaseLayout locale={locale} currentPath="/confidentialite" title={dict.footer.privacy}>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <h1 class="t-hero" data-hero-enter set:html={dict.legal.privacyTitle} />
+    </div>
+  </section>
+
+  <section class="section-pad surface-white">
+    <div class="container legal-body">
+      <h2>
+        {
+          locale === 'ar'
+            ? 'جمع البيانات الشخصية'
+            : locale === 'en'
+              ? 'Personal Data Collected'
+              : 'Données collectées'
+        }
+      </h2>
+      <p>
+        {
+          locale === 'ar'
+            ? 'تُستخدم البيانات المقدمة عبر نماذج طلب عرض السعر (الاسم، الهاتف، البريد الإلكتروني، تفاصيل المناسبة) حصراً للرد على طلبكم وإعداد العرض المناسب.'
+            : locale === 'en'
+              ? 'Information submitted through our quote forms (name, phone, email, event details) is used solely to answer your enquiry and prepare your proposal.'
+              : 'Les informations transmises via nos formulaires de devis (nom, téléphone, e-mail, détails de votre événement) sont utilisées exclusivement pour répondre à votre demande et établir votre proposition.'
+        }
+      </p>
+
+      <h2>{locale === 'ar' ? 'ملفات تعريف الارتباط والتخزين المحلي' : locale === 'en' ? 'Cookies & Local Storage' : 'Cookies & stockage local'}</h2>
+      <p>
+        {
+          locale === 'ar'
+            ? 'يستخدم الموقع التخزين المحلي للمتصفح لحفظ قائمة اختياراتك. لا يتم تفعيل أي أداة تتبع قبل موافقتك الصريحة.'
+            : locale === 'en'
+              ? 'We use browser local storage solely to remember your furniture selection. No analytics or tracking script runs before your explicit consent.'
+              : 'Nous utilisons le stockage local de votre navigateur uniquement pour conserver votre sélection de pièces. Aucun traceur de mesure d’audience n’est activé sans votre consentement préalable.'
+        }
+      </p>
+
+      <h2>{locale === 'ar' ? 'حقوقكم' : locale === 'en' ? 'Your Rights' : 'Vos droits'}</h2>
+      <p>
+        {
+          locale === 'ar'
+            ? `يمكنكم طلب الاطلاع على بياناتكم أو تعديلها أو حذفها في أي وقت عبر مراسلتنا على ${SITE.email}.`
+            : locale === 'en'
+              ? `You may request access, correction or deletion of your personal data at any time by writing to ${SITE.email}.`
+              : `Vous pouvez demander l’accès, la rectification ou la suppression de vos données à tout moment en écrivant à ${SITE.email}.`
+        }
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-body {
+    max-width: 72ch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .legal-body h2 {
+    font-size: clamp(26px, 2.2vw, 34px);
+    margin-top: 20px;
+  }
+
+  .legal-body p {
+    opacity: 0.84;
+    line-height: 1.65;
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource-variable/syne';
+import '@fontsource/amiri/400.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+
+import { SITE, type Locale } from '@/config/site';
+import { getDict, getDir, getHtmlLang, localizePath } from '@/i18n/utils';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import StickyBanner from '@/components/StickyBanner.astro';
+import SelectionDrawer from '@/components/SelectionDrawer.astro';
+import CookieBanner from '@/components/CookieBanner.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  title?: string;
+  description?: string;
+  overHero?: boolean;
+  hideStickyBanner?: boolean;
+  loadSplideCss?: boolean;
+  loadLightboxCss?: boolean;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  locale,
+  currentPath,
+  title,
+  description,
+  overHero = false,
+  hideStickyBanner = false,
+  loadSplideCss = false,
+  loadLightboxCss = false,
+  ogImage = '/images/og-default.jpg',
+  jsonLd,
+} = Astro.props;
+
+const dict = getDict(locale);
+const dir = getDir(locale);
+const htmlLang = getHtmlLang(locale);
+const pageTitle = title ? `${title} — ${SITE.brandName}` : dict.meta.siteTitle;
+const pageDescription = description || dict.meta.defaultDescription;
+
+const canonicalUrl = new URL(localizePath(currentPath, locale), SITE.url).toString();
+const frUrl = new URL(localizePath(currentPath, 'fr'), SITE.url).toString();
+const enUrl = new URL(localizePath(currentPath, 'en'), SITE.url).toString();
+const arUrl = new URL(localizePath(currentPath, 'ar'), SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.brandName,
+  url: SITE.url,
+  image: ogImageUrl,
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.fr,
+    addressLocality: SITE.city,
+    addressCountry: SITE.country,
+  },
+  areaServed: 'TN',
+  sameAs: [SITE.social.instagram, SITE.social.facebook],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="alternate" hreflang="fr-TN" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ar-TN" href={arUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Enable progressive scroll reveal only when JS runs -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <ClientRouter />
+  </head>
+  <body>
+    <Header locale={locale} currentPath={currentPath} overHero={overHero} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    {!hideStickyBanner && <StickyBanner locale={locale} />}
+    <Footer locale={locale} currentPath={currentPath} />
+    <SelectionDrawer locale={locale} />
+    <CookieBanner locale={locale} />
+
+    <div
+      id="selection-live-region"
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      data-added-label={dict.selection.addedAnnouncement}
+    >
+    </div>
+
+    {loadSplideCss && <style is:global>@import '@splidejs/splide/css/core';</style>}
+    {loadLightboxCss && <style is:global>@import 'glightbox/dist/css/glightbox.min.css';</style>}
+
+    <script>
+      import { initMotion, cleanupMotion } from '@/scripts/motion';
+      import { bindQuickAddButtons } from '@/scripts/selection';
+
+      let cleanupCarouselsFn: (() => void) | null = null;
+
+      async function bootPage() {
+        document.documentElement.classList.add('js');
+        bindQuickAddButtons();
+        initMotion();
+
+        const needsCarousels = Boolean(
+          document.querySelector(
+            '[data-hero-splide], [data-projects-splide], [data-process-splide], [data-product-main-splide], [data-gallery-lightbox], [data-drag-scroll]'
+          )
+        );
+        if (needsCarousels) {
+          const mod = await import('@/scripts/carousels');
+          mod.initCarousels();
+          cleanupCarouselsFn = mod.cleanupCarousels;
+        }
+      }
+
+      document.addEventListener('astro:page-load', () => {
+        void bootPage();
+      });
+
+      document.addEventListener('astro:before-swap', () => {
+        cleanupMotion();
+        cleanupCarouselsFn?.();
+        cleanupCarouselsFn = null;
+      });
+    </script>
+  </body>
+</html>

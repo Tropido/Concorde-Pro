@@ -1,0 +1,207 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const collectionUrl = localizePath('/collection', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath="/ma-selection"
+  title={dict.nav.selection}
+  description={dict.selection.intro}
+  hideStickyBanner={true}
+>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.selection.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.selection.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.selection.intro}</p>
+    </div>
+  </section>
+
+  <section class="section-pad surface-white">
+    <div class="container selection-layout">
+      <!-- Left: Editable Selection List -->
+      <div
+        class="selection-list-col"
+        data-selection-page-list
+        data-empty-title={dict.selection.emptyTitle}
+        data-empty-body={dict.selection.emptyBody}
+        data-browse-label={dict.selection.browseCta}
+        data-browse-url={collectionUrl}
+        data-remove-label={dict.selection.remove}
+        data-clear-label={dict.selection.clearAll}
+        data-total-label={dict.selection.totalPieces}
+        data-product-base={localizePath('/produit/', locale)}
+      >
+        <div data-selection-rows></div>
+      </div>
+
+      <!-- Right: Quote Form -->
+      <div class="selection-form-col surface-paper">
+        <QuoteForm locale={locale} mode="standard" includeSelection={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    getSelection,
+    getTotalCount,
+    updateSelectionQty,
+    removeFromSelection,
+    clearSelection,
+  } from '@/scripts/selection';
+
+  function renderSelectionPage() {
+    const root = document.querySelector<HTMLElement>('[data-selection-page-list]');
+    const rowsContainer = root?.querySelector<HTMLElement>('[data-selection-rows]');
+    if (!root || !rowsContainer) return;
+
+    const items = getSelection();
+    if (!items.length) {
+      rowsContainer.innerHTML = `
+        <div class="sel-empty">
+          <h2 class="t-h2">${root.dataset.emptyTitle || ''}</h2>
+          <p class="t-muted" style="margin-top: 14px; max-width: 44ch;">${root.dataset.emptyBody || ''}</p>
+          <a href="${root.dataset.browseUrl || '/collection'}" class="editorial-link" style="margin-top: 24px;">
+            <span>${root.dataset.browseLabel || ''}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    const total = getTotalCount(items);
+    const base = root.dataset.productBase || '/produit/';
+
+    rowsContainer.innerHTML = `
+      <div class="sel-head">
+        <p class="t-nav t-muted">${total} ${root.dataset.totalLabel || ''}</p>
+        <button type="button" class="t-nav sel-clear" data-sel-clear>${root.dataset.clearLabel || ''}</button>
+      </div>
+      <div class="sel-items">
+        ${items
+          .map(
+            (item) => `
+          <div class="sel-row" data-slug="${item.slug}" data-finish="${item.finish.replace(/"/g, '&quot;')}">
+            <div class="sel-row__info">
+              <a href="${base}${item.slug}" class="sel-row__name">${item.name}</a>
+              ${item.finish ? `<p class="t-nav t-muted">${item.finish}</p>` : ''}
+              <button type="button" class="t-nav sel-row__remove" data-sel-remove>${root.dataset.removeLabel || ''}</button>
+            </div>
+            <div class="sel-row__qty">
+              <button type="button" class="qty-btn" data-sel-delta="-1" aria-label="−">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button type="button" class="qty-btn" data-sel-delta="1" aria-label="+">+</button>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+
+    rowsContainer.querySelector<HTMLButtonElement>('[data-sel-clear]')?.addEventListener('click', () => {
+      clearSelection();
+    });
+
+    rowsContainer.querySelectorAll<HTMLElement>('.sel-row').forEach((row) => {
+      const slug = row.dataset.slug || '';
+      const finish = row.dataset.finish || '';
+      row.querySelectorAll<HTMLButtonElement>('[data-sel-delta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = getSelection().find((x) => x.slug === slug && x.finish === finish);
+          updateSelectionQty(slug, finish, (cur?.qty || 1) + Number(btn.dataset.selDelta || 0));
+        });
+      });
+      row.querySelector<HTMLButtonElement>('[data-sel-remove]')?.addEventListener('click', () => {
+        removeFromSelection(slug, finish);
+      });
+    });
+  }
+
+  window.addEventListener('concorde:selection-changed', renderSelectionPage);
+  document.addEventListener('astro:page-load', renderSelectionPage);
+</script>
+
+<style>
+  .selection-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .selection-form-col {
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--border-light);
+  }
+
+  :global(.sel-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  :global(.sel-clear) {
+    color: var(--muted);
+    border-bottom: 1px solid currentColor;
+  }
+
+  :global(.sel-row) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  :global(.sel-row__info) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.sel-row__name) {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  :global(.sel-row__remove) {
+    align-self: flex-start;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  :global(.sel-row__qty) {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+  }
+
+  :global(.sel-empty) {
+    padding-block: 24px;
+  }
+
+  @media (max-width: 960px) {
+    .selection-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

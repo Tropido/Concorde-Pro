@@ -1,0 +1,80 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<section class="process-section section-pad surface-white">
+  <div class="container" data-reveal-group>
+    <div class="process-head" data-reveal>
+      <p class="t-nav t-muted">{dict.home.processKicker}</p>
+      <h2 class="t-h2" set:html={dict.home.processTitle} />
+    </div>
+
+    <div class="process-slider splide" data-process-splide data-reveal>
+      <div class="splide__track">
+        <ul class="splide__list process-grid">
+          {
+            dict.home.processSteps.map((step) => (
+              <li class="splide__slide process-card">
+                <span class="process-num t-nav t-muted">{step.num}</span>
+                <h3 class="process-title">{step.title}</h3>
+                <p class="process-body">{step.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: clamp(36px, 4vw, 60px);
+  }
+
+  .process-card {
+    border-top: 1px solid var(--border-light);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .process-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.2vw, 34px);
+    font-weight: 300;
+    line-height: 1.08;
+  }
+
+  .process-body {
+    opacity: 0.78;
+    font-size: 15px;
+  }
+
+  /* Above 980px, Splide destroys itself and becomes a clean 4-column grid */
+  @media (min-width: 980px) {
+    .process-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 44px);
+      transform: none !important;
+    }
+
+    .process-card {
+      width: auto !important;
+      margin: 0 !important;
+    }
+  }
+</style>

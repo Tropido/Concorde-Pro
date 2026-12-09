@@ -1,0 +1,140 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from '@/lib/images';
+
+interface Props {
+  kicker?: string;
+  titleHtml: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+  imageKey: string;
+  imageAlt: string;
+  imageRatio?: '3/2' | '3/4' | '4/5';
+  reverse?: boolean;
+  surface?: 'paper' | 'white';
+}
+
+const {
+  kicker,
+  titleHtml,
+  body,
+  ctaLabel,
+  ctaHref,
+  imageKey,
+  imageAlt,
+  imageRatio = '3/2',
+  reverse = false,
+  surface = 'paper',
+} = Astro.props;
+---
+
+<section class={`split-section surface-${surface}`}>
+  <div class={`split-grid ${reverse ? 'is-reverse' : ''}`} data-reveal-group>
+    <div class="split-media" data-clip-reveal data-parallax>
+      <div class={`split-frame ratio-${imageRatio.replace('/', '-')}`}>
+        <Picture
+          src={getImage(imageKey)}
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1400]}
+          sizes="(max-width: 960px) 100vw, 50vw"
+          alt={imageAlt}
+          loading="lazy"
+          class="split-img"
+        />
+      </div>
+    </div>
+
+    <div class="split-copy">
+      <div class="split-copy__inner">
+        {kicker && <p class="t-nav t-muted split-kicker" data-reveal>{kicker}</p>}
+        <h2 class="t-h2 split-title" data-reveal set:html={titleHtml} />
+        <p class="split-body" data-reveal>{body}</p>
+        <div class="split-action" data-reveal>
+          <a href={ctaHref} class="editorial-link">
+            <span>{ctaLabel}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: min(82svh, 760px);
+  }
+
+  .split-grid.is-reverse .split-media {
+    order: 2;
+  }
+
+  .split-grid.is-reverse .split-copy {
+    order: 1;
+  }
+
+  .split-media {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--stone);
+  }
+
+  .split-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+  }
+
+  .split-frame :global(picture),
+  .split-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .split-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(48px, 6vw, 96px) clamp(24px, 5vw, 84px);
+  }
+
+  .split-copy__inner {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .split-kicker {
+    margin-bottom: 18px;
+  }
+
+  .split-title {
+    margin-bottom: 24px;
+  }
+
+  .split-body {
+    opacity: 0.84;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 960px) {
+    .split-grid {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .split-grid.is-reverse .split-media,
+    .split-grid.is-reverse .split-copy {
+      order: initial;
+    }
+
+    .split-frame {
+      min-height: 320px;
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

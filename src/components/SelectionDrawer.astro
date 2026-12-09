@@ -1,0 +1,278 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const selectionUrl = localizePath('/ma-selection', locale);
+const collectionUrl = localizePath('/collection', locale);
+---
+
+<div
+  id="selection-drawer"
+  class="drawer-backdrop"
+  data-selection-drawer
+  data-empty-title={dict.selection.emptyTitle}
+  data-empty-body={dict.selection.emptyBody}
+  data-remove-label={dict.selection.remove}
+  data-browse-url={collectionUrl}
+  data-browse-label={dict.selection.browseCta}
+  hidden
+  aria-hidden="true"
+>
+  <div class="drawer-panel surface-paper" role="dialog" aria-modal="true" aria-labelledby="drawer-heading">
+    <div class="drawer-head">
+      <h2 id="drawer-heading" class="t-h2 drawer-title">{dict.selection.drawerTitle}</h2>
+      <button type="button" class="t-nav drawer-close" data-close-drawer>
+        {dict.nav.close}
+      </button>
+    </div>
+
+    <div class="drawer-body" data-drawer-list></div>
+
+    <div class="drawer-foot">
+      <a href={selectionUrl} class="btn-solid drawer-cta" data-close-drawer>
+        <span>{dict.selection.drawerCheckout}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    getSelection,
+    getTotalCount,
+    updateSelectionQty,
+    removeFromSelection,
+    type SelectionItem,
+  } from '@/scripts/selection';
+
+  function syncCounters() {
+    const count = getTotalCount();
+    document.querySelectorAll<HTMLElement>('[data-selection-count]').forEach((el) => {
+      el.textContent = `(${count})`;
+    });
+  }
+
+  function renderDrawer() {
+    const drawer = document.querySelector<HTMLElement>('[data-selection-drawer]');
+    const list = document.querySelector<HTMLElement>('[data-drawer-list]');
+    if (!drawer || !list) return;
+
+    const items: SelectionItem[] = getSelection();
+    if (!items.length) {
+      list.innerHTML = `
+        <div class="drawer-empty">
+          <p class="drawer-empty__title">${drawer.dataset.emptyTitle || ''}</p>
+          <p class="t-muted drawer-empty__body">${drawer.dataset.emptyBody || ''}</p>
+          <a href="${drawer.dataset.browseUrl || '/collection'}" class="editorial-link" style="margin-top: 20px;">
+            <span>${drawer.dataset.browseLabel || 'Collection'}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = items
+      .map(
+        (item) => `
+        <div class="drawer-item" data-slug="${item.slug}" data-finish="${item.finish.replace(/"/g, '&quot;')}">
+          <div class="drawer-item__info">
+            <p class="drawer-item__name">${item.name}</p>
+            ${item.finish ? `<p class="t-nav t-muted">${item.finish}</p>` : ''}
+            <button type="button" class="t-nav drawer-item__remove" data-drawer-remove>
+              ${drawer.dataset.removeLabel || 'Retirer'}
+            </button>
+          </div>
+          <div class="drawer-item__qty">
+            <button type="button" class="qty-btn" data-qty-delta="-1" aria-label="-">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button type="button" class="qty-btn" data-qty-delta="1" aria-label="+">+</button>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    list.querySelectorAll<HTMLElement>('.drawer-item').forEach((row) => {
+      const slug = row.dataset.slug || '';
+      const finish = row.dataset.finish || '';
+      row.querySelectorAll<HTMLButtonElement>('[data-qty-delta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const current = getSelection().find((x) => x.slug === slug && x.finish === finish);
+          const next = (current?.qty || 1) + Number(btn.dataset.qtyDelta || 0);
+          updateSelectionQty(slug, finish, next);
+        });
+      });
+      row.querySelector<HTMLButtonElement>('[data-drawer-remove]')?.addEventListener('click', () => {
+        removeFromSelection(slug, finish);
+      });
+    });
+  }
+
+  function bindDrawer() {
+    syncCounters();
+    renderDrawer();
+
+    const drawer = document.querySelector<HTMLElement>('[data-selection-drawer]');
+    if (!drawer) return;
+
+    const openDrawer = () => {
+      renderDrawer();
+      drawer.hidden = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-open-drawer]').forEach((btn) => {
+      if (btn.dataset.drawerBound === '1') return;
+      btn.dataset.drawerBound = '1';
+      btn.addEventListener('click', openDrawer);
+    });
+
+    drawer.querySelectorAll<HTMLElement>('[data-close-drawer]').forEach((btn) => {
+      if (btn.dataset.closeBound === '1') return;
+      btn.dataset.closeBound = '1';
+      btn.addEventListener('click', closeDrawer);
+    });
+
+    if (drawer.dataset.backdropBound !== '1') {
+      drawer.dataset.backdropBound = '1';
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+      });
+    }
+  }
+
+  window.addEventListener('concorde:selection-changed', () => {
+    syncCounters();
+    renderDrawer();
+  });
+
+  document.addEventListener('astro:page-load', bindDrawer);
+</script>
+
+<style>
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    background-color: rgba(26, 24, 24, 0.52);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .drawer-backdrop[hidden] {
+    display: none;
+  }
+
+  .drawer-panel {
+    width: min(460px, 100%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(--border-light);
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .drawer-title {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+  }
+
+  .drawer-foot {
+    padding: 20px 28px 28px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .drawer-cta {
+    width: 100%;
+  }
+
+  :global(.drawer-empty) {
+    padding-block: 48px;
+  }
+
+  :global(.drawer-empty__title) {
+    font-family: var(--font-display);
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  :global(.drawer-item) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  :global(.drawer-item__info) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.drawer-item__name) {
+    font-weight: 500;
+  }
+
+  :global(.drawer-item__remove) {
+    align-self: flex-start;
+    margin-top: 4px;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  :global(.drawer-item__remove:hover) {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  :global(.drawer-item__qty) {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+  }
+
+  :global(.qty-btn) {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+
+  :global(.qty-val) {
+    min-width: 34px;
+    text-align: center;
+    font-size: 13px;
+  }
+</style>

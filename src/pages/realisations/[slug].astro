@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectView from '@/views/ProjectView.astro';
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('projects');
+  const real = allProjects.filter((p) => !p.data.placeholder);
+  const visible = real.length > 0 ? real : import.meta.env.DEV ? allProjects.slice(0, 2) : [];
+  return visible.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { project: entry.data },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectView locale="fr" project={project} />

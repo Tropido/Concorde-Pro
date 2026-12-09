@@ -1,0 +1,167 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from '@/lib/images';
+import type { Locale } from '@/config/site';
+import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
+
+export interface ProjectTeaser {
+  slug: string;
+  placeholder: boolean;
+  ratio: '3:4' | '3:2';
+  title: LocalizedText;
+  place: LocalizedText;
+  date: LocalizedText;
+  coverImage: string;
+  alt: LocalizedText;
+}
+
+interface Props {
+  locale: Locale;
+  projects: ProjectTeaser[];
+}
+
+const { locale, projects } = Astro.props;
+const dict = getDict(locale);
+const isDev = import.meta.env.DEV;
+---
+
+<section class="projects-section section-pad surface-paper">
+  <div class="container projects-head" data-reveal-group>
+    <div>
+      <p class="t-nav t-muted" data-reveal>{dict.home.realisationsKicker}</p>
+      <h2 class="t-h2" data-reveal set:html={dict.home.realisationsTitle} />
+    </div>
+    <div data-reveal>
+      <a href={localizePath('/realisations', locale)} class="editorial-link">
+        <span>{dict.home.realisationsCta}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="projects-carousel splide" data-projects-splide>
+    <div class="splide__arrows container projects-arrows">
+      <button class="splide__arrow splide__arrow--prev t-nav" type="button" aria-label="Previous">←</button>
+      <button class="splide__arrow splide__arrow--next t-nav" type="button" aria-label="Next">→</button>
+    </div>
+
+    <div class="splide__track projects-track">
+      <ul class="splide__list">
+        {
+          projects.map((project) => {
+            const href =
+              !project.placeholder || isDev
+                ? localizePath(`/realisations/${project.slug}`, locale)
+                : localizePath('/realisations', locale);
+            return (
+              <li class={`splide__slide project-slide project-slide--${project.ratio === '3:4' ? 'portrait' : 'landscape'}`}>
+                <a href={href} class="project-card">
+                  <div class="project-card__media img-frame img-zoom">
+                    <Picture
+                      src={getImage(project.coverImage)}
+                      formats={['avif', 'webp']}
+                      widths={[480, 760]}
+                      sizes="(max-width: 768px) 80vw, 480px"
+                      alt={tField(project.alt, locale)}
+                      loading="lazy"
+                      class="project-card__img"
+                    />
+                  </div>
+                  <div class="project-card__meta">
+                    <h3 class="project-card__title">{tField(project.title, locale)}</h3>
+                    <p class="t-nav t-muted">
+                      {tField(project.place, locale)} · {tField(project.date, locale)}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: clamp(28px, 3vw, 40px);
+  }
+
+  .projects-head p {
+    margin-bottom: 12px;
+  }
+
+  .projects-arrows {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .projects-arrows .splide__arrow {
+    position: static;
+    transform: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-light);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    transition: opacity var(--dur-link) ease, border-color var(--dur-link) ease;
+  }
+
+  .projects-arrows .splide__arrow:hover {
+    border-color: var(--ink);
+  }
+
+  .projects-track {
+    padding-inline: var(--gutter);
+  }
+
+  .project-slide--portrait {
+    width: clamp(270px, 28vw, 390px);
+  }
+
+  .project-slide--landscape {
+    width: clamp(320px, 42vw, 580px);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-slide--portrait .project-card__media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .project-slide--landscape .project-card__media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .project-card__media :global(picture),
+  .project-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .project-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2vw, 30px);
+    font-weight: 300;
+  }
+</style>

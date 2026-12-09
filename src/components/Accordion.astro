@@ -1,0 +1,155 @@
+---
+interface AccordionItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: AccordionItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="accordion" data-accordion>
+  {
+    items.map((item, idx) => (
+      <div class="accordion-item" data-acc-item>
+        <button
+          type="button"
+          class="accordion-trigger"
+          aria-expanded={idx === 0 ? 'true' : 'false'}
+          aria-controls={`acc-panel-${item.id}`}
+          id={`acc-btn-${item.id}`}
+          data-acc-trigger
+        >
+          <span class="accordion-question">{item.question}</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <span class="bar bar-h" />
+            <span class="bar bar-v" />
+          </span>
+        </button>
+
+        <div
+          id={`acc-panel-${item.id}`}
+          class={`accordion-panel ${idx === 0 ? 'is-open' : ''}`}
+          role="region"
+          aria-labelledby={`acc-btn-${item.id}`}
+          data-acc-panel
+        >
+          <div class="accordion-panel__inner">
+            <p class="accordion-answer">{item.answer}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  function bindAccordions() {
+    document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
+      if (acc.dataset.bound === '1') return;
+      acc.dataset.bound = '1';
+
+      acc.querySelectorAll<HTMLButtonElement>('[data-acc-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('[data-acc-item]');
+          const panel = item?.querySelector<HTMLElement>('[data-acc-panel]');
+          if (!panel) return;
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          panel.classList.toggle('is-open', !isOpen);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindAccordions);
+</script>
+
+<style>
+  .accordion {
+    border-top: 1px solid var(--border-light);
+  }
+
+  .accordion-item {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: clamp(20px, 2.5vw, 30px);
+    text-align: start;
+    transition: opacity var(--dur-link) ease;
+  }
+
+  .accordion-trigger:hover {
+    opacity: 0.78;
+  }
+
+  .accordion-question {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  .accordion-icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .accordion-icon .bar {
+    position: absolute;
+    background-color: currentColor;
+    transition: transform var(--dur-accordion) var(--ease-editorial), opacity var(--dur-accordion) ease;
+  }
+
+  .accordion-icon .bar-h {
+    inset-block-start: 50%;
+    inset-inline: 0;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .accordion-icon .bar-v {
+    inset-inline-start: 50%;
+    inset-block: 0;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  .accordion-trigger[aria-expanded='true'] .bar-v {
+    transform: translateX(-50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-accordion) var(--ease-editorial);
+  }
+
+  .accordion-panel.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion-panel__inner {
+    overflow: hidden;
+  }
+
+  .accordion-answer {
+    padding-bottom: 28px;
+    max-width: 68ch;
+    opacity: 0.82;
+    line-height: 1.6;
+  }
+</style>

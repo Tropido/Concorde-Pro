@@ -1,0 +1,130 @@
+[
+  {
+    "id": "royal",
+    "number": "01",
+    "title": { "fr": "Royal doré", "en": "Gilded Royal", "ar": "ملكي ذهبي" },
+    "description": {
+      "fr": "Chaises Napoléon or brossé, lustres en cristal et roses blanches pour les grands galas et mariages de palais.",
+      "en": "Brushed gold Napoleon chairs, crystal chandeliers and white roses for grand ballroom weddings.",
+      "ar": "كراسي نابليون الذهبية وثريات الكريستال والورود البيضاء لحفلات القصور الكبرى."
+    },
+    "image": "style-royal",
+    "alt": {
+      "fr": "Salle de bal style Royal doré avec chaises Napoléon dorées et lustre en cristal",
+      "en": "Gilded Royal ballroom with gold Napoleon chairs and crystal chandelier",
+      "ar": "قاعة احتفالات بالطراز الملكي الذهبي مع كراسي نابليون وثريا كريستال"
+    }
+  },
+  {
+    "id": "boheme",
+    "number": "02",
+    "title": { "fr": "Bohème chic", "en": "Boho Editorial", "ar": "بوهيمي راقٍ" },
+    "description": {
+      "fr": "Rotin tressé, velours terracotta, tapis berbères et lumière de fin d'après-midi dans un jardin méditerranéen.",
+      "en": "Woven rattan, terracotta velvet, Berber rugs and dusk light in a Mediterranean garden.",
+      "ar": "خيزران مجدول، مخمل التراكوتا وسجاد بربري في حديقة متوسطية عند الغروب."
+    },
+    "image": "style-boheme",
+    "alt": {
+      "fr": "Fauteuil paon en rotin avec coussins terracotta dans un jardin au crépuscule",
+      "en": "Rattan peacock chair with terracotta cushions in a dusk Mediterranean garden",
+      "ar": "كرسي طاووس من الخيزران مع وسائد تراكوتا في حديقة عند الغسق"
+    }
+  },
+  {
+    "id": "minimal",
+    "number": "03",
+    "title": { "fr": "Blanc minimal", "en": "Minimal White", "ar": "أبيض مينيمال" },
+    "description": {
+      "fr": "Chaises Fantôme transparentes, lin blanc immaculé et fleurs sculpturales dans une lumière architecturale.",
+      "en": "Transparent ghost chairs, crisp white linen and sculptural white florals in soft architectural daylight.",
+      "ar": "كراسي شفافة، كتان أبيض نقي وتنسيقات زهور بيضاء في ضوء معماري هادئ."
+    },
+    "image": "style-minimal",
+    "alt": {
+      "fr": "Table de réception immaculée avec chaises transparentes sous une tente blanche",
+      "en": "All-white reception dining table with ghost chairs under a white tent",
+      "ar": "مائدة استقبال بيضاء نقية مع كراسي شفافة تحت خيمة بيضاء"
+    }
+  },
+  {
+    "id": "oriental",
+    "number": "04",
+    "title": { "fr": "Oriental moderne", "en": "Modern Oriental", "ar": "شرقي معاصر" },
+    "description": {
+      "fr": "Banquettes basses structurées, laiton ciselé et matières précieuses revisitant l'hospitalité tunisienne.",
+      "en": "Tailored low banquettes, pierced brass and rich textiles reimagining Tunisian hospitality.",
+      "ar": "جلسات منخفضة، نحاس منقوش وخامات فاخرة تعيد تقديم الضيافة التونسية برؤية معاصرة."
+    },
+    "image": "style-oriental",
+    "alt": {
+      "fr": "Salon oriental contemporain dans un riad avec tapis berbères et lanternes en laiton",
+      "en": "Contemporary oriental lounge in a riad with Berber rugs and brass lanterns",
+      "ar": "صالون شرقي معاصر في رياض مع سجاد بربري وفوانيس نحاسية"
+    }
+  },
+  {
+    "id": "jardin",
+    "number": "05",
+    "title": { "fr": "Jardin méditerranéen", "en": "Mediterranean Garden", "ar": "حديقة متوسطية" },
+    "description": {
+      "fr": "Longues tablées en bois sous les oliviers, lin sauge, céramiques artisanales et guirlandes chaleureuses.",
+      "en": "Long wooden tables beneath olive trees, sage linen, artisan ceramics and warm festoon light.",
+      "ar": "موائد خشبية طويلة تحت أشجار الزيتون مع كتان مريمي وخزف تقليدي وإضاءة دافئة."
+    },
+    "image": "style-jardin",
+    "alt": {
+      "fr": "Dîner de mariage en plein air dans une oliveraie tunisienne à l'heure dorée",
+      "en": "Outdoor wedding dinner in a Tunisian olive grove at golden hour",
+      "ar": "عشاء زفاف في بستان زيتون تونسي عند الساعة الذهبية"
+    }
+  },
+  {
+    "id": "gala",
+    "number": "06",
+    "title": { "fr": "Gala d'entreprise", "en": "Corporate Gala", "ar": "حفل عشاء مهني" },
+    "description": {
+      "fr": "Velours olive profond, laiton vieilli, nappages parfaits et scénographie sobre pour dîners institutionnels.",
+      "en": "Deep olive velvet, aged brass, crisp table draping and composed scenography for formal corporate dinners.",
+      "ar": "مخمل زيتوني عميق ونحاس معتّق وتنسيق متقن لحفلات الشركات والمؤسسات."
+    },
+    "image": "style-gala",
+    "alt": {
+      "fr": "Mise en place de gala avec velours olive, laiton et bougies",
+      "en": "Formal corporate gala setup with olive velvet, brass and candlelight",
+      "ar": "تنسيق حفل عشاء مهني بالمخمل الزيتوني والنحاس والشموع"
+    }
+  },
+  {
+    "id": "henne",
+    "number": "07",
+    "title": { "fr": "Nuit de henné", "en": "Henna Night", "ar": "ليلة الحناء" },
+    "description": {
+      "fr": "Carmin, or et ivoire, coussins brodés, plateaux de thé en laiton et bougies pour une outia inoubliable.",
+      "en": "Crimson, gold and ivory, embroidered cushions, brass tea trays and candlelight for an unforgettable outia.",
+      "ar": "القرمزي والذهب والعاجي مع وسائد مطرزة وصواني الشاي النحاسية والشموع لوطية لا تُنسى."
+    },
+    "image": "style-henne",
+    "alt": {
+      "fr": "Salon de nuit de henné aux coussins brodés rouge et or éclairé de lanternes",
+      "en": "Henna-night lounge with embroidered red and gold cushions lit by brass lanterns",
+      "ar": "جلسة ليلة حناء بوسائد مطرزة بالأحمر والذهبي مضاءة بالفوانيس النحاسية"
+    }
+  },
+  {
+    "id": "plage",
+    "number": "08",
+    "title": { "fr": "Bord de mer", "en": "Coastal Terrace", "ar": "شاطئ المتوسط" },
+    "description": {
+      "fr": "Canapés en lin ivoire, tables basses en laiton martelé et lanternes face à la Méditerranée à l'heure bleue.",
+      "en": "Ivory linen lounge sofas, hammered brass low tables and lanterns overlooking the Mediterranean at blue hour.",
+      "ar": "أرائك كتان عاجي وطاولات نحاسية وفوانيس مطلّة على البحر الأبيض المتوسط عند الغسق."
+    },
+    "image": "style-plage",
+    "alt": {
+      "fr": "Terrasse de réception blanche en bord de mer à Gammarth à l'heure bleue",
+      "en": "White coastal terrace reception overlooking the Mediterranean at blue hour",
+      "ar": "تراس استقبال أبيض مطل على البحر المتوسط عند الغسق"
+    }
+  }
+]

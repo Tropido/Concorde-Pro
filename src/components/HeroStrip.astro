@@ -1,0 +1,182 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from '@/lib/images';
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+
+const heroSlides = [
+  {
+    key: 'hero-01',
+    alt: {
+      fr: 'Coin salon éclairé à la bougie avec fauteuil en velours olive et table en laiton',
+      en: 'Candlelit evening lounge with olive velvet armchair and brass side table',
+      ar: 'ركن صالون مسائي مضاء بالشموع مع كرسي مخمل زيتوني وطاولة نحاسية',
+    },
+  },
+  {
+    key: 'hero-02',
+    alt: {
+      fr: 'Détail de table avec assiettes de présentation dorées, lin blanc et branches d’olivier',
+      en: 'Tabletop detail with aged-gold chargers, white linen napkins and olive sprigs',
+      ar: 'تفاصيل مائدة مع أطباق ذهبية ومناديل كتان وأغصان زيتون',
+    },
+  },
+  {
+    key: 'hero-03',
+    alt: {
+      fr: 'Fauteuil paon en rotin et coussins en velours terracotta dans un jardin méditerranéen au crépuscule',
+      en: 'Rattan peacock chair with terracotta velvet cushions in a Mediterranean garden at dusk',
+      ar: 'كرسي طاووس من الخيزران ووسائد تراكوتا في حديقة متوسطية عند الغسق',
+    },
+  },
+  {
+    key: 'hero-04',
+    alt: {
+      fr: 'Chaises Fantôme transparentes le long d’une longue table impériale sous une tente blanche',
+      en: 'Transparent ghost chairs along an imperial wooden table under a draped white tent',
+      ar: 'كراسي شفافة على امتداد مائدة إمبراطورية خشبية تحت خيمة بيضاء',
+    },
+  },
+  {
+    key: 'hero-05',
+    alt: {
+      fr: 'Salon de nuit de henné aux coussins brodés rouge et or et lanternes en laiton ajouré',
+      en: 'Henna-night lounge with embroidered red and gold cushions and pierced brass lanterns',
+      ar: 'جلسة ليلة حناء بوسائد مطرزة وفوانيس نحاسية مخرّمة',
+    },
+  },
+  {
+    key: 'hero-06',
+    alt: {
+      fr: 'Salon de réception en bord de mer à l’heure bleue avec canapés ivoire et laiton',
+      en: 'Evening reception lounge with ivory sofas and brass tables at twilight',
+      ar: 'صالون استقبال مسائي بأرائك عاجية وطاولات نحاسية عند الغسق',
+    },
+  },
+];
+---
+
+<section class="hero" aria-label={dict.home.heroKicker}>
+  <div class="hero-strip splide" data-hero-splide data-parallax>
+    <div class="splide__track hero-track">
+      <ul class="splide__list hero-list">
+        {
+          heroSlides.map((slide, i) => (
+            <li class="splide__slide hero-slide">
+              <Picture
+                src={getImage(slide.key)}
+                formats={['avif', 'webp']}
+                widths={[520, 780, 1080]}
+                sizes="(max-width: 768px) 75vw, 38vw"
+                alt={slide.alt[locale]}
+                loading="eager"
+                fetchpriority={i < 2 ? 'high' : 'auto'}
+                class="hero-img"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="hero-content container">
+    <p class="t-kicker hero-kicker" data-hero-enter>{dict.home.heroKicker}</p>
+    <h1 class="t-hero hero-title" data-hero-enter set:html={dict.home.heroTitle} />
+    <div class="hero-cta-wrap" data-hero-enter>
+      <a href={localizePath('/collection', locale)} class="editorial-link hero-cta">
+        <span>{dict.home.heroCta}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    max-height: 1080px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--night);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+  }
+
+  .hero-strip {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .hero-track,
+  .hero-list {
+    height: 100%;
+  }
+
+  .hero-slide {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .hero-slide :global(picture),
+  .hero-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-hero);
+    background-image: radial-gradient(circle at center, rgba(26, 24, 24, 0.44) 0%, rgba(26, 24, 24, 0.28) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, 2.5vw, 32px);
+    padding-top: var(--header-height);
+    max-width: 1040px;
+  }
+
+  .hero-kicker {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .hero-title {
+    color: var(--white);
+    max-width: 19ch;
+  }
+
+  .hero-cta-wrap {
+    margin-top: 8px;
+  }
+
+  .hero-cta {
+    color: var(--white);
+  }
+</style>

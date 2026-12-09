@@ -1,0 +1,443 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE, type Locale } from '@/config/site';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import type { SampleProduct } from '@/data/sample-products';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductGallery from '@/components/ProductGallery.astro';
+import ProductCard from '@/components/ProductCard.astro';
+
+interface Props {
+  locale: Locale;
+  product: SampleProduct;
+}
+
+const { locale, product } = Astro.props;
+const dict = getDict(locale);
+
+const categoriesCol = await getCollection('categories');
+const productsCol = await getCollection('products');
+const projectsCol = await getCollection('projects');
+
+const category = categoriesCol.find((c) => c.data.id === product.category);
+const relatedProducts = productsCol
+  .filter((p) => product.related.includes(p.data.slug))
+  .slice(0, 4);
+
+const seenInProjects = projectsCol.filter((proj) => proj.data.productsUsed.includes(product.slug));
+const isDev = import.meta.env.DEV;
+
+const name = tField(product.name, locale);
+const desc = tField(product.description, locale);
+const alt = tField(product.alt, locale);
+const currentPath = `/produit/${product.slug}`;
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  description: desc,
+  brand: {
+    '@type': 'Brand',
+    name: SITE.brandName,
+  },
+  category: category ? tField(category.data.title, locale) : product.category,
+  url: new URL(localizePath(currentPath, locale), SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={currentPath}
+  title={name}
+  description={desc}
+  loadSplideCss={true}
+  loadLightboxCss={true}
+  jsonLd={productJsonLd}
+>
+  <section class="product-section surface-white">
+    <div class="container">
+      <div class="product-breadcrumb">
+        <a href={localizePath('/collection', locale)} class="editorial-link editorial-link--plain t-muted">
+          <span aria-hidden="true">←</span>
+          <span>{dict.product.backToCollection}</span>
+        </a>
+      </div>
+
+      <div class="product-layout">
+        <!-- Left: Splide Fade Gallery + Thumbnails + GLightbox -->
+        <div class="product-media">
+          <ProductGallery
+            imageKeys={product.gallery}
+            alt={alt}
+            fullscreenLabel={dict.product.viewFullscreen}
+          />
+        </div>
+
+        <!-- Right: Editorial Product Details -->
+        <div class="product-details" data-product-detail data-slug={product.slug} data-name={name} data-category={product.category}>
+          {
+            category && (
+              <a href={localizePath(`/collection/${category.data.slug}`, locale)} class="t-nav t-muted product-cat">
+                {tField(category.data.title, locale)}
+              </a>
+            )
+          }
+
+          <h1 class="t-h2 product-title" data-hero-enter>{name}</h1>
+          <p class="product-desc">{desc}</p>
+
+          <dl class="product-specs">
+            <div class="spec-row">
+              <dt class="t-nav t-muted">{dict.product.dimensions}</dt>
+              <dd>{product.dimensions}</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="t-nav t-muted">{dict.product.stock}</dt>
+              <dd>{product.stock} {dict.product.units}</dd>
+            </div>
+          </dl>
+
+          <!-- Swatches -->
+          <div class="product-finishes">
+            <p class="t-nav t-muted">
+              {dict.product.finishes}:
+              <span class="finish-active-name" data-active-finish-label>
+                {product.finishes[0] ? tField(product.finishes[0].label, locale) : ''}
+              </span>
+            </p>
+            <div class="swatch-list" role="radiogroup" aria-label={dict.product.finishes}>
+              {
+                product.finishes.map((fin, idx) => (
+                  <button
+                    type="button"
+                    class={`swatch-btn ${idx === 0 ? 'is-selected' : ''}`}
+                    data-finish-option
+                    data-finish-label={tField(fin.label, locale)}
+                    aria-checked={idx === 0 ? 'true' : 'false'}
+                    role="radio"
+                    title={tField(fin.label, locale)}
+                  >
+                    <span class="swatch-dot" style={`background-color: ${fin.swatch}`} />
+                    <span class="t-nav">{tField(fin.label, locale)}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Quantity & Actions -->
+          <div class="product-purchase">
+            <div class="qty-control">
+              <label for="product-qty" class="t-nav t-muted">{dict.product.quantity}</label>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" data-p-qty="-1" aria-label="−">−</button>
+                <input id="product-qty" type="number" min="1" max={product.stock} value="1" data-p-qty-input />
+                <button type="button" class="qty-btn" data-p-qty="1" aria-label="+">+</button>
+              </div>
+            </div>
+
+            <div class="product-cta-group">
+              <button
+                type="button"
+                class="btn-solid"
+                data-add-product-btn
+                data-label-default={dict.product.addToSelection}
+                data-label-added={dict.collection.addedAction}
+              >
+                {dict.product.addToSelection}
+              </button>
+
+              <a
+                href={`${localizePath('/contact', locale)}?piece=${encodeURIComponent(name)}`}
+                class="btn-outline"
+              >
+                {dict.product.requestQuote}
+              </a>
+            </div>
+          </div>
+
+          {product.sample && <p class="t-nav t-muted sample-note">{dict.product.sampleNotice}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pairs With -->
+  {
+    relatedProducts.length > 0 && (
+      <section class="section-pad surface-paper">
+        <div class="container" data-reveal-group>
+          <h2 class="t-h2 section-subhead" data-reveal set:html={dict.product.pairsWith} />
+          <div class="related-grid" data-reveal>
+            {relatedProducts.map((item) => <ProductCard product={item.data} locale={locale} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Seen In -->
+  {
+    seenInProjects.length > 0 && (
+      <section class="section-pad surface-white">
+        <div class="container" data-reveal-group>
+          <h2 class="t-h2 section-subhead" data-reveal set:html={dict.product.seenIn} />
+          <div class="seen-list" data-reveal>
+            {seenInProjects.map((proj) => {
+              const target =
+                !proj.data.placeholder || isDev
+                  ? localizePath(`/realisations/${proj.data.slug}`, locale)
+                  : localizePath('/realisations', locale);
+              return (
+                <a href={target} class="seen-row">
+                  <span class="seen-title">{tField(proj.data.title, locale)}</span>
+                  <span class="t-nav t-muted">
+                    {tField(proj.data.place, locale)} · {tField(proj.data.date, locale)}
+                  </span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  import { addToSelection } from '@/scripts/selection';
+
+  function bindProductDetail() {
+    const root = document.querySelector<HTMLElement>('[data-product-detail]');
+    if (!root || root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+
+    const finishBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-finish-option]'));
+    const finishLabelEl = root.querySelector<HTMLElement>('[data-active-finish-label]');
+    const qtyInput = root.querySelector<HTMLInputElement>('[data-p-qty-input]');
+    const addBtn = root.querySelector<HTMLButtonElement>('[data-add-product-btn]');
+
+    let selectedFinish = finishBtns[0]?.dataset.finishLabel || '';
+
+    finishBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedFinish = btn.dataset.finishLabel || '';
+        finishBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-checked', String(active));
+        });
+        if (finishLabelEl) finishLabelEl.textContent = selectedFinish;
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-p-qty]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!qtyInput) return;
+        const delta = Number(btn.dataset.pQty || 0);
+        const max = Number(qtyInput.max || 999);
+        const next = Math.max(1, Math.min(max, (Number(qtyInput.value) || 1) + delta));
+        qtyInput.value = String(next);
+      });
+    });
+
+    addBtn?.addEventListener('click', () => {
+      const slug = root.dataset.slug || '';
+      const name = root.dataset.name || '';
+      const category = root.dataset.category || '';
+      const qty = Math.max(1, Number(qtyInput?.value || 1));
+
+      addToSelection({ slug, name, finish: selectedFinish, category, qty });
+
+      const def = addBtn.dataset.labelDefault || addBtn.textContent || '';
+      const added = addBtn.dataset.labelAdded || 'Ajouté';
+      addBtn.textContent = `${added} ✓`;
+      window.setTimeout(() => {
+        addBtn.textContent = def;
+      }, 1500);
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindProductDetail);
+</script>
+
+<style>
+  .product-section {
+    padding-top: calc(var(--header-height) + clamp(28px, 4vw, 48px));
+    padding-bottom: clamp(64px, 7vw, 112px);
+  }
+
+  .product-breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(32px, 5vw, 84px);
+    align-items: start;
+  }
+
+  .product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .product-title {
+    font-size: clamp(36px, 3.6vw, 56px);
+  }
+
+  .product-desc {
+    opacity: 0.84;
+    max-width: 52ch;
+  }
+
+  .product-specs {
+    margin: 0;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .spec-row:last-child {
+    border-bottom: 0;
+  }
+
+  .spec-row dd {
+    margin: 0;
+    text-align: end;
+  }
+
+  .product-finishes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .finish-active-name {
+    color: var(--ink);
+    margin-inline-start: 6px;
+  }
+
+  .swatch-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-light);
+    transition: border-color var(--dur-link) ease;
+  }
+
+  .swatch-btn.is-selected,
+  .swatch-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(37, 35, 24, 0.25);
+  }
+
+  .product-purchase {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 8px;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+  }
+
+  .qty-stepper input {
+    width: 64px;
+    text-align: center;
+    border: 0;
+    background: transparent;
+    padding: 8px 4px;
+  }
+
+  .qty-stepper .qty-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+  }
+
+  .product-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sample-note {
+    padding-top: 8px;
+    opacity: 0.72;
+  }
+
+  .section-subhead {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .seen-list {
+    border-top: 1px solid var(--border-light);
+  }
+
+  .seen-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .seen-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 300;
+  }
+
+  @media (max-width: 960px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

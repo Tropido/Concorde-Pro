@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import ProjectView from '@/views/ProjectView.astro';
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('projects');
+  const real = allProjects.filter((p) => !p.data.placeholder);
+  const visible = real.length > 0 ? real : import.meta.env.DEV ? allProjects.slice(0, 2) : [];
+  const langs: Locale[] = ['en', 'ar'];
+  return langs.flatMap((lang) =>
+    visible.map((entry) => ({
+      params: { lang, slug: entry.data.slug },
+      props: { project: entry.data },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { project } = Astro.props;
+---
+
+<ProjectView locale={lang} project={project} />

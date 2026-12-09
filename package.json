@@ -1,0 +1,26 @@
+{
+  "name": "concorde-events",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource-variable/syne": "^5.2.5",
+    "@fontsource/amiri": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.5",
+    "@splidejs/splide": "^4.1.4",
+    "@splidejs/splide-extension-auto-scroll": "^0.5.3",
+    "astro": "^5.5.0",
+    "glightbox": "^3.3.1",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "sharp": "^0.33.5"
+  }
+}

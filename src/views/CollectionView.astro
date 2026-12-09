@@ -1,0 +1,355 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductCard from '@/components/ProductCard.astro';
+
+interface Props {
+  locale: Locale;
+  activeCategorySlug?: string;
+}
+
+const { locale, activeCategorySlug } = Astro.props;
+const dict = getDict(locale);
+
+const categoriesCol = await getCollection('categories');
+const stylesCol = await getCollection('styles');
+const productsCol = await getCollection('products');
+
+const activeCategory = activeCategorySlug
+  ? categoriesCol.find((c) => c.data.slug === activeCategorySlug)
+  : undefined;
+
+const activeCategoryId = activeCategory ? activeCategory.data.id : 'all';
+
+const currentPath = activeCategorySlug ? `/collection/${activeCategorySlug}` : '/collection';
+const pageTitle = activeCategory ? tField(activeCategory.data.title, locale) : dict.nav.collection;
+const headingHtml = activeCategory ? tField(activeCategory.data.title, locale) : dict.collection.title;
+const introText = activeCategory ? tField(activeCategory.data.description, locale) : dict.collection.intro;
+
+const finishFamilies = [
+  { id: 'or', label: { fr: 'Or', en: 'Gold', ar: 'ذهبي' } },
+  { id: 'velours', label: { fr: 'Velours', en: 'Velvet', ar: 'مخمل' } },
+  { id: 'bois', label: { fr: 'Bois', en: 'Wood', ar: 'خشب' } },
+  { id: 'lin', label: { fr: 'Lin & céramique', en: 'Linen & stone', ar: 'كتان وخزف' } },
+  { id: 'cristal', label: { fr: 'Cristal', en: 'Crystal', ar: 'كريستال' } },
+  { id: 'laiton', label: { fr: 'Laiton', en: 'Brass', ar: 'نحاس' } },
+  { id: 'cuir', label: { fr: 'Cuir', en: 'Leather', ar: 'جلد' } },
+  { id: 'rotin', label: { fr: 'Rotin', en: 'Rattan', ar: 'خيزران' } },
+];
+---
+
+<BaseLayout locale={locale} currentPath={currentPath} title={pageTitle} description={introText}>
+  <section class="page-hero surface-paper">
+    <div class="container" data-reveal-group>
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.collection.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={headingHtml} />
+      <p class="page-hero__intro" data-hero-enter>{introText}</p>
+    </div>
+  </section>
+
+  <section
+    class="catalogue-section surface-white"
+    data-catalogue
+    data-initial-category={activeCategoryId}
+    data-label-plural={dict.collection.resultsCount}
+    data-label-single={dict.collection.resultCountSingle}
+  >
+    <div class="container">
+      <!-- Filter Rows with mouse drag & touch horizontal scroll -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="t-nav t-muted filter-label">{dict.collection.filterCategory}</span>
+          <div class="chip-row" data-drag-scroll>
+            <button
+              type="button"
+              class={`chip t-nav ${activeCategoryId === 'all' ? 'is-active' : ''}`}
+              data-filter-type="category"
+              data-filter-value="all"
+            >
+              {dict.collection.allCategories}
+            </button>
+            {
+              categoriesCol.map((cat) => (
+                <button
+                  type="button"
+                  class={`chip t-nav ${activeCategoryId === cat.data.id ? 'is-active' : ''}`}
+                  data-filter-type="category"
+                  data-filter-value={cat.data.id}
+                >
+                  {tField(cat.data.title, locale)}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="t-nav t-muted filter-label">{dict.collection.filterStyle}</span>
+          <div class="chip-row" data-drag-scroll>
+            <button type="button" class="chip t-nav is-active" data-filter-type="style" data-filter-value="all">
+              {dict.collection.allStyles}
+            </button>
+            {
+              stylesCol.map((st) => (
+                <button type="button" class="chip t-nav" data-filter-type="style" data-filter-value={st.data.id}>
+                  {tField(st.data.title, locale)}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="t-nav t-muted filter-label">{dict.collection.filterFinish}</span>
+          <div class="chip-row" data-drag-scroll>
+            <button type="button" class="chip t-nav is-active" data-filter-type="finish" data-filter-value="all">
+              {dict.collection.allFinishes}
+            </button>
+            {
+              finishFamilies.map((fin) => (
+                <button type="button" class="chip t-nav" data-filter-type="finish" data-filter-value={fin.id}>
+                  {tField(fin.label, locale)}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="filter-meta">
+          <p class="t-nav t-muted" data-results-count>
+            {productsCol.length} {dict.collection.resultsCount}
+          </p>
+          <button type="button" class="t-nav filter-reset" data-filter-reset hidden>
+            {dict.collection.resetFilters}
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid: 4 desktop, 2 tablet, 2 phone -->
+      <div class="catalogue-grid" data-catalogue-grid>
+        {productsCol.map((p) => <ProductCard product={p.data} locale={locale} />)}
+      </div>
+
+      <div class="catalogue-empty" data-catalogue-empty hidden>
+        <p>{dict.collection.emptyState}</p>
+        <button type="button" class="editorial-link" data-filter-reset>
+          <span>{dict.collection.resetFilters}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Category Direct Links for SEO Crawlability -->
+      <nav class="cat-seo-nav" aria-label={dict.collection.filterCategory}>
+        <a href={localizePath('/collection', locale)} class="t-nav">{dict.collection.allCategories}</a>
+        {
+          categoriesCol.map((cat) => (
+            <a href={localizePath(`/collection/${cat.data.slug}`, locale)} class="t-nav">
+              {tField(cat.data.title, locale)}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initCatalogueFilter() {
+    const root = document.querySelector<HTMLElement>('[data-catalogue]');
+    if (!root || root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-product-card]'));
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-type]'));
+    const countEl = root.querySelector<HTMLElement>('[data-results-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-catalogue-empty]');
+    const resetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-reset]'));
+
+    const params = new URLSearchParams(window.location.search);
+    const state = {
+      category: params.get('categorie') || root.dataset.initialCategory || 'all',
+      style: params.get('style') || 'all',
+      finish: params.get('finition') || 'all',
+    };
+
+    const apply = (pushUrl = false) => {
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category || '';
+        const styles = (card.dataset.styles || '').split(',');
+        const fin = card.dataset.finish || '';
+
+        const matchCat = state.category === 'all' || cat === state.category;
+        const matchStyle = state.style === 'all' || styles.includes(state.style);
+        const matchFin = state.finish === 'all' || fin === state.finish;
+
+        const show = matchCat && matchStyle && matchFin;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      chips.forEach((chip) => {
+        const type = chip.dataset.filterType as keyof typeof state;
+        const val = chip.dataset.filterValue || 'all';
+        chip.classList.toggle('is-active', state[type] === val);
+      });
+
+      if (countEl) {
+        const label = visible === 1 ? root.dataset.labelSingle : root.dataset.labelPlural;
+        countEl.textContent = `${visible} ${label || ''}`;
+      }
+
+      if (emptyEl) emptyEl.hidden = visible > 0;
+
+      const hasFilter = state.category !== 'all' || state.style !== 'all' || state.finish !== 'all';
+      resetBtns.forEach((btn) => {
+        if (btn.closest('.filter-meta')) btn.hidden = !hasFilter;
+      });
+
+      if (pushUrl) {
+        const nextParams = new URLSearchParams();
+        if (state.category !== 'all') nextParams.set('categorie', state.category);
+        if (state.style !== 'all') nextParams.set('style', state.style);
+        if (state.finish !== 'all') nextParams.set('finition', state.finish);
+        const qs = nextParams.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState({}, '', url);
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const type = chip.dataset.filterType as keyof typeof state;
+        const val = chip.dataset.filterValue || 'all';
+        state[type] = val;
+        apply(true);
+      });
+    });
+
+    resetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = 'all';
+        state.style = 'all';
+        state.finish = 'all';
+        apply(true);
+      });
+    });
+
+    apply(false);
+  }
+
+  document.addEventListener('astro:page-load', initCatalogueFilter);
+</script>
+
+<style>
+  .catalogue-section {
+    padding-block: clamp(32px, 4vw, 56px) clamp(72px, 8vw, 128px);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 28px;
+    margin-bottom: clamp(28px, 4vw, 48px);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .filter-group {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .chip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    padding-block: 4px;
+  }
+
+  .chip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip-row.is-dragging {
+    cursor: grabbing;
+  }
+
+  .chip {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--border-light);
+    color: var(--ink);
+    background-color: transparent;
+    transition: background-color var(--dur-link) ease, color var(--dur-link) ease, border-color var(--dur-link) ease;
+  }
+
+  .chip:hover {
+    border-color: var(--ink);
+  }
+
+  .chip.is-active {
+    background-color: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+
+  .filter-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  .filter-reset {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 2.5vw, 36px) clamp(14px, 1.8vw, 24px);
+  }
+
+  .catalogue-empty {
+    padding-block: 72px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .cat-seo-nav {
+    margin-top: clamp(56px, 6vw, 88px);
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1024px) {
+    .catalogue-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .filter-group {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

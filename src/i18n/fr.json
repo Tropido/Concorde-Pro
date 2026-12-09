@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "siteTitle": "Concorde Events — Location de mobilier & scénographie en Tunisie",
+    "defaultDescription": "Location de mobilier d'exception et scénographie d'événements en Tunisie pour mariages, réceptions privées et galas d'entreprise."
+  },
+  "nav": {
+    "collection": "Collection",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "professionnels": "Professionnels",
+    "apropos": "À propos",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "selection": "Ma sélection",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "home": {
+    "heroKicker": "MOBILIER & SCÉNOGRAPHIE D'ÉVÉNEMENTS EN TUNISIE",
+    "heroTitle": "Location de mobilier <em>&amp; scénographie</em> pour <em>mariages, réceptions</em> et événements d'entreprise",
+    "heroCta": "Découvrir la collection",
+    "differentKicker": "NOTRE APPROCHE",
+    "differentTitle": "Nous faisons les choses <em>autrement</em>",
+    "differentBody": "De la première esquisse jusqu'à la dernière chaise reprise au petit matin, Concorde Events accompagne vos réceptions en Tunisie avec une exigence d'architecture intérieure. Chaque pièce est entretenue dans notre atelier, choisie pour sa justesse de proportion et livrée par nos propres équipes.",
+    "differentCta": "En savoir plus",
+    "highlightKicker": "PIÈCE SIGNATURE",
+    "highlightTitle": "Le fauteuil <em>Médaillon</em> velours olive",
+    "highlightBody": "Silhouette Louis XVI patinée, assise généreuse en velours olive profond : notre pièce emblématique dialogue aussi bien avec une table impériale en bois brut qu'avec un salon de réception contemporain.",
+    "highlightCta": "Voir la pièce",
+    "collectionTitle": "Notre <em>collection</em>",
+    "collectionCta": "Voir la collection",
+    "darkStatement": "Louer plutôt qu'acheter, <em>c'est choisir</em> l'exceptionnel à chaque événement.",
+    "darkBody": "Sans compromis sur les matières ni sur la logistique, vous accédez à une collection de mobilier et d'art de la table pensée pour composer un décor unique, livré, installé et repris avec soin.",
+    "darkCta": "Commencer ma sélection",
+    "servicesKicker": "SAVOIR-FAIRE",
+    "servicesTitle": "Nos <em>services</em>",
+    "servicesCta": "Explorer le service",
+    "stylesTitle": "Styles <em>&amp; inspiration</em>",
+    "stylesCta": "Explorer ce style",
+    "realisationsKicker": "PORTFOLIO",
+    "realisationsTitle": "Nos <em>réalisations</em>",
+    "realisationsCta": "Voir toutes les réalisations",
+    "processKicker": "EN QUATRE ÉTAPES",
+    "processTitle": "Comment <em>ça marche</em>",
+    "processSteps": [
+      {
+        "num": "01",
+        "title": "Choisissez vos pièces",
+        "body": "Parcourez la collection par catégorie ou par univers et composez votre sélection librement."
+      },
+      {
+        "num": "02",
+        "title": "Recevez votre devis",
+        "body": "Sous 24 à 48 h ouvrées, nous vérifions les disponibilités et vous envoyons une proposition détaillée."
+      },
+      {
+        "num": "03",
+        "title": "Nous livrons et installons",
+        "body": "Nos équipes acheminent et mettent en place chaque pièce selon votre plan de salle, partout en Tunisie."
+      },
+      {
+        "num": "04",
+        "title": "Nous reprenons tout",
+        "body": "À l'issue de l'événement, nous assurons le démontage et la reprise complète, sans contrainte pour vous."
+      }
+    ],
+    "proKicker": "ESPACE PROFESSIONNELS",
+    "proTitle": "Un partenaire fiable pour <em>wedding planners, hôtels</em> et agences",
+    "proBody": "Capacité grand volume, ponctualité de mise en place, équipe dédiée sur site et interlocuteur unique : nous accompagnons les professionnels de l'événementiel sur leurs productions les plus exigeantes.",
+    "proCta": "Devenir partenaire",
+    "newsletterKicker": "LETTRE ÉDITORIALE",
+    "newsletterTitle": "Nouvelles pièces <em>&amp; inspirations</em>",
+    "newsletterBody": "Recevez nos arrivages saisonniers et nos cahiers d'inspiration, sans fréquence excessive.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterSubmit": "S'inscrire",
+    "newsletterSuccess": "Merci. Votre inscription a bien été enregistrée.",
+    "finalCtaTitle": "Parlons de <em>votre événement</em>",
+    "finalCtaButton": "Demander un devis"
+  },
+  "collection": {
+    "kicker": "CATALOGUE",
+    "title": "Notre <em>collection</em>",
+    "intro": "Mobilier de réception, salons, tables impériales, linge, art de la table et luminaires. Sélectionnez les pièces qui vous inspirent pour recevoir un devis sur mesure.",
+    "allCategories": "Toutes les catégories",
+    "allStyles": "Tous les styles",
+    "allFinishes": "Toutes les finitions",
+    "filterCategory": "Catégorie",
+    "filterStyle": "Style",
+    "filterFinish": "Finition",
+    "resetFilters": "Réinitialiser",
+    "resultsCount": "pièces",
+    "resultCountSingle": "pièce",
+    "variantsLabel": "finitions",
+    "variantLabel": "finition",
+    "addAction": "+ Ajouter",
+    "addedAction": "Ajouté",
+    "emptyState": "Aucune pièce ne correspond à ces filtres. Essayez une autre combinaison."
+  },
+  "product": {
+    "backToCollection": "Retour à la collection",
+    "dimensions": "Dimensions",
+    "finishes": "Finitions disponibles",
+    "stock": "Quantité disponible",
+    "units": "unités",
+    "quantity": "Quantité souhaitée",
+    "addToSelection": "Ajouter à ma sélection",
+    "requestQuote": "Demander un devis pour cette pièce",
+    "sampleNotice": "Pièce de démonstration — catalogue définitif en cours de mise en ligne.",
+    "pairsWith": "Se marie <em>avec</em>",
+    "seenIn": "Vu <em>dans</em>",
+    "viewFullscreen": "Voir en plein écran"
+  },
+  "selection": {
+    "kicker": "DEMANDE DE DEVIS",
+    "title": "Ma <em>sélection</em>",
+    "intro": "Ajustez vos quantités puis transmettez-nous votre liste. Sans tarif affiché en ligne, chaque devis est établi sur mesure selon vos dates, votre lieu et la logistique.",
+    "emptyTitle": "Votre sélection est vide",
+    "emptyBody": "Parcourez la collection pour ajouter des assises, tables, salons ou pièces d'art de la table.",
+    "browseCta": "Parcourir la collection",
+    "remove": "Retirer",
+    "clearAll": "Vider la sélection",
+    "totalPieces": "pièces sélectionnées",
+    "bannerSelection": "Ma sélection",
+    "bannerCta": "Demander un devis",
+    "drawerTitle": "Ma sélection",
+    "drawerCheckout": "Finaliser la demande de devis",
+    "addedAnnouncement": "Pièce ajoutée à votre sélection."
+  },
+  "form": {
+    "name": "Nom complet",
+    "company": "Société / Agence",
+    "role": "Fonction",
+    "phone": "Téléphone",
+    "email": "Adresse e-mail",
+    "eventType": "Type d'événement",
+    "eventTypes": [
+      "Mariage",
+      "Nuit de henné / Outia",
+      "Réception privée",
+      "Gala d'entreprise",
+      "Cocktail / Lancement",
+      "Shooting / Production",
+      "Autre"
+    ],
+    "date": "Date souhaitée",
+    "venue": "Lieu / Ville",
+    "guests": "Nombre d'invités estimé",
+    "budget": "Enveloppe mobilier estimée",
+    "budgets": [
+      "Moins de 5 000 TND",
+      "5 000 – 15 000 TND",
+      "15 000 – 35 000 TND",
+      "Plus de 35 000 TND",
+      "À définir ensemble"
+    ],
+    "message": "Votre projet, vos inspirations ou contraintes d'accès",
+    "selectedPieces": "Pièces incluses dans votre demande",
+    "submit": "Envoyer la demande de devis",
+    "whatsappFallback": "Envoyer via WhatsApp",
+    "submitting": "Envoi en cours…",
+    "successTitle": "Demande transmise",
+    "successBody": "Merci. Notre équipe revient vers vous sous 24 à 48 h ouvrées. Vous pouvez également nous écrire directement sur WhatsApp.",
+    "fallbackNotice": "Le formulaire direct n'est pas encore raccordé à un serveur. Votre message a été préparé pour un envoi immédiat via WhatsApp ou par e-mail."
+  },
+  "realisations": {
+    "kicker": "PORTFOLIO",
+    "title": "Nos <em>réalisations</em>",
+    "intro": "Mariages sous les oliviers, réceptions en bord de mer, nuits de henné et galas d'entreprise à travers la Tunisie.",
+    "placeholderBanner": "Projets de démonstration affichés en environnement de développement uniquement — à remplacer par les photographies réelles des événements Concorde Events.",
+    "comingSoonTitle": "Portfolio en cours de <em>publication</em>",
+    "comingSoonBody": "Nous publions exclusivement des photographies réelles de nos propres événements. Notre sélection de réalisations sera mise en ligne très prochainement. D'ici là, demandez notre dossier de références lors de votre prise de contact.",
+    "comingSoonCta": "Demander notre dossier",
+    "factsType": "Type",
+    "factsPlace": "Lieu",
+    "factsGuests": "Invités",
+    "factsDate": "Date",
+    "galleryTitle": "Galerie <em>de l'événement</em>",
+    "piecesUsed": "Pièces <em>utilisées</em>"
+  },
+  "services": {
+    "kicker": "ACCOMPAGNEMENT",
+    "title": "Nos <em>services</em>",
+    "intro": "De la location sèche à la direction scénographique complète, un accompagnement précis à chaque étape de votre réception.",
+    "includedTitle": "Ce qui est <em>inclus</em>",
+    "processTitle": "Déroulement",
+    "relatedTitle": "Réalisations <em>associées</em>",
+    "ctaTitle": "Un projet nécessitant ce service ?",
+    "ctaButton": "Demander un devis"
+  },
+  "pro": {
+    "kicker": "PARTENAIRES",
+    "title": "Espace <em>professionnels</em>",
+    "intro": "Wedding planners, hôtels, domaines, agences événementielles et entreprises : bénéficiez de conditions dédiées et d'une logistique calibrée pour les grands formats.",
+    "benefitsTitle": "Pourquoi travailler <em>avec Concorde</em>",
+    "benefits": [
+      {
+        "num": "01",
+        "title": "Capacité grand volume",
+        "body": "Stocks cohérents pour dîners de gala, mariages de 100 à 800 convives et réceptions institutionnelles."
+      },
+      {
+        "num": "02",
+        "title": "Fiabilité logistique",
+        "body": "Flotte interne, créneaux respectés à la minute et équipes de montage habituées aux lieux d'exception."
+      },
+      {
+        "num": "03",
+        "title": "Interlocuteur unique",
+        "body": "Un chargé de projet dédié du repérage technique sur place jusqu'à la reprise nocturne ou matinale."
+      },
+      {
+        "num": "04",
+        "title": "Visites showroom & échantillons",
+        "body": "Présentation sur rendez-vous avec vos clients, prêt d'échantillons textiles et maquettes de table."
+      }
+    ],
+    "howTitle": "Comment fonctionne <em>le partenariat</em>",
+    "formTitle": "Demande de partenariat <em>ou devis pro</em>"
+  },
+  "about": {
+    "kicker": "LA MAISON",
+    "title": "À <em>propos</em>",
+    "intro": "Concorde Events est née d'une conviction simple : le mobilier donne le ton, le rythme et la tenue d'un événement.",
+    "storyTitle": "Une maison tunisienne <em>de mobilier d'événement</em>",
+    "storyBody": "Basée à Tunis et active dans toute la Tunisie — de Gammarth à Hammamet, de Sousse à Tozeur — notre maison réunit une collection sélectionnée avec soin, un atelier d'entretien et de tapisserie, et des équipes logistiques intégrées.",
+    "valuesTitle": "Nos <em>exigences</em>",
+    "values": [
+      {
+        "title": "Justesse des matières",
+        "body": "Velours profonds, lin lavé, bois massif, laiton patiné : nous refusons l'aspect jetable au profit de pièces qui tiennent la lumière."
+      },
+      {
+        "title": "Soin d'atelier",
+        "body": "Chaque chaise, table et textile est inspecté, nettoyé et préparé dans notre entrepôt avant et après chaque sortie."
+      },
+      {
+        "title": "Calme sur le terrain",
+        "body": "Des installations silencieuses, précises et ponctuelles pour que les hôtes et organisateurs restent sereins."
+      }
+    ],
+    "workshopTitle": "L'entrepôt <em>&amp; l'atelier</em>",
+    "workshopBody": "Notre entrepôt organisé par familles de pièces et notre atelier de finition permettent de préparer des événements simultanés tout en assurant un contrôle qualité pièce par pièce."
+  },
+  "faq": {
+    "kicker": "INFORMATIONS PRATIQUES",
+    "title": "Questions <em>fréquentes</em>",
+    "intro": "Livraison, délais, installation, personnalisation et conditions de location en Tunisie.",
+    "contactPrompt": "Vous avez une question spécifique pour votre lieu ou vos dates ?",
+    "contactCta": "Nous écrire"
+  },
+  "contact": {
+    "kicker": "PRENDRE CONTACT",
+    "title": "Parlons de <em>votre événement</em>",
+    "intro": "Partagez vos dates, votre lieu et vos envies. Notre équipe vous répond sous 24 à 48 h ouvrées.",
+    "detailsTitle": "Coordonnées",
+    "phoneLabel": "Téléphone",
+    "emailLabel": "E-mail",
+    "addressLabel": "Showroom & entrepôt",
+    "hoursLabel": "Horaires",
+    "mapLink": "Ouvrir dans Google Maps",
+    "whatsappDirect": "Écrire sur WhatsApp"
+  },
+  "legal": {
+    "mentionsTitle": "Mentions <em>légales</em>",
+    "privacyTitle": "Politique de <em>confidentialité</em>",
+    "cookieText": "Nous utilisons uniquement des cookies essentiels pour mémoriser votre sélection. Souhaitez-vous accepter la mesure d'audience anonyme ?",
+    "cookieAccept": "Accepter",
+    "cookieRefuse": "Refuser"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "explore": "Explorer",
+    "contact": "Contact",
+    "follow": "Suivre",
+    "mentions": "Mentions légales",
+    "privacy": "Confidentialité",
+    "rights": "Tous droits réservés."
+  }
+}

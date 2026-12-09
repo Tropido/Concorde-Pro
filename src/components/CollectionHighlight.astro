@@ -1,0 +1,262 @@
+---
+import { Picture, getImage as astroGetImage } from 'astro:assets';
+import { getImage } from '@/lib/images';
+
+export interface HighlightItem {
+  id: string;
+  number: string;
+  title: string;
+  href: string;
+  bigImageKey: string;
+  thumbImageKey: string;
+  alt: string;
+}
+
+interface Props {
+  headingHtml: string;
+  ctaLabel: string;
+  items: HighlightItem[];
+  reverse?: boolean;
+}
+
+const { headingHtml, ctaLabel, items, reverse = false } = Astro.props;
+
+// Pre-optimize big images as WebP for instant crisp hover-swap
+const preparedItems = await Promise.all(
+  items.map(async (item) => {
+    const bigMeta = getImage(item.bigImageKey);
+    const optimized = await astroGetImage({ src: bigMeta, width: 1200, format: 'webp', quality: 84 });
+    return {
+      ...item,
+      bigMeta,
+      thumbMeta: getImage(item.thumbImageKey),
+      bigWebpSrc: optimized.src,
+    };
+  })
+);
+
+const first = preparedItems[0];
+---
+
+<section class="ch-section surface-white" data-collection-highlight>
+  <div class={`ch-grid ${reverse ? 'is-reverse' : ''}`}>
+    <!-- Left Half: Large Showcase Image with GSAP Hover Swap -->
+    <div class="ch-stage">
+      <img
+        src={first.bigWebpSrc}
+        alt={first.alt}
+        width={first.bigMeta.width}
+        height={first.bigMeta.height}
+        loading="lazy"
+        class="ch-main-img"
+        data-ch-main-img
+      />
+      <div class="ch-scrim" aria-hidden="true"></div>
+      <div class="ch-overlay" data-ch-overlay aria-hidden="true"></div>
+
+      <div class="ch-caption" data-ch-caption>
+        <h3 class="t-h2 ch-caption-title" data-ch-title>{first.title}</h3>
+        <a href={first.href} class="editorial-link ch-caption-link" data-ch-link>
+          <span>{ctaLabel}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Half: Heading + 4x2 Square Thumbnails -->
+    <div class="ch-panel" data-reveal-group>
+      <div class="ch-panel-head" data-reveal>
+        <h2 class="t-h2" set:html={headingHtml} />
+      </div>
+
+      <div class="ch-thumbs" data-reveal>
+        {
+          preparedItems.map((item, idx) => (
+            <a
+              href={item.href}
+              class={`ch-thumb ${idx === 0 ? 'is-active' : ''}`}
+              data-ch-thumb
+              data-big-src={item.bigWebpSrc}
+              data-big-alt={item.alt}
+              data-title={item.title}
+              data-href={item.href}
+            >
+              <div class="ch-thumb-frame img-frame img-zoom">
+                <Picture
+                  src={item.thumbMeta}
+                  formats={['avif', 'webp']}
+                  widths={[240, 400]}
+                  sizes="(max-width: 768px) 44vw, 12vw"
+                  alt={item.alt}
+                  loading="lazy"
+                  class="ch-thumb-img"
+                />
+              </div>
+              <p class="ch-thumb-label t-nav">
+                <span class="ch-num">{item.number}</span>
+                <span aria-hidden="true"> — </span>
+                <span>{item.title}</span>
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: min(88svh, 860px);
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .ch-grid.is-reverse .ch-stage {
+    order: 2;
+  }
+
+  .ch-grid.is-reverse .ch-panel {
+    order: 1;
+  }
+
+  .ch-stage {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--night);
+    min-height: 540px;
+  }
+
+  .ch-main-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ch-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-card);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ch-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--night);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .ch-caption {
+    position: absolute;
+    inset-block-end: clamp(28px, 4vw, 56px);
+    inset-inline-start: clamp(24px, 4vw, 56px);
+    inset-inline-end: clamp(24px, 4vw, 56px);
+    z-index: 3;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .ch-caption-title {
+    color: var(--white);
+  }
+
+  .ch-caption-link {
+    color: var(--white);
+  }
+
+  .ch-panel {
+    padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(28px, 3vw, 44px);
+    background-color: var(--white);
+  }
+
+  .ch-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.5vw, 22px);
+  }
+
+  .ch-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0.82;
+    transition: opacity var(--dur-link) ease;
+  }
+
+  .ch-thumb:hover,
+  .ch-thumb:focus-visible,
+  .ch-thumb.is-active {
+    opacity: 1;
+  }
+
+  .ch-thumb-frame {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background-color: var(--paper);
+    border: 1px solid transparent;
+    transition: border-color var(--dur-link) ease;
+  }
+
+  .ch-thumb.is-active .ch-thumb-frame {
+    border-color: var(--ink);
+  }
+
+  .ch-thumb-frame :global(picture),
+  .ch-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ch-thumb-label {
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .ch-num {
+    color: var(--muted);
+  }
+
+  @media (max-width: 1120px) {
+    .ch-grid {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .ch-grid.is-reverse .ch-stage,
+    .ch-grid.is-reverse .ch-panel {
+      order: initial;
+    }
+
+    .ch-stage {
+      min-height: 460px;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ch-thumbs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ch-stage {
+      min-height: 360px;
+      aspect-ratio: 3 / 4;
+    }
+  }
+</style>

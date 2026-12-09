@@ -1,0 +1,114 @@
+[
+  {
+    "id": "zones-livraison",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Dans quelles régions de Tunisie livrez-vous ?",
+      "en": "Which regions of Tunisia do you deliver to?",
+      "ar": "ما هي المناطق التي تغطيها خدمة التوصيل في تونس؟"
+    },
+    "answer": {
+      "fr": "Nous intervenons dans toute la Tunisie : Grand Tunis (Gammarth, La Marsa, Carthage, Sidi Bou Saïd), Cap Bon (Hammamet, Nabeul), Sahel (Sousse, Monastir), Sfax, Djerba ainsi que le Sud tunisien (Tozeur). Les frais logistiques sont calculés au plus juste selon la distance et le volume. [TODO: confirm with client]",
+      "en": "We deliver nationwide across Tunisia: Greater Tunis (Gammarth, La Marsa, Carthage, Sidi Bou Said), Cap Bon (Hammamet, Nabeul), the Sahel (Sousse, Monastir), Sfax, Djerba and the South (Tozeur). Transport fees are calculated according to distance and volume. [TODO: confirm with client]",
+      "ar": "نغطي كامل تراب الجمهورية التونسية: تونس الكبرى (قمرت، المرسى، قرطاج، سيدي بوسعيد)، الوطن القبلي (الحمامات، نابل)، الساحل (سوسة، المنستير)، صفاقس، جربة والجنوب التونسي (توزر). تُحتسب تكلفة النقل حسب المسافة وحجم الطلب."
+    }
+  },
+  {
+    "id": "delais-reservation",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Combien de temps à l'avance faut-il réserver ?",
+      "en": "How far in advance should we book?",
+      "ar": "قبل كم من الوقت يُنصح بالحجز؟"
+    },
+    "answer": {
+      "fr": "Pour la haute saison des mariages (mai à octobre), nous recommandons de réserver 3 à 6 mois à l'avance afin de garantir vos pièces signature. Pour les événements d'entreprise ou demandes de dernière minute, contactez-nous : nous faisons toujours le maximum selon nos stocks disponibles. [TODO: confirm with client]",
+      "en": "For peak wedding season (May to October), we recommend reserving 3 to 6 months ahead to secure signature pieces. For corporate events or shorter notice, please reach out — we always accommodate wherever inventory allows. [TODO: confirm with client]",
+      "ar": "خلال موسم الأعراس (من ماي إلى أكتوبر)، ننصح بالحجز قبل 3 إلى 6 أشهر لضمان توفر القطع المميزة. أما للمناسبات المهنية أو الطلبات العاجلة، فيرجى التواصل معنا وسنبذل قصارى جهدنا حسب المتوفر."
+    }
+  },
+  {
+    "id": "minimum-commande",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Y a-t-il un minimum de commande ?",
+      "en": "Is there a minimum order value?",
+      "ar": "هل يوجد حد أدنى للطلب؟"
+    },
+    "answer": {
+      "fr": "Un minimum de commande s'applique pour les prestations avec livraison et installation, adapté à la région de votre événement. Pour les petites sélections ou shootings éditoriaux à Tunis, un retrait au showroom peut être étudié sur rendez-vous. [TODO: confirm with client]",
+      "en": "A minimum order threshold applies for full delivery and installation, varying by region. For smaller curations or editorial shoots in Tunis, warehouse collection may be arranged by appointment. [TODO: confirm with client]",
+      "ar": "يُطبّق حد أدنى للطلب عند تضمين التوصيل والتركيب ويختلف حسب الجهة. للطلبات الصغيرة أو جلسات التصوير في تونس العاصمة، يمكن دراسة الاستلام من المستودع بموعد مسبق."
+    }
+  },
+  {
+    "id": "casse-degradation",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Que se passe-t-il en cas de casse ou de tache ?",
+      "en": "What happens in case of breakage or stains?",
+      "ar": "ما الإجراء في حالة الكسر أو البقع؟"
+    },
+    "answer": {
+      "fr": "L'usure normale et le nettoyage courant du linge sont inclus. En cas de casse (verrerie, céramique), de brûlure de cire profonde ou de dégradation irréversible d'un meuble, le coût de réparation ou de remplacement est déduit de la caution selon le barème joint à votre contrat. [TODO: confirm with client]",
+      "en": "Normal wear and standard linen laundering are included. In the event of glassware breakage, deep wax burns or irreparable damage, repair or replacement costs are deducted from the security deposit per the schedule attached to your agreement. [TODO: confirm with client]",
+      "ar": "التنظيف العادي للمفارش والاستعمال الطبيعي مشمولان. في حال الكسر أو التلف غير القابل للإصلاح، تُخصم تكلفة الإصلاح أو الاستبدال من مبلغ الضمان وفق الجدول المرفق بالعقد."
+    }
+  },
+  {
+    "id": "acompte-caution",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Quelles sont les conditions d'acompte et de caution ?",
+      "en": "What are the deposit and security bond terms?",
+      "ar": "ما هي شروط التسبيق والضمان؟"
+    },
+    "answer": {
+      "fr": "Un acompte de 40 % à la signature bloque définitivement vos pièces aux dates retenues. Le solde est réglé 10 jours avant l'événement, accompagné d'un chèque de caution non encaissé restitué après contrôle au retour en entrepôt. [TODO: confirm with client]",
+      "en": "A 40% booking deposit secures your selected inventory for your event dates. The balance is due 10 days prior to delivery, together with a refundable security bond returned after post-event warehouse inspection. [TODO: confirm with client]",
+      "ar": "يُدفع تسبيق بنسبة 40% عند توقيع الاتفاق لتأكيد حجز القطع، ويُسدد الباقي قبل 10 أيام من المناسبة مع شيك ضمان يُعاد بعد فحص الأثاث عند الاسترجاع."
+    }
+  },
+  {
+    "id": "installation-incluse",
+    "todoConfirm": true,
+    "question": {
+      "fr": "L'installation et la reprise sont-elles assurées par vos équipes ?",
+      "en": "Do your teams handle installation and collection?",
+      "ar": "هل تتولى فرقكم التركيب والاسترجاع؟"
+    },
+    "answer": {
+      "fr": "Oui. Nos propres équipes livrent, mettent en place selon votre plan de salle, alignent les assises et reprennent l'ensemble à la fin de la réception (y compris en reprise de nuit sur demande). [TODO: confirm with client]",
+      "en": "Yes. Our in-house crews deliver, place every item according to your floor plan, align seating and collect everything once the reception ends (including late-night strikes upon request). [TODO: confirm with client]",
+      "ar": "نعم، تتولى فرقنا الخاصة التوصيل والتركيب وفق مخطط القاعة ومحاذاة المقاعد والاسترجاع الكامل بعد نهاية الحفل بما في ذلك الاسترجاع الليلي."
+    }
+  },
+  {
+    "id": "personnalisation",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Peut-on personnaliser les tissus ou demander une fabrication sur mesure ?",
+      "en": "Can fabrics be customised or pieces made bespoke?",
+      "ar": "هل يمكن تخصيص الأقمشة أو طلب قطع حسب الطلب؟"
+    },
+    "answer": {
+      "fr": "Oui, grâce à notre atelier de tapisserie et de couture : confection de coussins, chemins de table, habillages de bars ou réassort de teintes spécifiques. Prévoyez un délai de 4 à 8 semaines avant la date de votre événement. [TODO: confirm with client]",
+      "en": "Yes, through our in-house upholstery and sewing workshop we craft custom cushions, table runners, bar facades and specific palette accents. Please allow 4 to 8 weeks ahead of your event date. [TODO: confirm with client]",
+      "ar": "نعم، بفضل ورشة التنجيد والخياطة لدينا، ننجز وسائد ومفارش وتكسية بارات بألوانكم الخاصة، على أن يتم الطلب قبل 4 إلى 8 أسابيع من المناسبة."
+    }
+  },
+  {
+    "id": "tarifs-devis",
+    "todoConfirm": true,
+    "question": {
+      "fr": "Pourquoi les tarifs ne sont-ils pas affichés en ligne ?",
+      "en": "Why are prices not displayed online?",
+      "ar": "لماذا لا تُعرض الأسعار مباشرة على الموقع؟"
+    },
+    "answer": {
+      "fr": "Chaque réception est singulière : le coût dépend des quantités, de la durée d'immobilisation, des accès du lieu et du niveau d'accompagnement souhaité. En composant votre sélection en ligne, vous recevez un devis complet et transparent sous 24 à 48 h ouvrées. [TODO: confirm with client]",
+      "en": "Every reception is unique: pricing reflects quantities, hire duration, venue access and styling scope. Building your selection online lets us send a clear, tailored quote within 24 to 48 business hours. [TODO: confirm with client]",
+      "ar": "كل مناسبة لها خصوصيتها من حيث الكميات ومدة الكراء وظروف المكان ومستوى المرافقة. عند إرسال اختياراتكم عبر الموقع، يصلكم عرض سعر مفصل وواضح خلال 24 إلى 48 ساعة عمل."
+    }
+  }
+]

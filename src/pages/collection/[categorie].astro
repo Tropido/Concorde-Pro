@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionView from '@/views/CollectionView.astro';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  return categories.map((cat) => ({
+    params: { categorie: cat.data.slug },
+  }));
+}
+
+const { categorie } = Astro.params;
+---
+
+<CollectionView locale="fr" activeCategorySlug={categorie} />

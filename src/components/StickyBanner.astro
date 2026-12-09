@@ -1,0 +1,65 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<aside class="sticky-banner" data-sticky-banner aria-label={dict.selection.bannerSelection}>
+  <div class="sticky-banner__inner container">
+    <button type="button" class="sticky-banner__info t-nav" data-open-drawer>
+      <span>{dict.selection.bannerSelection}</span>
+      <span class="sticky-banner__count" data-selection-count>(0)</span>
+    </button>
+
+    <a href={localizePath('/ma-selection', locale)} class="editorial-link editorial-link--plain">
+      <span>{dict.selection.bannerCta}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</aside>
+
+<style>
+  .sticky-banner {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: var(--z-sticky-banner);
+    background-color: var(--ink);
+    color: var(--white);
+    border-top: 1px solid var(--border-dark);
+    transition: transform 0.35s var(--ease-editorial), opacity 0.3s ease;
+  }
+
+  .sticky-banner.is-unstick {
+    position: relative;
+  }
+
+  .sticky-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    gap: 16px;
+  }
+
+  .sticky-banner__info {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity var(--dur-link) ease;
+  }
+
+  .sticky-banner__info:hover {
+    opacity: 0.78;
+  }
+
+  .sticky-banner__count {
+    opacity: 0.75;
+  }
+</style>

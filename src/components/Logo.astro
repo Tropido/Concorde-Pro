@@ -1,0 +1,43 @@
+---
+import { SITE } from '@/config/site';
+
+interface Props {
+  size?: 'header' | 'footer';
+}
+
+const { size = 'header' } = Astro.props;
+---
+
+<span class={`wordmark wordmark--${size}`} aria-label={SITE.brandName}>
+  {SITE.wordmark}
+</span>
+
+<style>
+  .wordmark {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: var(--ls-wordmark);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .wordmark--header {
+    font-size: clamp(16px, 1.3vw, 20px);
+  }
+
+  .wordmark--footer {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(32px, 8.6vw, 136px);
+    letter-spacing: 0.08em;
+    line-height: 0.92;
+  }
+
+  :global([lang='ar']) .wordmark {
+    font-family: 'Argesta', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.1em;
+  }
+</style>

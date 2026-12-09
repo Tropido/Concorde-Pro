@@ -1,0 +1,119 @@
+---
+import { SITE, buildWhatsAppUrl, type Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const waDirectUrl = buildWhatsAppUrl('Bonjour Concorde Events, je souhaite échanger au sujet de mon événement.');
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath="/contact"
+  title={dict.nav.contact}
+  description={dict.contact.intro}
+>
+  <section class="page-hero surface-paper">
+    <div class="container">
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.contact.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.contact.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="section-pad surface-white">
+    <div class="container contact-grid">
+      <div class="contact-form-col">
+        <QuoteForm locale={locale} mode="standard" includeSelection={true} />
+      </div>
+
+      <aside class="contact-aside surface-paper">
+        <h2 class="t-h2 aside-title">{dict.contact.detailsTitle}</h2>
+
+        <dl class="contact-details">
+          <div>
+            <dt class="t-nav t-muted">{dict.contact.phoneLabel}</dt>
+            <dd><a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt class="t-nav t-muted">{dict.contact.emailLabel}</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div>
+            <dt class="t-nav t-muted">{dict.contact.addressLabel}</dt>
+            <dd>{SITE.address[locale]}</dd>
+          </div>
+          <div>
+            <dt class="t-nav t-muted">{dict.contact.hoursLabel}</dt>
+            <dd>{SITE.openingHours[locale]}</dd>
+          </div>
+        </dl>
+
+        <div class="contact-links">
+          <a href={waDirectUrl} target="_blank" rel="noopener noreferrer" class="btn-solid">
+            <span>{dict.contact.whatsappDirect}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="editorial-link">
+            <span>{dict.contact.mapLink}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .contact-aside {
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .aside-title {
+    font-size: clamp(28px, 2.5vw, 38px);
+  }
+
+  .contact-details {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-details dd {
+    margin: 6px 0 0;
+    line-height: 1.5;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  @media (max-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

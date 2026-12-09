@@ -1,0 +1,141 @@
+---
+import { Picture } from 'astro:assets';
+import type { Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProcessSlider from '@/components/ProcessSlider.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+
+const proImgAlt = {
+  fr: "Entrepôt structuré Concorde Events avec rangées de chaises et salons prêts pour l'événementiel professionnel",
+  en: 'Organised Concorde Events warehouse ready for large-scale professional events',
+  ar: 'مستودع كونكورد إيفنتس المنظم لتغطية الفعاليات الكبرى للمحترفين',
+}[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath="/professionnels"
+  title={dict.nav.professionnels}
+  description={dict.pro.intro}
+  loadSplideCss={true}
+>
+  <section class="page-hero page-hero--dark">
+    <div class="container">
+      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.pro.kicker}</p>
+      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.pro.title} />
+      <p class="page-hero__intro" data-hero-enter>{dict.pro.intro}</p>
+    </div>
+  </section>
+
+  <!-- Wide Warehouse / Pro Logistics Visual -->
+  <section class="pro-visual">
+    <div class="pro-visual-frame" data-clip-reveal>
+      <Picture
+        src={getImage('land-08')}
+        formats={['avif', 'webp']}
+        widths={[768, 1280, 1800]}
+        sizes="100vw"
+        alt={proImgAlt}
+        loading="eager"
+        class="pro-visual-img"
+      />
+    </div>
+  </section>
+
+  <!-- Benefits Grid -->
+  <section class="section-pad surface-paper">
+    <div class="container" data-reveal-group>
+      <h2 class="t-h2 pro-section-head" data-reveal set:html={dict.pro.benefitsTitle} />
+      <div class="pro-benefits" data-reveal>
+        {
+          dict.pro.benefits.map((b) => (
+            <div class="pro-benefit">
+              <span class="t-nav t-muted">{b.num}</span>
+              <h3 class="pro-benefit__title">{b.title}</h3>
+              <p class="pro-benefit__body">{b.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How Partnership Works -->
+  <ProcessSlider locale={locale} />
+
+  <!-- Pro Quote Form -->
+  <section class="section-pad surface-paper">
+    <div class="container pro-form-wrap" data-reveal-group>
+      <h2 class="t-h2 pro-section-head" data-reveal set:html={dict.pro.formTitle} />
+      <div class="pro-form-card surface-white" data-reveal>
+        <QuoteForm locale={locale} mode="pro" includeSelection={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pro-visual-frame {
+    max-height: 68svh;
+    overflow: hidden;
+  }
+
+  .pro-visual-frame :global(picture),
+  .pro-visual-img {
+    width: 100%;
+    height: 100%;
+    max-height: 68svh;
+    object-fit: cover;
+  }
+
+  .pro-section-head {
+    margin-bottom: clamp(32px, 4vw, 56px);
+    max-width: 18ch;
+  }
+
+  .pro-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .pro-benefit {
+    border-top: 1px solid var(--border-light);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pro-benefit__title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.4vw, 36px);
+    font-weight: 300;
+  }
+
+  .pro-benefit__body {
+    opacity: 0.8;
+    max-width: 48ch;
+  }
+
+  .pro-form-card {
+    padding: clamp(24px, 4vw, 56px);
+    border: 1px solid var(--border-light);
+    max-width: 900px;
+  }
+
+  @media (max-width: 780px) {
+    .pro-benefits {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

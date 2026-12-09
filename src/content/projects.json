@@ -1,0 +1,310 @@
+[
+  {
+    "id": "mariage-oliveraie-cap-bon",
+    "slug": "mariage-oliveraie-cap-bon",
+    "placeholder": true,
+    "ratio": "3:2",
+    "title": {
+      "fr": "Dîner sous les oliviers",
+      "en": "Dinner Beneath the Olive Trees",
+      "ar": "عشاء بين بساتين الزيتون"
+    },
+    "type": {
+      "fr": "Mariage en plein air",
+      "en": "Outdoor Wedding",
+      "ar": "حفل زفاف في الهواء الطلق"
+    },
+    "place": {
+      "fr": "Cap Bon, Tunisie",
+      "en": "Cap Bon, Tunisia",
+      "ar": "الوطن القبلي، تونس"
+    },
+    "guests": "220",
+    "date": {
+      "fr": "Septembre 2025",
+      "en": "September 2025",
+      "ar": "سبتمبر 2025"
+    },
+    "coverImage": "land-01",
+    "heroImage": "land-01",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : dîner de mariage sous les oliviers avec longues tables impériales",
+      "en": "Inspirational setting: outdoor wedding dinner in an olive grove with long imperial tables",
+      "ar": "تصور إلهامي: عشاء زفاف تحت أشجار الزيتون مع موائد إمبراطورية طويلة"
+    },
+    "story": {
+      "fr": [
+        "Trois longues tables impériales parallèles dressées au cœur d'une oliveraie au coucher du soleil, pensées pour épouser la pente douce du terrain sans jamais fermer la vue sur les collines.",
+        "Le lin ivoire, les chaises Napoléon or brossé et les sous-assiettes dorées répondent à la lumière ambrée de la fin d'après-midi, tandis que des guirlandes suspendues prennent le relais à la nuit tombée.",
+        "Une installation progressive dès l'aube pour permettre au fleuriste et au traiteur de travailler dans le calme absolu."
+      ],
+      "en": [
+        "Three parallel imperial banquet tables set within a hillside olive grove at golden hour, proportioned to follow the terrain while keeping the valley horizon open.",
+        "Washed ivory linen, brushed gold Napoleon chairs and aged gold chargers catch the amber dusk light before overhead festoons take over after nightfall.",
+        "Installed quietly from dawn so floral and catering teams could dress each table unhurriedly."
+      ],
+      "ar": [
+        "ثلاث موائد إمبراطورية متوازية وسط بستان زيتون عند الغروب، مصممة بانسجام مع طبيعة المكان دون حجب الأفق.",
+        "يتكامل الكتان العاجي مع كراسي نابليون الذهبية وأطباق التقديم المعتّقة في ضوء الساعة الذهبية قبل إشعال المصابيح المعلقة.",
+        "تم التركيب منذ ساعات الصباح الأولى بهدوء تام لإتاحة المجال لفرق الزهور والضيافة."
+      ]
+    },
+    "gallery": ["land-01", "hero-02", "hero-03", "land-05"],
+    "productsUsed": [
+      "table-imperiale-bois",
+      "chaise-napoleon-doree",
+      "nappe-lin-ivoire",
+      "assiette-presentation-doree",
+      "verre-pied-cristal"
+    ]
+  },
+  {
+    "id": "reception-terrasse-gammarth",
+    "slug": "reception-terrasse-gammarth",
+    "placeholder": true,
+    "ratio": "3:4",
+    "title": {
+      "fr": "Réception à l'heure bleue",
+      "en": "Blue-Hour Coastal Reception",
+      "ar": "استقبال على البحر عند الغسق"
+    },
+    "type": {
+      "fr": "Réception privée",
+      "en": "Private Reception",
+      "ar": "استقبال خاص"
+    },
+    "place": {
+      "fr": "Gammarth, Tunis",
+      "en": "Gammarth, Tunis",
+      "ar": "قمرت، تونس"
+    },
+    "guests": "150",
+    "date": {
+      "fr": "Juillet 2025",
+      "en": "July 2025",
+      "ar": "جويلية 2025"
+    },
+    "coverImage": "style-plage",
+    "heroImage": "land-02",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : terrasse blanche surplombant la Méditerranée à l'heure bleue",
+      "en": "Inspirational setting: white terrace overlooking the Mediterranean at blue hour",
+      "ar": "تصور إلهامي: تراس أبيض مطل على البحر المتوسط عند الغسق"
+    },
+    "story": {
+      "fr": [
+        "Une grande terrasse minérale face à la Méditerranée transformée en succession de salons bas en lin ivoire, tables en laiton martelé et lanternes de sol.",
+        "L'objectif : préserver la ligne d'horizon en privilégiant des assises basses et une palette claire qui capte les reflets rosés du ciel à l'heure bleue.",
+        "Installation en deux heures chrono entre la fin de journée plage et l'arrivée des premiers invités."
+      ],
+      "en": [
+        "A sweeping white stone terrace overlooking the Mediterranean transformed into low ivory linen lounges, hammered brass tables and floor lanterns.",
+        "Low silhouettes kept the sea horizon uninterrupted while warm ivory textiles reflected the rose-blue twilight.",
+        "Installed cleanly within a two-hour window prior to guest arrival."
+      ],
+      "ar": [
+        "تراس حجري أبيض مطل على المتوسط تحول إلى سلسلة من الصالونات المنخفضة بالكتان العاجي وطاولات النحاس والفوانيس.",
+        "تم الحفاظ على امتداد أفق البحر عبر مقاعد منخفضة ولوحة ألوان هادئة تعكس ألوان السماء عند الغسق.",
+        "أنجز التركيب بدقة خلال ساعتين فقط قبل وصول أول الضيوف."
+      ]
+    },
+    "gallery": ["land-02", "land-03", "hero-04"],
+    "productsUsed": [
+      "canape-courbe-terracotta",
+      "mange-debout-ivoire",
+      "lanterne-laiton-ajoure",
+      "vase-ceramique-sculptural"
+    ]
+  },
+  {
+    "id": "outia-riad-medina",
+    "slug": "outia-riad-medina",
+    "placeholder": true,
+    "ratio": "3:4",
+    "title": {
+      "fr": "Nuit de henné en riad",
+      "en": "Riad Henna Night",
+      "ar": "ليلة حناء في رياض عتيق"
+    },
+    "type": {
+      "fr": "Nuit de henné (Outia)",
+      "en": "Henna Night (Outia)",
+      "ar": "ليلة الحناء (الوطية)"
+    },
+    "place": {
+      "fr": "Médina de Tunis",
+      "en": "Medina of Tunis",
+      "ar": "المدينة العتيقة، تونس"
+    },
+    "guests": "110",
+    "date": {
+      "fr": "Août 2025",
+      "en": "August 2025",
+      "ar": "أوت 2025"
+    },
+    "coverImage": "hero-05",
+    "heroImage": "land-06",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : nuit de henné traditionnelle avec coussins brodés et lanternes en laiton",
+      "en": "Inspirational setting: traditional Tunisian henna night with embroidered cushions and brass lanterns",
+      "ar": "تصور إلهامي: ليلة حناء تونسية تقليدية بالوسائد المطرزة والفوانيس النحاسية"
+    },
+    "story": {
+      "fr": [
+        "Un patio historique habillé de tapis berbères superposés, banquettes basses en lin ivoire et coussins brodés carmin et or.",
+        "Des dizaines de lanternes en laiton ajouré dessinent une lumière ciselée sur les voûtes anciennes."
+      ],
+      "en": [
+        "A historic courtyard dressed with layered Berber rugs, low ivory banquettes and crimson-and-gold embroidered cushions.",
+        "Dozens of hand-pierced brass lanterns cast delicate patterns across the vaulted stonework."
+      ],
+      "ar": [
+        "صحن دار تاريخية مزين بسجاد بربري وجلسات منخفضة ووسائد مطرزة بالقرمزي والذهب.",
+        "تنثر عشرات الفوانيس النحاسية المخرّمة إضاءة دافئة على الأقواس التراثية."
+      ]
+    },
+    "gallery": ["land-06", "hero-05"],
+    "productsUsed": ["banquette-basse-henne", "lanterne-laiton-ajoure", "tapis-berbere-laine", "pouf-cuir-cognac"]
+  },
+  {
+    "id": "gala-palais-carthage",
+    "slug": "gala-palais-carthage",
+    "placeholder": true,
+    "ratio": "3:4",
+    "title": {
+      "fr": "Gala Royal doré",
+      "en": "Gilded Ballroom Gala",
+      "ar": "حفل عشاء ملكي ذهبي"
+    },
+    "type": {
+      "fr": "Gala d'entreprise",
+      "en": "Corporate Gala",
+      "ar": "حفل عشاء مهني"
+    },
+    "place": {
+      "fr": "Les Berges du Lac, Tunis",
+      "en": "Lac, Tunis",
+      "ar": "البحيرة، تونس"
+    },
+    "guests": "340",
+    "date": {
+      "fr": "Novembre 2025",
+      "en": "November 2025",
+      "ar": "نوفمبر 2025"
+    },
+    "coverImage": "style-royal",
+    "heroImage": "land-04",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : grande salle de gala avec chaises dorées et lustres en cristal",
+      "en": "Inspirational setting: grand ballroom gala with gold chairs and crystal chandeliers",
+      "ar": "تصور إلهامي: قاعة حفل كبرى بكراسي ذهبية وثريات كريستال"
+    },
+    "story": {
+      "fr": [
+        "Une grande salle rythmée par des tables rondes 180 cm nappées au sol, des chaises Napoléon dorées et de hauts candélabres en laiton."
+      ],
+      "en": [
+        "A grand ballroom composed with floor-length 180 cm round tables, brushed gold Napoleon chairs and tall brass candelabras."
+      ],
+      "ar": [
+        "قاعة احتفالات كبرى منسقة بموائد دائرية ومفارش طويلة وكراسي نابليون الذهبية وشمعدانات نحاسية."
+      ]
+    },
+    "gallery": ["style-royal", "land-04"],
+    "productsUsed": ["table-ronde-180", "chaise-napoleon-doree", "lustre-cristal-empire", "candelabre-laiton-5-branches"]
+  },
+  {
+    "id": "diner-dunes-tozeur",
+    "slug": "diner-dunes-tozeur",
+    "placeholder": true,
+    "ratio": "3:2",
+    "title": {
+      "fr": "Table nomade dans les dunes",
+      "en": "Desert Dunes Dinner",
+      "ar": "مأدبة فاخرة في كثبان توزر"
+    },
+    "type": {
+      "fr": "Expérience privée",
+      "en": "Private Experience",
+      "ar": "تجربة خاصة"
+    },
+    "place": {
+      "fr": "Tozeur, Tunisie",
+      "en": "Tozeur, Tunisia",
+      "ar": "توزر، تونس"
+    },
+    "guests": "48",
+    "date": {
+      "fr": "Octobre 2025",
+      "en": "October 2025",
+      "ar": "أكتوبر 2025"
+    },
+    "coverImage": "land-07",
+    "heroImage": "land-07",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : dîner au coucher du soleil sur tapis berbères dans les dunes de Tozeur",
+      "en": "Inspirational setting: sunset dinner on Berber rugs in the Sahara dunes near Tozeur",
+      "ar": "تصور إلهامي: عشاء عند غروب الشمس على سجاد بربري في كثبان توزر"
+    },
+    "story": {
+      "fr": [
+        "Une longue table basse posée sur des tapis berbères au cœur du désert, entourée de coussins de sol et éclairée uniquement à la bougie."
+      ],
+      "en": [
+        "One long low table set atop layered Berber rugs in the dunes, surrounded by floor cushions and lit solely by candlelight."
+      ],
+      "ar": [
+        "مائدة منخفضة ممتدة فوق السجاد البربري في قلب الصحراء، تحيط بها الوسائد وتضيئها الشموع فقط."
+      ]
+    },
+    "gallery": ["land-07", "hero-05"],
+    "productsUsed": ["tapis-berbere-laine", "pouf-cuir-cognac", "lanterne-laiton-ajoure"]
+  },
+  {
+    "id": "cour-sidi-bou-said",
+    "slug": "cour-sidi-bou-said",
+    "placeholder": true,
+    "ratio": "3:2",
+    "title": {
+      "fr": "Cocktail en patio blanc & bleu",
+      "en": "Courtyard Afternoon Cocktail",
+      "ar": "كوكتيل في فناء سيدي بوسعيد"
+    },
+    "type": {
+      "fr": "Cocktail privé",
+      "en": "Private Cocktail",
+      "ar": "كوكتيل خاص"
+    },
+    "place": {
+      "fr": "Sidi Bou Saïd, Tunisie",
+      "en": "Sidi Bou Said, Tunisia",
+      "ar": "سيدي بوسعيد، تونس"
+    },
+    "guests": "90",
+    "date": {
+      "fr": "Juin 2025",
+      "en": "June 2025",
+      "ar": "جوان 2025"
+    },
+    "coverImage": "land-03",
+    "heroImage": "land-03",
+    "alt": {
+      "fr": "Mise en scène d'inspiration : cour blanche et bleue aménagée de canapés ivoire et fauteuils en rotin",
+      "en": "Inspirational setting: white and blue courtyard furnished with ivory sofas and rattan armchairs",
+      "ar": "تصور إلهامي: فناء أبيض وأزرق مجهز بأرائك عاجية وكراسي خيزران"
+    },
+    "story": {
+      "fr": [
+        "Salons en lin ivoire, fauteuils en rotin naturel et lanternes en laiton dans une cour baignée de soleil de fin d'après-midi."
+      ],
+      "en": [
+        "Ivory linen sofas, natural rattan armchairs and brass lanterns nestled within a sunlit courtyard."
+      ],
+      "ar": [
+        "صالونات كتان عاجي وكراسي خيزران طبيعي وفوانيس نحاسية في فناء مشمس."
+      ]
+    },
+    "gallery": ["land-03", "hero-03"],
+    "productsUsed": ["fauteuil-paon-rotin", "canape-courbe-terracotta", "lanterne-laiton-ajoure"]
+  }
+]

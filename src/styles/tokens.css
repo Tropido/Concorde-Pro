@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Concorde Events — Design Tokens & Typography
+   ========================================================================== */
+
+/* TODO(font): Replace fallback with licensed Argesta Hairline webfont files
+   placed in /public/fonts/argesta-hairline.woff2 and
+   /public/fonts/argesta-hairline-italic.woff2 (Atipo Foundry commercial web licence).
+   Until those files are added, the stack gracefully falls back to self-hosted
+   Cormorant Garamond 300 / 300 italic via @fontsource/cormorant-garamond. */
+
+@font-face {
+  font-family: 'Argesta';
+  src: url('/fonts/argesta-hairline.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Argesta';
+  src: url('/fonts/argesta-hairline-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette (exact Elite Hire editorial mood) */
+  --ink: #252318;
+  --paper: #F3F0EA;
+  --stone: #EAE9E8;
+  --white: #FFFFFF;
+  --muted: #92908A;
+  --night: #1A1818;
+
+  /* Derived borders & scrims */
+  --border-light: rgba(37, 35, 24, 0.14);
+  --border-dark: rgba(255, 255, 255, 0.18);
+  --scrim-hero: rgba(26, 24, 24, 0.35);
+  --scrim-card: linear-gradient(to top, rgba(26, 24, 24, 0.62) 0%, rgba(26, 24, 24, 0.18) 45%, rgba(26, 24, 24, 0) 100%);
+
+  /* Typography Families */
+  --font-display: 'Argesta', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Syne Variable', 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Type Scale — Five Steps Only */
+  --fs-nav: 11px;
+  --fs-body: clamp(15px, 0.9rem + 0.2vw, 17px);
+  --fs-kicker: clamp(14px, 0.8rem + 0.4vw, 18px);
+  --fs-h2: clamp(36px, 2rem + 2.4vw, 60px);
+  --fs-hero: clamp(44px, 2.2rem + 3.6vw, 84px);
+
+  /* Typography Metrics */
+  --lh-display: 1.0;
+  --lh-body: 1.45;
+  --ls-display: -0.025em;
+  --ls-body: -0.025em;
+  --ls-upper: 0.075em;
+  --ls-wordmark: 0.12em;
+
+  /* Strict Editorial Geometry — square corners, zero shadows */
+  --radius: 0px;
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter: clamp(20px, 3.5vw, 56px);
+  --section-pad: clamp(64px, 7.5vw, 128px);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-link: 0.2s;
+  --dur-img: 0.4s;
+  --dur-accordion: 0.35s;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-header: 90;
+  --z-sticky-banner: 85;
+  --z-drawer: 110;
+  --z-menu: 100;
+  --z-cookie: 120;
+}
+
+/* Arabic / RTL Typography overrides — never faux-bold or letter-spaced */
+:root[lang='ar'],
+[dir='rtl'] {
+  --font-display: 'Amiri', Georgia, serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --ls-display: 0em;
+  --ls-body: 0em;
+  --ls-upper: 0em;
+  --ls-wordmark: 0em;
+  --lh-display: 1.18;
+  --lh-body: 1.65;
+  --fs-nav: 13px;
+}

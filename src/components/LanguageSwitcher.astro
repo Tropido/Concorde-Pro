@@ -1,0 +1,64 @@
+---
+import type { Locale } from '@/config/site';
+import { localizePath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+
+const items: Array<{ code: Locale; label: string; aria: string }> = [
+  { code: 'fr', label: 'FR', aria: 'Français' },
+  { code: 'en', label: 'EN', aria: 'English' },
+  { code: 'ar', label: 'ع', aria: 'العربية' },
+];
+---
+
+<nav class="lang-switcher" aria-label="Language">
+  {
+    items.map((item, idx) => (
+      <>
+        {idx > 0 && <span class="lang-sep" aria-hidden="true">·</span>}
+        <a
+          href={localizePath(currentPath, item.code)}
+          class={`lang-link t-nav ${locale === item.code ? 'is-active' : ''}`}
+          aria-current={locale === item.code ? 'page' : undefined}
+          aria-label={item.aria}
+          lang={item.code}
+        >
+          {item.label}
+        </a>
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-link {
+    opacity: 0.58;
+    transition: opacity var(--dur-link) ease;
+  }
+
+  .lang-link:hover,
+  .lang-link.is-active {
+    opacity: 1;
+  }
+
+  .lang-link.is-active {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+  }
+
+  .lang-sep {
+    opacity: 0.35;
+    font-size: 11px;
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+import { SITE, type Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const dict = getDict(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer surface-ink" data-site-footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="t-nav footer-heading">{dict.footer.navigation}</p>
+        <ul class="footer-links">
+          <li><a href={localizePath('/collection', locale)}>{dict.nav.collection}</a></li>
+          <li><a href={localizePath('/services', locale)}>{dict.nav.services}</a></li>
+          <li><a href={localizePath('/realisations', locale)}>{dict.nav.realisations}</a></li>
+          <li><a href={localizePath('/professionnels', locale)}>{dict.nav.professionnels}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="t-nav footer-heading">{dict.footer.explore}</p>
+        <ul class="footer-links">
+          <li><a href={localizePath('/a-propos', locale)}>{dict.nav.apropos}</a></li>
+          <li><a href={localizePath('/faq', locale)}>{dict.nav.faq}</a></li>
+          <li><a href={localizePath('/ma-selection', locale)}>{dict.nav.selection}</a></li>
+          <li><a href={localizePath('/contact', locale)}>{dict.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="t-nav footer-heading">{dict.footer.contact}</p>
+        <ul class="footer-links">
+          <li><a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phoneDisplay}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li class="footer-address">{SITE.address[locale]}</li>
+          <li class="footer-hours">{SITE.openingHours[locale]}</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="t-nav footer-heading">{dict.footer.follow}</p>
+        <ul class="footer-links">
+          <li>
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram ({SITE.social.instagramHandle})
+            </a>
+          </li>
+          <li>
+            <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          </li>
+          <li>
+            <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer">{dict.contact.mapLink}</a>
+          </li>
+        </ul>
+        <div class="footer-lang">
+          <LanguageSwitcher locale={locale} currentPath={currentPath} />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <div class="footer-legal">
+        <a href={localizePath('/mentions-legales', locale)} class="t-nav">{dict.footer.mentions}</a>
+        <a href={localizePath('/confidentialite', locale)} class="t-nav">{dict.footer.privacy}</a>
+      </div>
+      <p class="t-nav footer-copy">
+        © {year} {SITE.brandName}. {dict.footer.rights}
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-wordmark container">
+    <Logo size="footer" />
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: clamp(72px, 8vw, 120px);
+    padding-bottom: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(48px, 6vw, 80px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .footer-heading {
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .footer-address,
+  .footer-hours {
+    opacity: 0.72;
+    line-height: 1.5;
+  }
+
+  .footer-lang {
+    margin-top: 24px;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px;
+    color: var(--muted);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-wordmark {
+    margin-top: clamp(28px, 4vw, 56px);
+    padding-top: 16px;
+    color: var(--white);
+    opacity: 0.94;
+    overflow: hidden;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import type { Locale } from '@/config/site';
+import { getDict, localizePath } from '@/i18n/utils';
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  overHero?: boolean;
+}
+
+const { locale, currentPath, overHero = false } = Astro.props;
+const dict = getDict(locale);
+
+const navItems = [
+  { href: '/collection', label: dict.nav.collection },
+  { href: '/services', label: dict.nav.services },
+  { href: '/realisations', label: dict.nav.realisations },
+  { href: '/professionnels', label: dict.nav.professionnels },
+  { href: '/a-propos', label: dict.nav.apropos },
+  { href: '/contact', label: dict.nav.contact },
+];
+---
+
+<header
+  class={`site-header ${overHero ? 'site-header--hero' : 'is-scrolled'}`}
+  data-site-header
+  data-over-hero={overHero ? 'true' : 'false'}
+>
+  <div class="header-inner container">
+    <a href={localizePath('/', locale)} class="header-logo" aria-label="Concorde Events — Accueil">
+      <Logo size="header" />
+    </a>
+
+    <nav class="header-nav" aria-label="Navigation principale">
+      <ul>
+        {
+          navItems.map((item) => {
+            const target = localizePath(item.href, locale);
+            const active = currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+            return (
+              <li>
+                <a href={target} class={`t-nav nav-item ${active ? 'is-active' : ''}`}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="t-nav selection-trigger"
+        data-open-drawer
+        aria-haspopup="dialog"
+        aria-controls="selection-drawer"
+      >
+        <span>{dict.nav.selection}</span>
+        <span class="selection-count" data-selection-count>(0)</span>
+      </button>
+
+      <div class="header-lang">
+        <LanguageSwitcher locale={locale} currentPath={currentPath} />
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle t-nav"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span data-menu-label-open>{dict.nav.menu}</span>
+        <span data-menu-label-close hidden>{dict.nav.close}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" data-mobile-menu hidden aria-hidden="true">
+  <div class="mobile-menu__inner container">
+    <nav aria-label="Menu mobile">
+      <ul class="mobile-menu__list">
+        {
+          [...navItems, { href: '/faq', label: dict.nav.faq }, { href: '/ma-selection', label: dict.nav.selection }].map(
+            (item) => (
+              <li class="mobile-menu__item" data-mobile-item>
+                <a href={localizePath(item.href, locale)} class="t-h2 mobile-menu__link">
+                  {item.label}
+                </a>
+              </li>
+            )
+          )
+        }
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer" data-mobile-item>
+      <LanguageSwitcher locale={locale} currentPath={currentPath} />
+    </div>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  function bindHeaderMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    if (!toggle || !menu || toggle.dataset.bound === '1') return;
+    toggle.dataset.bound = '1';
+
+    const openLabel = toggle.querySelector<HTMLElement>('[data-menu-label-open]');
+    const closeLabel = toggle.querySelector<HTMLElement>('[data-menu-label-close]');
+    const items = menu.querySelectorAll<HTMLElement>('[data-mobile-item]');
+
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
+      document.body.classList.toggle('menu-open', open);
+      if (openLabel) openLabel.hidden = open;
+      if (closeLabel) closeLabel.hidden = !open;
+
+      if (open) {
+        menu.hidden = false;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          gsap.set(menu, { opacity: 1 });
+          gsap.set(items, { opacity: 1, y: 0 });
+        } else {
+          gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', delay: 0.06 }
+          );
+        }
+      } else {
+        menu.hidden = true;
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setMenu(!isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindHeaderMenu);
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--z-header);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    color: var(--white);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.4s var(--ease-editorial);
+  }
+
+  .site-header.is-scrolled {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-bottom-color: var(--border-light);
+  }
+
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .header-logo {
+    flex-shrink: 0;
+  }
+
+  .header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+  }
+
+  .nav-item.is-active {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .selection-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-block: 4px;
+    transition: opacity var(--dur-link) ease;
+  }
+
+  .selection-trigger:hover {
+    opacity: 0.75;
+  }
+
+  .menu-toggle {
+    display: none;
+    padding: 6px 0;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) - 1);
+    background-color: var(--ink);
+    color: var(--white);
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 40px;
+    overflow-y: auto;
+  }
+
+  .mobile-menu__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mobile-menu__link {
+    display: inline-block;
+    font-size: clamp(32px, 7vw, 48px);
+  }
+
+  .mobile-menu__footer {
+    border-top: 1px solid var(--border-dark);
+    padding-top: 24px;
+  }
+
+  @media (max-width: 1080px) {
+    .header-nav,
+    .header-lang {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+</style>

@@ -1,0 +1,310 @@
+---
+import { SITE, type Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  mode?: 'standard' | 'pro';
+  includeSelection?: boolean;
+  prefillNote?: string;
+}
+
+const { locale, mode = 'standard', includeSelection = true, prefillNote = '' } = Astro.props;
+const dict = getDict(locale);
+const formId = `quote-form-${mode}-${locale}`;
+---
+
+<form
+  id={formId}
+  class="quote-form"
+  data-quote-form
+  data-mode={mode}
+  data-include-selection={includeSelection ? 'true' : 'false'}
+  data-endpoint={SITE.formEndpoint}
+  data-whatsapp={SITE.whatsappNumber}
+  data-email={mode === 'pro' ? SITE.proEmail : SITE.email}
+  data-submitting={dict.form.submitting}
+  data-submit-label={dict.form.submit}
+  data-success-title={dict.form.successTitle}
+  data-success-body={dict.form.successBody}
+  data-fallback-notice={dict.form.fallbackNotice}
+>
+  <div class="quote-grid">
+    <div class="field">
+      <label for={`${formId}-name`}>{dict.form.name} *</label>
+      <input id={`${formId}-name`} type="text" name="name" required autocomplete="name" />
+    </div>
+
+    {
+      mode === 'pro' && (
+        <>
+          <div class="field">
+            <label for={`${formId}-company`}>{dict.form.company} *</label>
+            <input id={`${formId}-company`} type="text" name="company" required autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for={`${formId}-role`}>{dict.form.role}</label>
+            <input id={`${formId}-role`} type="text" name="role" autocomplete="organization-title" />
+          </div>
+        </>
+      )
+    }
+
+    <div class="field">
+      <label for={`${formId}-phone`}>{dict.form.phone} *</label>
+      <input id={`${formId}-phone`} type="tel" name="phone" required autocomplete="tel" />
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-email`}>{dict.form.email} *</label>
+      <input id={`${formId}-email`} type="email" name="email" required autocomplete="email" />
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-type`}>{dict.form.eventType}</label>
+      <select id={`${formId}-type`} name="eventType">
+        {dict.form.eventTypes.map((type) => <option value={type}>{type}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-date`}>{dict.form.date}</label>
+      <input id={`${formId}-date`} type="date" name="date" />
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-venue`}>{dict.form.venue}</label>
+      <input id={`${formId}-venue`} type="text" name="venue" />
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-guests`}>{dict.form.guests}</label>
+      <input id={`${formId}-guests`} type="number" name="guests" min="1" placeholder="150" />
+    </div>
+
+    {
+      mode === 'pro' && (
+        <div class="field">
+          <label for={`${formId}-budget`}>{dict.form.budget}</label>
+          <select id={`${formId}-budget`} name="budget">
+            {dict.form.budgets.map((b) => <option value={b}>{b}</option>)}
+          </select>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    includeSelection && (
+      <div class="field quote-selection-box" data-form-selection-wrap hidden>
+        <label for={`${formId}-pieces`}>{dict.form.selectedPieces}</label>
+        <textarea id={`${formId}-pieces`} name="selectedPieces" rows="4" readonly data-form-selection-text />
+      </div>
+    )
+  }
+
+  <div class="field">
+    <label for={`${formId}-message`}>{dict.form.message}</label>
+    <textarea id={`${formId}-message`} name="message" rows="4">{prefillNote}</textarea>
+  </div>
+
+  <div class="quote-actions">
+    <button type="submit" class="btn-solid" data-quote-submit>
+      <span>{dict.form.submit}</span>
+      <span aria-hidden="true">→</span>
+    </button>
+
+    <a href="#" class="btn-outline" data-quote-whatsapp target="_blank" rel="noopener noreferrer">
+      <span>{dict.form.whatsappFallback}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="quote-feedback" data-quote-feedback hidden aria-live="polite"></div>
+</form>
+
+<script>
+  import { formatSelectionLines, getSelection } from '@/scripts/selection';
+
+  function buildFormSummary(form: HTMLFormElement): string {
+    const fd = new FormData(form);
+    const lines: string[] = ['Bonjour Concorde Events,'];
+    const add = (label: string, key: string) => {
+      const val = String(fd.get(key) || '').trim();
+      if (val) lines.push(`${label}: ${val}`);
+    };
+    add('Nom', 'name');
+    add('Société', 'company');
+    add('Fonction', 'role');
+    add('Téléphone', 'phone');
+    add('E-mail', 'email');
+    add('Événement', 'eventType');
+    add('Date', 'date');
+    add('Lieu', 'venue');
+    add('Invités', 'guests');
+    add('Budget', 'budget');
+
+    const pieces = String(fd.get('selectedPieces') || '').trim();
+    if (pieces) {
+      lines.push('', 'Sélection de pièces:', pieces);
+    }
+
+    const msg = String(fd.get('message') || '').trim();
+    if (msg) {
+      lines.push('', 'Message:', msg);
+    }
+    return lines.join('\n');
+  }
+
+  function syncQuoteForms() {
+    const selectionText = formatSelectionLines(getSelection());
+
+    document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
+      const wrap = form.querySelector<HTMLElement>('[data-form-selection-wrap]');
+      const area = form.querySelector<HTMLTextAreaElement>('[data-form-selection-text]');
+      const waBtn = form.querySelector<HTMLAnchorElement>('[data-quote-whatsapp]');
+
+      // Pre-fill from URL ?piece=... if present
+      const params = new URLSearchParams(window.location.search);
+      const singlePiece = params.get('piece');
+
+      const combinedPieces = [selectionText, singlePiece ? `- Demande spécifique : ${singlePiece}` : '']
+        .filter(Boolean)
+        .join('\n');
+
+      if (wrap && area) {
+        area.value = combinedPieces;
+        wrap.hidden = !combinedPieces;
+      }
+
+      const updateWhatsAppHref = () => {
+        if (!waBtn) return;
+        const phone = (form.dataset.whatsapp || '').replace(/[^\d]/g, '');
+        const text = buildFormSummary(form);
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      };
+
+      updateWhatsAppHref();
+
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+
+      form.addEventListener('input', updateWhatsAppHref);
+      form.addEventListener('change', updateWhatsAppHref);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const endpoint = form.dataset.endpoint || '';
+        const submitBtn = form.querySelector<HTMLButtonElement>('[data-quote-submit]');
+        const feedback = form.querySelector<HTMLElement>('[data-quote-feedback]');
+        const summary = buildFormSummary(form);
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = form.dataset.submitting || '…';
+        }
+
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.mode = form.dataset.mode || 'standard';
+
+        let sent = false;
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            sent = res.ok;
+          } catch {
+            sent = false;
+          }
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = form.dataset.submitLabel || 'Envoyer';
+        }
+
+        if (feedback) {
+          feedback.hidden = false;
+          const phone = (form.dataset.whatsapp || '').replace(/[^\d]/g, '');
+          const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(summary)}`;
+          const mailtoUrl = `mailto:${form.dataset.email || ''}?subject=${encodeURIComponent('Demande de devis — Concorde Events')}&body=${encodeURIComponent(summary)}`;
+
+          if (sent) {
+            feedback.innerHTML = `
+              <p class="quote-feedback__title">${form.dataset.successTitle || ''}</p>
+              <p>${form.dataset.successBody || ''}</p>
+            `;
+            form.reset();
+          } else {
+            feedback.innerHTML = `
+              <p class="quote-feedback__title">${form.dataset.successTitle || ''}</p>
+              <p>${form.dataset.fallbackNotice || ''}</p>
+              <div class="quote-feedback__links">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp →</a>
+                <a href="${mailtoUrl}" class="editorial-link">E-mail →</a>
+              </div>
+            `;
+          }
+        }
+      });
+    });
+  }
+
+  window.addEventListener('concorde:selection-changed', syncQuoteForms);
+  document.addEventListener('astro:page-load', syncQuoteForms);
+</script>
+
+<style>
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+
+  .quote-selection-box textarea {
+    background-color: rgba(37, 35, 24, 0.04);
+    padding: 14px;
+    border: 1px solid var(--border-light);
+    font-size: 14px;
+  }
+
+  .quote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .quote-feedback {
+    border: 1px solid var(--border-light);
+    padding: 20px 24px;
+    background-color: var(--white);
+  }
+
+  :global(.quote-feedback__title) {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  :global(.quote-feedback__links) {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .quote-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

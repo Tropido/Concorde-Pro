@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import ServiceDetailView from '@/views/ServiceDetailView.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  const langs: Locale[] = ['en', 'ar'];
+  return langs.flatMap((lang) =>
+    services.map((entry) => ({
+      params: { lang, slug: entry.data.slug },
+      props: { service: entry.data },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { service } = Astro.props;
+---
+
+<ServiceDetailView locale={lang} service={service} />
