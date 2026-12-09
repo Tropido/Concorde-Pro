@@ -14,6 +14,7 @@ html {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -394,19 +395,19 @@ a:hover .img-zoom img {
 }
 
 /* Safe Motion Reveal Baseline:
-   Content is ALWAYS visible if JS fails or reduced motion is on.
-   Only hidden initially when html.js is active and prefers-reduced-motion is not reduce. */
+   Gated by :not(.is-revealed) so once revealed, clearing inline GSAP props
+   NEVER re-hides content. Always visible if JS fails or reduced motion is on. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
+  html.js [data-reveal]:not(.is-revealed) {
     opacity: 0;
     transform: translateY(24px);
   }
 
-  html.js [data-clip-reveal] {
+  html.js [data-clip-reveal]:not(.is-revealed) {
     clip-path: inset(100% 0 0 0);
   }
 
-  html.js [data-clip-reveal] img {
+  html.js [data-clip-reveal]:not(.is-revealed) img {
     transform: scale(1.08);
   }
 }

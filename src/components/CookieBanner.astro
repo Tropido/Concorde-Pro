@@ -11,7 +11,7 @@ const dict = getDict(locale);
 ---
 
 <div class="cookie-banner surface-ink" data-cookie-banner hidden role="region" aria-label="Cookies">
-  <div class="cookie-banner__inner container">
+  <div class="cookie-banner__inner">
     <p class="cookie-banner__text">{dict.legal.cookieText}</p>
     <div class="cookie-banner__actions">
       <button type="button" class="btn-outline" data-cookie-choice="refused">
@@ -58,13 +58,11 @@ const dict = getDict(locale);
 <style>
   .cookie-banner {
     position: fixed;
-    inset-block-end: 64px;
-    inset-inline: var(--gutter);
+    inset-block-end: calc(var(--sticky-banner-height) + 16px);
+    inset-inline-end: var(--gutter);
     z-index: var(--z-cookie);
-    max-width: 720px;
-    margin-inline: auto;
-    border: 1px solid var(--border-dark);
-    padding: 20px 24px;
+    width: min(420px, calc(100vw - 2 * var(--gutter)));
+    padding: 20px 22px;
   }
 
   .cookie-banner[hidden] {
@@ -73,15 +71,11 @@ const dict = getDict(locale);
 
   .cookie-banner__inner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 16px;
-    padding-inline: 0;
   }
 
   .cookie-banner__text {
-    flex: 1 1 300px;
     font-size: 13px;
     line-height: 1.5;
     opacity: 0.9;
@@ -90,11 +84,10 @@ const dict = getDict(locale);
   .cookie-banner__actions {
     display: flex;
     gap: 10px;
-    flex-shrink: 0;
   }
 
   .cookie-banner__actions .btn-outline,
   .cookie-banner__actions .btn-solid {
-    padding: 10px 18px;
+    padding: 10px 16px;
   }
 </style>

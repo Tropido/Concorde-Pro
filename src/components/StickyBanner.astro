@@ -32,19 +32,21 @@ const dict = getDict(locale);
     z-index: var(--z-sticky-banner);
     background-color: var(--ink);
     color: var(--white);
-    border-top: 1px solid var(--border-dark);
     transition: transform 0.35s var(--ease-editorial), opacity 0.3s ease;
   }
 
-  .sticky-banner.is-unstick {
-    position: relative;
+  /* Smoothly slide & fade out when the footer enters — never switches to relative, zero layout jump */
+  .sticky-banner.is-hidden-at-footer {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
   }
 
   .sticky-banner__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
+    height: var(--sticky-banner-height);
     gap: 16px;
   }
 
@@ -52,6 +54,7 @@ const dict = getDict(locale);
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    color: var(--white);
     transition: opacity var(--dur-link) ease;
   }
 

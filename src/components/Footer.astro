@@ -87,8 +87,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     padding-top: clamp(72px, 8vw, 120px);
-    padding-bottom: clamp(28px, 4vw, 48px);
-    border-top: 1px solid var(--border-dark);
+    padding-bottom: calc(clamp(28px, 4vw, 48px) + var(--sticky-banner-height));
   }
 
   .footer-grid {
@@ -96,7 +95,6 @@ const year = new Date().getFullYear();
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(32px, 4vw, 64px);
     padding-bottom: clamp(48px, 6vw, 80px);
-    border-bottom: 1px solid var(--border-dark);
   }
 
   .footer-heading {
@@ -109,6 +107,12 @@ const year = new Date().getFullYear();
     flex-direction: column;
     gap: 12px;
     font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    color: var(--white);
   }
 
   .footer-address,
@@ -134,6 +138,15 @@ const year = new Date().getFullYear();
   .footer-legal {
     display: flex;
     gap: 24px;
+  }
+
+  .footer-legal a {
+    color: var(--muted);
+  }
+
+  .footer-legal a:hover {
+    color: var(--white);
+    opacity: 1;
   }
 
   .footer-wordmark {

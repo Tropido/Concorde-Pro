@@ -2,16 +2,17 @@
    Concorde Events — Design Tokens & Typography
    ========================================================================== */
 
-/* TODO(font): Replace fallback with licensed Argesta Hairline webfont files
-   placed in /public/fonts/argesta-hairline.woff2 and
-   /public/fonts/argesta-hairline-italic.woff2 (Atipo Foundry commercial web licence).
-   Until those files are added, the stack gracefully falls back to self-hosted
-   Cormorant Garamond 300 / 300 italic via @fontsource/cormorant-garamond. */
+/* TODO(font): When licensed Argesta Hairline webfont files are obtained
+   (Atipo Foundry commercial web licence), drop them into:
+     public/fonts/argesta-hairline.woff2
+     public/fonts/argesta-hairline-italic.woff2
+   Then uncomment the @font-face declarations below and prepend 'Argesta'
+   to --font-display:
 
 @font-face {
   font-family: 'Argesta';
   src: url('/fonts/argesta-hairline.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -19,13 +20,14 @@
 @font-face {
   font-family: 'Argesta';
   src: url('/fonts/argesta-hairline-italic.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 300;
   font-style: italic;
   font-display: swap;
 }
+*/
 
 :root {
-  /* Core Palette (exact Elite Hire editorial mood) */
+  /* Core Palette (Elite Hire editorial mood) */
   --ink: #252318;
   --paper: #F3F0EA;
   --stone: #EAE9E8;
@@ -36,11 +38,16 @@
   /* Derived borders & scrims */
   --border-light: rgba(37, 35, 24, 0.14);
   --border-dark: rgba(255, 255, 255, 0.18);
-  --scrim-hero: rgba(26, 24, 24, 0.35);
-  --scrim-card: linear-gradient(to top, rgba(26, 24, 24, 0.62) 0%, rgba(26, 24, 24, 0.18) 45%, rgba(26, 24, 24, 0) 100%);
+  --scrim-hero: rgba(26, 24, 24, 0.36);
+  --scrim-card: linear-gradient(
+    to top,
+    rgba(26, 24, 24, 0.64) 0%,
+    rgba(26, 24, 24, 0.18) 45%,
+    rgba(26, 24, 24, 0) 100%
+  );
 
-  /* Typography Families */
-  --font-display: 'Argesta', 'Cormorant Garamond', Georgia, serif;
+  /* Self-hosted Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Syne Variable', 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Fluid Type Scale — Five Steps Only */
@@ -52,9 +59,9 @@
 
   /* Typography Metrics */
   --lh-display: 1.0;
-  --lh-body: 1.45;
+  --lh-body: 1.48;
   --ls-display: -0.025em;
-  --ls-body: -0.025em;
+  --ls-body: -0.015em;
   --ls-upper: 0.075em;
   --ls-wordmark: 0.12em;
 
@@ -66,6 +73,7 @@
   --gutter: clamp(20px, 3.5vw, 56px);
   --section-pad: clamp(64px, 7.5vw, 128px);
   --header-height: 76px;
+  --sticky-banner-height: 52px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

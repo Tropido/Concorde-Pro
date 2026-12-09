@@ -17,6 +17,10 @@ function isTouchDevice(): boolean {
   return window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 }
 
+function markRevealed(el: Element): void {
+  el.classList.add('is-revealed');
+}
+
 export function cleanupMotion(): void {
   cleanupFns.forEach((fn) => fn());
   cleanupFns = [];
@@ -85,22 +89,24 @@ export function initMotion(): void {
     window.addEventListener('scroll', scrollHandler, { passive: true });
   }
 
-  // 3. Sticky enquiry banner un-sticks when footer enters
+  // 3. Sticky enquiry banner stays position: fixed and smoothly fades/slides out when footer enters (zero layout jump)
   const stickyBanner = document.querySelector<HTMLElement>('[data-sticky-banner]');
   const footer = document.querySelector<HTMLElement>('[data-site-footer]');
   if (stickyBanner && footer) {
     ScrollTrigger.create({
       trigger: footer,
       start: 'top bottom',
-      toggleClass: { targets: stickyBanner, className: 'is-unstick' },
+      toggleClass: { targets: stickyBanner, className: 'is-hidden-at-footer' },
     });
   }
 
-  // 4. Collection-highlight hover swap (works even with reduced motion, simplified)
+  // 4. Collection-highlight hover swap (works in both normal & reduced motion)
   initCollectionHighlights(reduced);
 
   if (reduced) {
-    // Ensure everything is immediately visible and dispatch hero-landed cleanly
+    document.querySelectorAll('[data-reveal], [data-clip-reveal], [data-hero-enter]').forEach((el) => {
+      markRevealed(el);
+    });
     gsap.set('[data-reveal], [data-hero-enter]', { opacity: 1, y: 0, clearProps: 'transform,opacity' });
     gsap.set('[data-clip-reveal]', { clipPath: 'none', clearProps: 'clipPath' });
     gsap.set('[data-clip-reveal] img', { scale: 1, clearProps: 'transform' });
@@ -124,8 +130,9 @@ export function initMotion(): void {
         duration: 0.85,
         stagger: 0.08,
         ease: 'power3.out',
-        clearProps: 'transform',
         onComplete: () => {
+          heroItems.forEach(markRevealed);
+          gsap.set(heroItems, { clearProps: 'transform,opacity' });
           window.dispatchEvent(new CustomEvent('concorde:hero-landed'));
         },
       }
@@ -134,20 +141,27 @@ export function initMotion(): void {
     window.dispatchEvent(new CustomEvent('concorde:hero-landed'));
   }
 
-  // 6. Scroll reveals — heading -> text -> image, rising 24px, stagger 0.08s at top 80%
+  // 6. Scroll reveals — heading -> text -> image, rising 24px, stagger 0.08s
+  // Always mark .is-revealed BEFORE clearing inline GSAP props so CSS never re-hides them.
   document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
-    const targets = group.querySelectorAll<HTMLElement>('[data-reveal]');
+    const targets = Array.from(group.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (!targets.length) return;
+
+    const finish = () => {
+      targets.forEach(markRevealed);
+      gsap.set(targets, { clearProps: 'transform,opacity' });
+    };
+
     gsap.to(targets, {
       opacity: 1,
       y: 0,
       duration: 0.8,
       stagger: 0.08,
       ease: 'power3.out',
-      clearProps: 'transform',
+      onComplete: finish,
       scrollTrigger: {
         trigger: group,
-        start: 'top 80%',
+        start: 'top 88%',
         once: true,
       },
     });
@@ -161,10 +175,13 @@ export function initMotion(): void {
       y: 0,
       duration: 0.8,
       ease: 'power3.out',
-      clearProps: 'transform',
+      onComplete: () => {
+        markRevealed(el);
+        gsap.set(el, { clearProps: 'transform,opacity' });
+      },
       scrollTrigger: {
         trigger: el,
-        start: 'top 80%',
+        start: 'top 88%',
         once: true,
       },
     });
@@ -173,41 +190,50 @@ export function initMotion(): void {
   // 7. Clip-path image reveals (1.1s expo.out + inner img scale 1.08 -> 1)
   document.querySelectorAll<HTMLElement>('[data-clip-reveal]').forEach((frame) => {
     const img = frame.querySelector('img');
+    const finish = () => {
+      markRevealed(frame);
+      gsap.set(frame, { clearProps: 'clipPath' });
+      if (img && !frame.hasAttribute('data-parallax')) {
+        gsap.set(img, { clearProps: 'transform' });
+      }
+    };
+
     const tl = gsap.timeline({
+      onComplete: finish,
       scrollTrigger: {
         trigger: frame,
-        start: 'top 82%',
+        start: 'top 90%',
         once: true,
       },
     });
     tl.to(frame, {
       clipPath: 'inset(0% 0% 0% 0%)',
-      duration: 1.1,
+      duration: 1.05,
       ease: 'expo.out',
-      clearProps: 'clipPath',
     });
     if (img) {
       tl.to(
         img,
         {
-          scale: 1,
-          duration: 1.1,
+          scale: frame.hasAttribute('data-parallax') ? 1.12 : 1,
+          duration: 1.05,
           ease: 'expo.out',
-          clearProps: 'transform',
         },
         0
       );
     }
   });
 
-  // 8. Parallax on hero strip and split-screen photos (y ±6%)
+  // 8. Parallax on split-screen photos (oversized by scale 1.12 so y ±6% never exposes empty bands)
   document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
-    const target = el.querySelector('img') || el;
+    const target = el.querySelector('img');
+    if (!target) return;
     gsap.fromTo(
       target,
-      { yPercent: -6 },
+      { yPercent: -6, scale: 1.12 },
       {
         yPercent: 6,
+        scale: 1.12,
         ease: 'none',
         scrollTrigger: {
           trigger: el,
@@ -217,6 +243,27 @@ export function initMotion(): void {
         },
       }
     );
+  });
+
+  // 9. Refresh ScrollTrigger whenever late-loading images finish decoding
+  let refreshTimer: number | null = null;
+  const scheduleRefresh = () => {
+    if (refreshTimer) window.clearTimeout(refreshTimer);
+    refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+  };
+
+  document.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+    if (!img.complete) {
+      img.addEventListener('load', scheduleRefresh, { once: true });
+      cleanupFns.push(() => img.removeEventListener('load', scheduleRefresh));
+    }
+  });
+
+  const onWindowLoad = () => ScrollTrigger.refresh();
+  window.addEventListener('load', onWindowLoad, { once: true });
+  cleanupFns.push(() => {
+    window.removeEventListener('load', onWindowLoad);
+    if (refreshTimer) window.clearTimeout(refreshTimer);
   });
 
   ScrollTrigger.refresh();
@@ -236,7 +283,6 @@ function initCollectionHighlights(reduced: boolean): void {
     let activeIndex = 0;
     let swapTl: gsap.core.Timeline | null = null;
 
-    // Preload big images on first hover intent
     const preloaded = new Set<string>();
     const preloadAll = () => {
       thumbs.forEach((thumb) => {

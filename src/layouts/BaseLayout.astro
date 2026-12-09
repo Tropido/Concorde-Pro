@@ -2,15 +2,19 @@
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource/cormorant-garamond/300.css';
 import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
 import '@fontsource-variable/syne';
-import '@fontsource/amiri/400.css';
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
+import cormorantLatin300 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2?url';
+import syneLatinVar from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 
 import { SITE, type Locale } from '@/config/site';
 import { getDict, getDir, getHtmlLang, localizePath } from '@/i18n/utils';
+import ArabicFonts from '@/components/ArabicFonts.astro';
+import SplideStyles from '@/components/SplideStyles.astro';
+import LightboxStyles from '@/components/LightboxStyles.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import StickyBanner from '@/components/StickyBanner.astro';
@@ -84,6 +88,10 @@ const localBusinessSchema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
+    <!-- Preload the two above-the-fold fonts -->
+    <link rel="preload" href={cormorantLatin300} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={syneLatinVar} as="font" type="font/woff2" crossorigin />
+
     <link rel="alternate" hreflang="fr-TN" href={frUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ar-TN" href={arUrl} />
@@ -111,6 +119,10 @@ const localBusinessSchema = {
     <ClientRouter />
   </head>
   <body>
+    {locale === 'ar' && <ArabicFonts />}
+    {loadSplideCss && <SplideStyles />}
+    {loadLightboxCss && <LightboxStyles />}
+
     <Header locale={locale} currentPath={currentPath} overHero={overHero} />
 
     <main id="main-content">
@@ -130,9 +142,6 @@ const localBusinessSchema = {
       data-added-label={dict.selection.addedAnnouncement}
     >
     </div>
-
-    {loadSplideCss && <style is:global>@import '@splidejs/splide/css/core';</style>}
-    {loadLightboxCss && <style is:global>@import 'glightbox/dist/css/glightbox.min.css';</style>}
 
     <script>
       import { initMotion, cleanupMotion } from '@/scripts/motion';

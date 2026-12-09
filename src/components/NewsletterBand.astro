@@ -18,28 +18,29 @@ const dict = getDict(locale);
       <p class="newsletter-body">{dict.home.newsletterBody}</p>
     </div>
 
-    <form
-      class="newsletter-form"
-      data-newsletter-form
-      data-endpoint={SITE.formEndpoint}
-      data-success={dict.home.newsletterSuccess}
-      data-reveal
-    >
-      <label for={`newsletter-email-${locale}`} class="sr-only">{dict.home.newsletterPlaceholder}</label>
-      <input
-        id={`newsletter-email-${locale}`}
-        type="email"
-        name="email"
-        required
-        placeholder={dict.home.newsletterPlaceholder}
-        autocomplete="email"
-      />
-      <button type="submit" class="editorial-link editorial-link--plain newsletter-btn">
-        <span>{dict.home.newsletterSubmit}</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </button>
+    <div class="newsletter-form-wrap" data-reveal>
+      <form
+        class="newsletter-form"
+        data-newsletter-form
+        data-endpoint={SITE.formEndpoint}
+        data-success={dict.home.newsletterSuccess}
+      >
+        <label for={`newsletter-email-${locale}`} class="sr-only">{dict.home.newsletterPlaceholder}</label>
+        <input
+          id={`newsletter-email-${locale}`}
+          type="email"
+          name="email"
+          required
+          placeholder={dict.home.newsletterPlaceholder}
+          autocomplete="email"
+        />
+        <button type="submit" class="editorial-link editorial-link--plain newsletter-btn">
+          <span>{dict.home.newsletterSubmit}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
       <p class="newsletter-status t-nav" data-newsletter-status aria-live="polite"></p>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -51,7 +52,7 @@ const dict = getDict(locale);
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
-        const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+        const status = form.parentElement?.querySelector<HTMLElement>('[data-newsletter-status]');
         const endpoint = form.dataset.endpoint || '';
         const email = emailInput?.value.trim() || '';
         if (!email) return;
@@ -68,7 +69,7 @@ const dict = getDict(locale);
           }
         }
 
-        if (status) status.textContent = form.dataset.success || 'Merci.';
+        if (status) status.textContent = form.dataset.success || 'Thank you.';
         if (emailInput) emailInput.value = '';
       });
     });
@@ -95,9 +96,14 @@ const dict = getDict(locale);
     opacity: 0.78;
   }
 
+  .newsletter-form-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .newsletter-form {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 16px;
     border-bottom: 1px solid var(--ink);
@@ -105,7 +111,8 @@ const dict = getDict(locale);
   }
 
   .newsletter-form input {
-    flex: 1 1 200px;
+    flex: 1 1 auto;
+    min-width: 0;
     background: transparent;
     border: 0;
     padding: 8px 0;
@@ -118,10 +125,10 @@ const dict = getDict(locale);
 
   .newsletter-btn {
     flex-shrink: 0;
+    color: var(--ink);
   }
 
   .newsletter-status {
-    width: 100%;
     color: var(--ink);
     min-height: 16px;
   }

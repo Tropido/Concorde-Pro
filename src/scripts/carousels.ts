@@ -48,13 +48,14 @@ export function initCarousels(): void {
   const dir = getDirection();
   const reduced = prefersReducedMotion();
 
-  // 1. Hero Strip Splide
+  // 1. Hero Strip Splide — full height seamless loop with enough clones for ultra-wide screens
   const heroEl = document.querySelector<HTMLElement>('[data-hero-splide]');
   if (heroEl) {
     const heroSplide = new Splide(heroEl, {
       type: 'loop',
       autoWidth: true,
-      gap: '25px',
+      clones: 6,
+      gap: '24px',
       arrows: false,
       pagination: false,
       drag: 'free',
@@ -69,22 +70,28 @@ export function initCarousels(): void {
           },
     });
 
+    heroSplide.on('mounted', () => {
+      heroEl.classList.add('is-ready');
+    });
+
     heroSplide.mount(reduced ? undefined : { AutoScroll });
     activeSplides.push(heroSplide);
 
     if (!reduced) {
+      let started = false;
       const startAutoScroll = () => {
+        if (started) return;
+        started = true;
         const autoScrollExt = (heroSplide.Components as Record<string, { play?: () => void }>).AutoScroll;
         autoScrollExt?.play?.();
       };
       heroLandedListener = startAutoScroll;
       window.addEventListener('concorde:hero-landed', startAutoScroll, { once: true });
-      // Fallback safeguard in case event already fired
-      window.setTimeout(startAutoScroll, 1200);
+      window.setTimeout(startAutoScroll, 1100);
     }
   }
 
-  // 2. Réalisations / Lookbook Horizontal Drag Carousel
+  // 2. Portfolio / Lookbook Horizontal Drag Carousel
   document.querySelectorAll<HTMLElement>('[data-projects-splide]').forEach((el) => {
     const splide = new Splide(el, {
       type: 'slide',

@@ -15,48 +15,48 @@ const heroSlides = [
   {
     key: 'hero-01',
     alt: {
+      en: 'Candlelit evening lounge with an olive velvet armchair, pleated ivory lamp and brass side table',
       fr: 'Coin salon éclairé à la bougie avec fauteuil en velours olive et table en laiton',
-      en: 'Candlelit evening lounge with olive velvet armchair and brass side table',
       ar: 'ركن صالون مسائي مضاء بالشموع مع كرسي مخمل زيتوني وطاولة نحاسية',
     },
   },
   {
     key: 'hero-02',
     alt: {
+      en: 'Tabletop setting with aged-gold chargers, white linen napkins tied with olive branches and taper candles',
       fr: 'Détail de table avec assiettes de présentation dorées, lin blanc et branches d’olivier',
-      en: 'Tabletop detail with aged-gold chargers, white linen napkins and olive sprigs',
       ar: 'تفاصيل مائدة مع أطباق ذهبية ومناديل كتان وأغصان زيتون',
     },
   },
   {
     key: 'hero-03',
     alt: {
+      en: 'Natural rattan peacock chair with terracotta velvet cushions in a Mediterranean garden at dusk',
       fr: 'Fauteuil paon en rotin et coussins en velours terracotta dans un jardin méditerranéen au crépuscule',
-      en: 'Rattan peacock chair with terracotta velvet cushions in a Mediterranean garden at dusk',
       ar: 'كرسي طاووس من الخيزران ووسائد تراكوتا في حديقة متوسطية عند الغسق',
     },
   },
   {
     key: 'hero-04',
     alt: {
+      en: 'Transparent ghost chairs along a wooden imperial dining table dressed in white linen under a tent',
       fr: 'Chaises Fantôme transparentes le long d’une longue table impériale sous une tente blanche',
-      en: 'Transparent ghost chairs along an imperial wooden table under a draped white tent',
       ar: 'كراسي شفافة على امتداد مائدة إمبراطورية خشبية تحت خيمة بيضاء',
     },
   },
   {
     key: 'hero-05',
     alt: {
+      en: 'Candlelit henna-night lounge with embroidered crimson and gold cushions and pierced brass lanterns',
       fr: 'Salon de nuit de henné aux coussins brodés rouge et or et lanternes en laiton ajouré',
-      en: 'Henna-night lounge with embroidered red and gold cushions and pierced brass lanterns',
       ar: 'جلسة ليلة حناء بوسائد مطرزة وفوانيس نحاسية مخرّمة',
     },
   },
   {
     key: 'hero-06',
     alt: {
+      en: 'Coastal terrace evening reception lounge with ivory sofas and brushed brass tables at blue hour',
       fr: 'Salon de réception en bord de mer à l’heure bleue avec canapés ivoire et laiton',
-      en: 'Evening reception lounge with ivory sofas and brass tables at twilight',
       ar: 'صالون استقبال مسائي بأرائك عاجية وطاولات نحاسية عند الغسق',
     },
   },
@@ -64,7 +64,7 @@ const heroSlides = [
 ---
 
 <section class="hero" aria-label={dict.home.heroKicker}>
-  <div class="hero-strip splide" data-hero-splide data-parallax>
+  <div class="hero-strip splide" data-hero-splide>
     <div class="splide__track hero-track">
       <ul class="splide__list hero-list">
         {
@@ -73,11 +73,11 @@ const heroSlides = [
               <Picture
                 src={getImage(slide.key)}
                 formats={['avif', 'webp']}
-                widths={[520, 780, 1080]}
-                sizes="(max-width: 768px) 75vw, 38vw"
+                widths={[640, 1000, 1400, 1600]}
+                sizes="(max-width: 768px) 75vw, 75svh"
                 alt={slide.alt[locale]}
-                loading="eager"
-                fetchpriority={i < 2 ? 'high' : 'auto'}
+                loading={i < 3 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="hero-img"
               />
             </li>
@@ -120,18 +120,37 @@ const heroSlides = [
     inset: 0;
     height: 100%;
     width: 100%;
+    background-color: var(--night);
+    opacity: 0;
+    transition: opacity 0.65s ease;
   }
 
-  .hero-track,
-  .hero-list {
+  .hero-strip.is-ready,
+  :global(html:not(.js)) .hero-strip {
+    opacity: 1;
+  }
+
+  .hero-track {
     height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-list {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   .hero-slide {
+    flex: 0 0 auto;
     height: 100%;
     width: auto;
     aspect-ratio: 3 / 4;
     overflow: hidden;
+    background-color: var(--night);
   }
 
   .hero-slide :global(picture),
@@ -164,12 +183,12 @@ const heroSlides = [
   }
 
   .hero-kicker {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .hero-title {
     color: var(--white);
-    max-width: 19ch;
+    max-width: 18ch;
   }
 
   .hero-cta-wrap {
