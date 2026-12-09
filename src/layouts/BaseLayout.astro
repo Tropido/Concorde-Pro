@@ -54,26 +54,64 @@ const pageTitle = title ? `${title} — ${SITE.brandName}` : dict.meta.siteTitle
 const pageDescription = description || dict.meta.defaultDescription;
 
 const canonicalUrl = new URL(localizePath(currentPath, locale), SITE.url).toString();
-const frUrl = new URL(localizePath(currentPath, 'fr'), SITE.url).toString();
 const enUrl = new URL(localizePath(currentPath, 'en'), SITE.url).toString();
+const frUrl = new URL(localizePath(currentPath, 'fr'), SITE.url).toString();
 const arUrl = new URL(localizePath(currentPath, 'ar'), SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+const tn = SITE.offices.tunisia;
+const qa = SITE.offices.qatar;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: SITE.brandName,
+  description: dict.meta.defaultDescription,
   url: SITE.url,
   image: ogImageUrl,
-  telephone: SITE.phone,
+  telephone: tn.phone,
   email: SITE.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address.fr,
-    addressLocality: SITE.city,
-    addressCountry: SITE.country,
-  },
-  areaServed: 'TN',
+  areaServed: ['TN', 'QA'],
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: tn.address.en,
+      addressLocality: tn.city.en,
+      addressCountry: tn.countryCode,
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: qa.address.en,
+      addressLocality: qa.city.en,
+      addressCountry: qa.countryCode,
+    },
+  ],
+  department: [
+    {
+      '@type': 'LocalBusiness',
+      name: `${SITE.brandName} — Tunisia`,
+      telephone: tn.phone,
+      email: tn.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: tn.address.en,
+        addressLocality: tn.city.en,
+        addressCountry: tn.countryCode,
+      },
+    },
+    {
+      '@type': 'LocalBusiness',
+      name: `${SITE.brandName} — Qatar`,
+      telephone: qa.phone,
+      email: qa.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: qa.address.en,
+        addressLocality: qa.city.en,
+        addressCountry: qa.countryCode,
+      },
+    },
+  ],
   sameAs: [SITE.social.instagram, SITE.social.facebook],
 };
 ---
@@ -92,10 +130,10 @@ const localBusinessSchema = {
     <link rel="preload" href={cormorantLatin300} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={syneLatinVar} as="font" type="font/woff2" crossorigin />
 
-    <link rel="alternate" hreflang="fr-TN" href={frUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="ar-TN" href={arUrl} />
-    <link rel="alternate" hreflang="x-default" href={frUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

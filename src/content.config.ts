@@ -3,14 +3,14 @@ import { file } from 'astro/loaders';
 import { sampleProducts } from './data/sample-products';
 
 const localizedTextSchema = z.object({
-  fr: z.string(),
   en: z.string(),
+  fr: z.string(),
   ar: z.string(),
 });
 
 const localizedListSchema = z.object({
-  fr: z.array(z.string()),
   en: z.array(z.string()),
+  fr: z.array(z.string()),
   ar: z.array(z.string()),
 });
 
@@ -31,7 +31,7 @@ const products = defineCollection({
       'poufs',
     ]),
     styles: z.array(z.string()),
-    finishFamily: z.enum(['or', 'velours', 'bois', 'lin', 'cristal', 'laiton', 'cuir', 'rotin']),
+    finishFamily: z.enum(['gold', 'velvet', 'wood', 'linen', 'crystal', 'brass', 'leather', 'rattan']),
     name: localizedTextSchema,
     description: localizedTextSchema,
     dimensions: z.string(),
@@ -124,6 +124,21 @@ const faq = defineCollection({
   }),
 });
 
+const story = defineCollection({
+  loader: file('src/content/story.json'),
+  schema: z.object({
+    id: z.string(),
+    number: z.string(),
+    year: z.string(),
+    metric: z.string(),
+    todoConfirm: z.boolean().default(true),
+    title: localizedTextSchema,
+    body: localizedTextSchema,
+    image: z.string(),
+    alt: localizedTextSchema,
+  }),
+});
+
 export const collections = {
   products,
   categories,
@@ -131,4 +146,5 @@ export const collections = {
   services,
   projects,
   faq,
+  story,
 };

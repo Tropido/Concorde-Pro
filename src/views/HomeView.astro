@@ -1,13 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroStrip from '@/components/HeroStrip.astro';
 import SplitScreen from '@/components/SplitScreen.astro';
+import StoryTimeline from '@/components/StoryTimeline.astro';
 import CollectionHighlight, { type HighlightItem } from '@/components/CollectionHighlight.astro';
 import ServiceList from '@/components/ServiceList.astro';
 import ProjectCarousel from '@/components/ProjectCarousel.astro';
+import WhereWeWork from '@/components/WhereWeWork.astro';
 import ProcessSlider from '@/components/ProcessSlider.astro';
 import NewsletterBand from '@/components/NewsletterBand.astro';
 
@@ -27,7 +30,7 @@ const categoryHighlights: HighlightItem[] = categoriesCol.map((c) => ({
   id: c.data.id,
   number: c.data.number,
   title: tField(c.data.title, locale),
-  href: localizePath(`/collection/${c.data.slug}`, locale),
+  href: localizePath(ROUTES.category(c.data.slug), locale),
   bigImageKey: c.data.bigImage,
   thumbImageKey: c.data.thumbImage,
   alt: tField(c.data.alt, locale),
@@ -37,7 +40,7 @@ const styleHighlights: HighlightItem[] = stylesCol.map((s) => ({
   id: s.data.id,
   number: s.data.number,
   title: tField(s.data.title, locale),
-  href: `${localizePath('/collection', locale)}?style=${s.data.id}`,
+  href: `${localizePath(ROUTES.collection, locale)}?style=${s.data.id}`,
   bigImageKey: s.data.image,
   thumbImageKey: s.data.image,
   alt: tField(s.data.alt, locale),
@@ -64,62 +67,65 @@ const projectTeasers = projectsCol.map((p) => ({
 }));
 
 const land01Alt = {
-  fr: "Dîner de mariage en plein air dans une oliveraie tunisienne à l'heure dorée",
   en: 'Outdoor wedding dinner in a Tunisian olive grove at golden hour',
+  fr: "Dîner de mariage en plein air dans une oliveraie tunisienne à l'heure dorée",
   ar: 'عشاء زفاف في بستان زيتون تونسي عند الساعة الذهبية',
 }[locale];
 
 const highlightAlt = {
-  fr: 'Assises de réception dorées et velours olive autour d’une table éclairée à la bougie',
   en: 'Signature event seating set along a candlelit banquet table',
+  fr: 'Assises de réception dorées et velours olive autour d’une table éclairée à la bougie',
   ar: 'مقاعد استقبال فاخرة حول مائدة مضاءة بالشموع',
 }[locale];
 ---
 
-<BaseLayout locale={locale} currentPath="/" overHero={true} loadSplideCss={true}>
+<BaseLayout locale={locale} currentPath={ROUTES.home} overHero={true} loadSplideCss={true}>
   <!-- 1. Hero auto-scrolling strip -->
   <HeroStrip locale={locale} />
 
-  <!-- 2. "Nous faisons les choses autrement" split-screen -->
+  <!-- 2. "We do things differently" split-screen -->
   <SplitScreen
     kicker={dict.home.differentKicker}
     titleHtml={dict.home.differentTitle}
     body={dict.home.differentBody}
     ctaLabel={dict.home.differentCta}
-    ctaHref={localizePath('/a-propos', locale)}
+    ctaHref={localizePath(ROUTES.about, locale)}
     imageKey="land-01"
     imageAlt={land01Alt}
     surface="paper"
   />
 
-  <!-- 3. Product highlight split-screen -->
+  <!-- 3. "From Tunisia to the world" editorial timeline -->
+  <StoryTimeline locale={locale} showCta={true} surface="white" />
+
+  <!-- 4. Signature product highlight split-screen -->
   <SplitScreen
     kicker={dict.home.highlightKicker}
     titleHtml={dict.home.highlightTitle}
     body={dict.home.highlightBody}
     ctaLabel={dict.home.highlightCta}
-    ctaHref={localizePath('/produit/fauteuil-medaillon-olive', locale)}
+    ctaHref={localizePath(ROUTES.product('medallion-armchair-olive'), locale)}
     imageKey="cat-seating-big"
     imageAlt={highlightAlt}
     imageRatio="3/4"
     reverse={true}
-    surface="white"
+    surface="paper"
   />
 
-  <!-- 4. "Notre collection" hover-swap split-screen -->
+  <!-- 5. "Our collection" hover-swap split-screen -->
   <CollectionHighlight
     headingHtml={dict.home.collectionTitle}
     ctaLabel={dict.home.collectionCta}
     items={categoryHighlights}
   />
 
-  <!-- 5. Dark statement module on --ink -->
+  <!-- 6. Dark statement module on --ink -->
   <section class="dark-statement section-pad surface-ink">
     <div class="container dark-statement__inner" data-reveal-group>
       <h2 class="t-hero dark-statement__title" data-reveal set:html={dict.home.darkStatement} />
       <p class="dark-statement__body" data-reveal>{dict.home.darkBody}</p>
       <div data-reveal>
-        <a href={localizePath('/collection', locale)} class="editorial-link">
+        <a href={localizePath(ROUTES.collection, locale)} class="editorial-link">
           <span>{dict.home.darkCta}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -127,10 +133,10 @@ const highlightAlt = {
     </div>
   </section>
 
-  <!-- 6. Editorial Services list -->
+  <!-- 7. Editorial Services list -->
   <ServiceList locale={locale} services={serviceRows} surface="paper" />
 
-  <!-- 7. "Styles & inspiration" second collection-highlight -->
+  <!-- 8. "Styles & inspiration" second collection-highlight -->
   <CollectionHighlight
     headingHtml={dict.home.stylesTitle}
     ctaLabel={dict.home.stylesCta}
@@ -138,13 +144,16 @@ const highlightAlt = {
     reverse={true}
   />
 
-  <!-- 8. Réalisations teaser horizontal drag carousel -->
+  <!-- 9. Portfolio teaser horizontal drag carousel -->
   <ProjectCarousel locale={locale} projects={projectTeasers} />
 
-  <!-- 9. "Comment ça marche" 4-step process slider -->
+  <!-- 10. "Where we work" — Tunisia & Qatar side-by-side panels -->
+  <WhereWeWork locale={locale} surface="white" />
+
+  <!-- 11. "How it works" 4-step process slider -->
   <ProcessSlider locale={locale} />
 
-  <!-- 10. Espace professionnels band on --ink -->
+  <!-- 12. Professionals band on --ink -->
   <section class="pro-band section-pad surface-ink">
     <div class="container pro-band__grid" data-reveal-group>
       <div>
@@ -154,7 +163,7 @@ const highlightAlt = {
       <div class="pro-band__right">
         <p class="pro-band__body" data-reveal>{dict.home.proBody}</p>
         <div data-reveal>
-          <a href={localizePath('/professionnels', locale)} class="editorial-link">
+          <a href={localizePath(ROUTES.professionals, locale)} class="editorial-link">
             <span>{dict.home.proCta}</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
@@ -163,15 +172,15 @@ const highlightAlt = {
     </div>
   </section>
 
-  <!-- 11. Newsletter band on --stone -->
+  <!-- 13. Newsletter band on --stone -->
   <NewsletterBand locale={locale} />
 
-  <!-- 12. Final CTA -->
+  <!-- 14. Final CTA (aligned strictly on the shared .container grid) -->
   <section class="final-cta section-pad surface-paper">
-    <div class="container final-cta__inner" data-reveal-group>
+    <div class="container final-cta__grid" data-reveal-group>
       <h2 class="t-hero final-cta__title" data-reveal set:html={dict.home.finalCtaTitle} />
-      <div data-reveal>
-        <a href={localizePath('/contact', locale)} class="btn-solid">
+      <div class="final-cta__action" data-reveal>
+        <a href={localizePath(ROUTES.contact, locale)} class="btn-solid">
           <span>{dict.home.finalCtaButton}</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -201,7 +210,7 @@ const highlightAlt = {
 
   .pro-band__grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: clamp(32px, 5vw, 80px);
     align-items: end;
   }
@@ -227,17 +236,22 @@ const highlightAlt = {
     max-width: 48ch;
   }
 
-  .final-cta__inner {
+  .final-cta__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+    padding-block: clamp(16px, 2.5vw, 36px);
+  }
+
+  .final-cta__action {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: clamp(24px, 3vw, 40px);
-    padding-block: clamp(24px, 3vw, 48px);
+    justify-content: flex-start;
   }
 
   @media (max-width: 860px) {
-    .pro-band__grid {
+    .pro-band__grid,
+    .final-cta__grid {
       grid-template-columns: 1fr;
     }
   }

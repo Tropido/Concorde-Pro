@@ -12,6 +12,21 @@ interface Props {
 const { locale, mode = 'standard', includeSelection = true, prefillNote = '' } = Astro.props;
 const dict = getDict(locale);
 const formId = `quote-form-${mode}-${locale}`;
+
+const routing = {
+  tunisia: {
+    whatsapp: SITE.offices.tunisia.whatsappNumber,
+    email: mode === 'pro' ? SITE.offices.tunisia.proEmail : SITE.offices.tunisia.email,
+  },
+  qatar: {
+    whatsapp: SITE.offices.qatar.whatsappNumber,
+    email: mode === 'pro' ? SITE.offices.qatar.proEmail : SITE.offices.qatar.email,
+  },
+  other: {
+    whatsapp: SITE.whatsappNumber,
+    email: mode === 'pro' ? SITE.proEmail : SITE.email,
+  },
+};
 ---
 
 <form
@@ -21,8 +36,7 @@ const formId = `quote-form-${mode}-${locale}`;
   data-mode={mode}
   data-include-selection={includeSelection ? 'true' : 'false'}
   data-endpoint={SITE.formEndpoint}
-  data-whatsapp={SITE.whatsappNumber}
-  data-email={mode === 'pro' ? SITE.proEmail : SITE.email}
+  data-routing={JSON.stringify(routing)}
   data-submitting={dict.form.submitting}
   data-submit-label={dict.form.submit}
   data-success-title={dict.form.successTitle}
@@ -30,6 +44,15 @@ const formId = `quote-form-${mode}-${locale}`;
   data-fallback-notice={dict.form.fallbackNotice}
 >
   <div class="quote-grid">
+    <div class="field">
+      <label for={`${formId}-country`}>{dict.form.country} *</label>
+      <select id={`${formId}-country`} name="country" required data-country-select>
+        <option value="tunisia">{dict.form.countries.tunisia}</option>
+        <option value="qatar">{dict.form.countries.qatar}</option>
+        <option value="other">{dict.form.countries.other}</option>
+      </select>
+    </div>
+
     <div class="field">
       <label for={`${formId}-name`}>{dict.form.name} *</label>
       <input id={`${formId}-name`} type="text" name="name" required autocomplete="name" />
@@ -126,27 +149,44 @@ const formId = `quote-form-${mode}-${locale}`;
 <script>
   import { formatSelectionLines, getSelection } from '@/scripts/selection';
 
+  interface OfficeTarget {
+    whatsapp: string;
+    email: string;
+  }
+
+  function getRoutingForForm(form: HTMLFormElement): OfficeTarget {
+    let map: Record<string, OfficeTarget> = {};
+    try {
+      map = JSON.parse(form.dataset.routing || '{}');
+    } catch {
+      map = {};
+    }
+    const country = (form.querySelector<HTMLSelectElement>('[data-country-select]')?.value || 'tunisia').toLowerCase();
+    return map[country] || map.tunisia || map.other || { whatsapp: '', email: '' };
+  }
+
   function buildFormSummary(form: HTMLFormElement): string {
     const fd = new FormData(form);
-    const lines: string[] = ['Bonjour Concorde Events,'];
+    const lines: string[] = ['Hello Concorde Events,'];
     const add = (label: string, key: string) => {
       const val = String(fd.get(key) || '').trim();
       if (val) lines.push(`${label}: ${val}`);
     };
-    add('Nom', 'name');
-    add('Société', 'company');
-    add('Fonction', 'role');
-    add('Téléphone', 'phone');
-    add('E-mail', 'email');
-    add('Événement', 'eventType');
+    add('Country', 'country');
+    add('Name', 'name');
+    add('Company', 'company');
+    add('Role', 'role');
+    add('Phone', 'phone');
+    add('Email', 'email');
+    add('Event', 'eventType');
     add('Date', 'date');
-    add('Lieu', 'venue');
-    add('Invités', 'guests');
+    add('Venue', 'venue');
+    add('Guests', 'guests');
     add('Budget', 'budget');
 
     const pieces = String(fd.get('selectedPieces') || '').trim();
     if (pieces) {
-      lines.push('', 'Sélection de pièces:', pieces);
+      lines.push('', 'Selected pieces:', pieces);
     }
 
     const msg = String(fd.get('message') || '').trim();
@@ -158,17 +198,21 @@ const formId = `quote-form-${mode}-${locale}`;
 
   function syncQuoteForms() {
     const selectionText = formatSelectionLines(getSelection());
+    const params = new URLSearchParams(window.location.search);
+    const singlePiece = params.get('piece');
+    const urlCountry = params.get('country')?.toLowerCase();
 
     document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
       const wrap = form.querySelector<HTMLElement>('[data-form-selection-wrap]');
       const area = form.querySelector<HTMLTextAreaElement>('[data-form-selection-text]');
       const waBtn = form.querySelector<HTMLAnchorElement>('[data-quote-whatsapp]');
+      const countrySelect = form.querySelector<HTMLSelectElement>('[data-country-select]');
 
-      // Pre-fill from URL ?piece=... if present
-      const params = new URLSearchParams(window.location.search);
-      const singlePiece = params.get('piece');
+      if (countrySelect && urlCountry && ['tunisia', 'qatar', 'other'].includes(urlCountry)) {
+        countrySelect.value = urlCountry;
+      }
 
-      const combinedPieces = [selectionText, singlePiece ? `- Demande spécifique : ${singlePiece}` : '']
+      const combinedPieces = [selectionText, singlePiece ? `- Piece enquiry: ${singlePiece}` : '']
         .filter(Boolean)
         .join('\n');
 
@@ -179,7 +223,8 @@ const formId = `quote-form-${mode}-${locale}`;
 
       const updateWhatsAppHref = () => {
         if (!waBtn) return;
-        const phone = (form.dataset.whatsapp || '').replace(/[^\d]/g, '');
+        const target = getRoutingForForm(form);
+        const phone = target.whatsapp.replace(/[^\d]/g, '');
         const text = buildFormSummary(form);
         waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
       };
@@ -198,14 +243,16 @@ const formId = `quote-form-${mode}-${locale}`;
         const submitBtn = form.querySelector<HTMLButtonElement>('[data-quote-submit]');
         const feedback = form.querySelector<HTMLElement>('[data-quote-feedback]');
         const summary = buildFormSummary(form);
+        const target = getRoutingForForm(form);
 
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = form.dataset.submitting || '…';
         }
 
-        const payload = Object.fromEntries(new FormData(form).entries());
+        const payload: Record<string, FormDataEntryValue | string> = Object.fromEntries(new FormData(form).entries());
         payload.mode = form.dataset.mode || 'standard';
+        payload.targetOfficeEmail = target.email;
 
         let sent = false;
         if (endpoint) {
@@ -223,14 +270,14 @@ const formId = `quote-form-${mode}-${locale}`;
 
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = form.dataset.submitLabel || 'Envoyer';
+          submitBtn.textContent = form.dataset.submitLabel || 'Send';
         }
 
         if (feedback) {
           feedback.hidden = false;
-          const phone = (form.dataset.whatsapp || '').replace(/[^\d]/g, '');
+          const phone = target.whatsapp.replace(/[^\d]/g, '');
           const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(summary)}`;
-          const mailtoUrl = `mailto:${form.dataset.email || ''}?subject=${encodeURIComponent('Demande de devis — Concorde Events')}&body=${encodeURIComponent(summary)}`;
+          const mailtoUrl = `mailto:${target.email}?subject=${encodeURIComponent('Event Quote Request — Concorde Events')}&body=${encodeURIComponent(summary)}`;
 
           if (sent) {
             feedback.innerHTML = `
@@ -244,7 +291,7 @@ const formId = `quote-form-${mode}-${locale}`;
               <p>${form.dataset.fallbackNotice || ''}</p>
               <div class="quote-feedback__links">
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp →</a>
-                <a href="${mailtoUrl}" class="editorial-link">E-mail →</a>
+                <a href="${mailtoUrl}" class="editorial-link">${target.email} →</a>
               </div>
             `;
           }
@@ -298,6 +345,7 @@ const formId = `quote-form-${mode}-${locale}`;
 
   :global(.quote-feedback__links) {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     margin-top: 14px;
   }

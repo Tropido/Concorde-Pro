@@ -1,0 +1,304 @@
+---
+import { Picture, getImage as astroGetImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+
+interface Props {
+  locale: Locale;
+  showCta?: boolean;
+  surface?: 'paper' | 'white';
+}
+
+const { locale, showCta = true, surface = 'white' } = Astro.props;
+const dict = getDict(locale);
+const milestonesCol = await getCollection('story');
+
+const milestones = await Promise.all(
+  milestonesCol.map(async (m) => {
+    const meta = getImage(m.data.image);
+    const opt = await astroGetImage({ src: meta, width: 1200, format: 'webp', quality: 84 });
+    return {
+      ...m.data,
+      meta,
+      webpSrc: opt.src,
+      titleText: tField(m.data.title, locale),
+      bodyText: tField(m.data.body, locale),
+      altText: tField(m.data.alt, locale),
+    };
+  })
+);
+
+const first = milestones[0];
+---
+
+<section class={`story-section section-pad surface-${surface}`} data-story-timeline>
+  <div class="container">
+    <div class="story-head" data-reveal-group>
+      <p class="t-nav t-muted" data-reveal>{dict.home.storyKicker}</p>
+      <h2 class="t-h2 story-heading" data-reveal set:html={dict.home.storyTitle} />
+      <p class="story-intro" data-reveal>{dict.home.storyIntro}</p>
+    </div>
+
+    <div class="story-split">
+      <!-- Sticky Image Column -->
+      <div class="story-media-col">
+        <div class="story-sticky-frame">
+          <img
+            src={first.webpSrc}
+            alt={first.altText}
+            width={first.meta.width}
+            height={first.meta.height}
+            loading="lazy"
+            class="story-main-img"
+            data-story-img
+          />
+          <div class="story-img-caption">
+            <span class="t-nav" data-story-caption-year>{first.year}</span>
+            <span class="t-nav" data-story-caption-title>{first.titleText}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestones Column -->
+      <div class="story-list">
+        {
+          milestones.map((item, idx) => (
+            <article
+              class={`story-item ${idx === 0 ? 'is-active' : ''}`}
+              data-story-item
+              data-img-src={item.webpSrc}
+              data-img-alt={item.altText}
+              data-year={item.year}
+              data-title={item.titleText}
+              data-reveal
+            >
+              <div class="story-item__top">
+                <span class="t-nav t-muted">{item.number}</span>
+                <span class="t-nav story-year">{item.year}</span>
+                <span class="t-nav t-muted story-metric">{item.metric}</span>
+              </div>
+              <h3 class="story-item__title">{item.titleText}</h3>
+              <p class="story-item__body">{item.bodyText}</p>
+              <div class="story-item__mobile-img">
+                <Picture
+                  src={item.meta}
+                  formats={['avif', 'webp']}
+                  widths={[480, 760]}
+                  sizes="100vw"
+                  alt={item.altText}
+                  loading="lazy"
+                  class="story-mobile-pic"
+                />
+              </div>
+            </article>
+          ))
+        }
+
+        {
+          showCta && (
+            <div class="story-cta" data-reveal>
+              <a href={localizePath(ROUTES.about, locale)} class="editorial-link">
+                <span>{dict.home.storyCta}</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initStoryTimelines() {
+    document.querySelectorAll<HTMLElement>('[data-story-timeline]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      const img = root.querySelector<HTMLImageElement>('[data-story-img]');
+      const yearEl = root.querySelector<HTMLElement>('[data-story-caption-year]');
+      const titleEl = root.querySelector<HTMLElement>('[data-story-caption-title]');
+      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-story-item]'));
+      if (!img || !items.length) return;
+
+      let activeIdx = 0;
+
+      const activate = (idx: number) => {
+        if (idx === activeIdx) return;
+        activeIdx = idx;
+        const item = items[idx];
+        items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+
+        const src = item.dataset.imgSrc || '';
+        const alt = item.dataset.imgAlt || '';
+        if (src && img.src !== src) {
+          img.style.opacity = '0.25';
+          window.setTimeout(() => {
+            img.src = src;
+            img.alt = alt;
+            if (yearEl) yearEl.textContent = item.dataset.year || '';
+            if (titleEl) titleEl.textContent = item.dataset.title || '';
+            img.style.opacity = '1';
+          }, 150);
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = items.indexOf(entry.target as HTMLElement);
+              if (idx >= 0) activate(idx);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 }
+      );
+
+      items.forEach((item, idx) => {
+        observer.observe(item);
+        item.addEventListener('mouseenter', () => activate(idx));
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initStoryTimelines);
+</script>
+
+<style>
+  .story-head {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+
+  .story-intro {
+    opacity: 0.8;
+    max-width: 56ch;
+  }
+
+  .story-split {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(32px, 5vw, 84px);
+    align-items: start;
+  }
+
+  .story-media-col {
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
+  }
+
+  .story-sticky-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--night);
+  }
+
+  .story-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+
+  .story-img-caption {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    padding: 20px 24px;
+    background: var(--scrim-card);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .story-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .story-item {
+    padding-block: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+
+  .story-item:last-of-type {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .story-item.is-active,
+  .story-item:hover {
+    opacity: 1;
+  }
+
+  .story-item__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .story-year {
+    color: var(--ink);
+  }
+
+  .story-item__title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 300;
+    line-height: 1.08;
+  }
+
+  .story-item__body {
+    opacity: 0.82;
+    max-width: 54ch;
+  }
+
+  .story-item__mobile-img {
+    display: none;
+    margin-top: 10px;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  .story-mobile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-cta {
+    margin-top: 32px;
+  }
+
+  @media (max-width: 960px) {
+    .story-split {
+      grid-template-columns: 1fr;
+    }
+
+    .story-media-col {
+      display: none;
+    }
+
+    .story-item {
+      opacity: 1;
+    }
+
+    .story-item__mobile-img {
+      display: block;
+    }
+  }
+</style>

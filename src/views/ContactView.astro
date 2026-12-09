@@ -1,6 +1,7 @@
 ---
 import { SITE, buildWhatsAppUrl, type Locale } from '@/config/site';
-import { getDict } from '@/i18n/utils';
+import { ROUTES } from '@/config/routes';
+import { getDict, tField } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import QuoteForm from '@/components/QuoteForm.astro';
 
@@ -10,12 +11,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
-const waDirectUrl = buildWhatsAppUrl('Bonjour Concorde Events, je souhaite échanger au sujet de mon événement.');
+const offices = [SITE.offices.tunisia, SITE.offices.qatar];
 ---
 
 <BaseLayout
   locale={locale}
-  currentPath="/contact"
+  currentPath={ROUTES.contact}
   title={dict.nav.contact}
   description={dict.contact.intro}
 >
@@ -33,37 +34,53 @@ const waDirectUrl = buildWhatsAppUrl('Bonjour Concorde Events, je souhaite écha
         <QuoteForm locale={locale} mode="standard" includeSelection={true} />
       </div>
 
-      <aside class="contact-aside surface-paper">
+      <aside class="contact-aside">
         <h2 class="t-h2 aside-title">{dict.contact.detailsTitle}</h2>
 
-        <dl class="contact-details">
-          <div>
-            <dt class="t-nav t-muted">{dict.contact.phoneLabel}</dt>
-            <dd><a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phoneDisplay}</a></dd>
-          </div>
-          <div>
-            <dt class="t-nav t-muted">{dict.contact.emailLabel}</dt>
-            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-          </div>
-          <div>
-            <dt class="t-nav t-muted">{dict.contact.addressLabel}</dt>
-            <dd>{SITE.address[locale]}</dd>
-          </div>
-          <div>
-            <dt class="t-nav t-muted">{dict.contact.hoursLabel}</dt>
-            <dd>{SITE.openingHours[locale]}</dd>
-          </div>
-        </dl>
+        <div class="offices-stack">
+          {
+            offices.map((office) => (
+              <div class="office-card surface-paper">
+                <p class="t-nav t-muted">{tField(office.city, locale)}</p>
+                <h3 class="office-card__name">{tField(office.name, locale)}</h3>
 
-        <div class="contact-links">
-          <a href={waDirectUrl} target="_blank" rel="noopener noreferrer" class="btn-solid">
-            <span>{dict.contact.whatsappDirect}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="editorial-link">
-            <span>{dict.contact.mapLink}</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+                <dl class="contact-details">
+                  <div>
+                    <dt class="t-nav t-muted">{dict.contact.phoneLabel}</dt>
+                    <dd><a href={`tel:${office.phone.replace(/\s+/g, '')}`}>{office.phoneDisplay}</a></dd>
+                  </div>
+                  <div>
+                    <dt class="t-nav t-muted">{dict.contact.emailLabel}</dt>
+                    <dd><a href={`mailto:${office.email}`}>{office.email}</a></dd>
+                  </div>
+                  <div>
+                    <dt class="t-nav t-muted">{dict.contact.addressLabel}</dt>
+                    <dd>{office.address[locale]}</dd>
+                  </div>
+                  <div>
+                    <dt class="t-nav t-muted">{dict.contact.hoursLabel}</dt>
+                    <dd>{office.hours[locale]}</dd>
+                  </div>
+                </dl>
+
+                <div class="contact-links">
+                  <a
+                    href={buildWhatsAppUrl(`Hello Concorde Events ${office.name.en}, I would like to enquire about an event.`, office.whatsappNumber)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="editorial-link"
+                  >
+                    <span>{dict.contact.whatsappDirect}</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a href={office.mapsUrl} target="_blank" rel="noopener noreferrer" class="editorial-link editorial-link--plain t-muted">
+                    <span>{dict.contact.mapLink}</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            ))
+          }
         </div>
       </aside>
     </div>
@@ -73,41 +90,54 @@ const waDirectUrl = buildWhatsAppUrl('Bonjour Concorde Events, je souhaite écha
 <style>
   .contact-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: clamp(32px, 5vw, 80px);
     align-items: start;
   }
 
-  .contact-aside {
-    padding: clamp(28px, 4vw, 48px);
+  .aside-title {
+    font-size: clamp(28px, 2.5vw, 38px);
+    margin-bottom: 24px;
+  }
+
+  .offices-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .office-card {
+    padding: clamp(24px, 3vw, 36px);
     border: 1px solid var(--border-light);
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 18px;
   }
 
-  .aside-title {
-    font-size: clamp(28px, 2.5vw, 38px);
+  .office-card__name {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.2vw, 34px);
+    font-weight: 300;
   }
 
   .contact-details {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
   }
 
   .contact-details dd {
-    margin: 6px 0 0;
+    margin: 4px 0 0;
     line-height: 1.5;
+    font-size: 14px;
   }
 
   .contact-links {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 18px;
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--border-light);
   }
 

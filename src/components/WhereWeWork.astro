@@ -1,0 +1,178 @@
+---
+import { Picture } from 'astro:assets';
+import { SITE, buildWhatsAppUrl, type Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+
+interface Props {
+  locale: Locale;
+  surface?: 'paper' | 'white';
+}
+
+const { locale, surface = 'paper' } = Astro.props;
+const dict = getDict(locale);
+
+const offices = [
+  {
+    office: SITE.offices.tunisia,
+    ctaLabel: dict.home.whereCtaTunisia,
+    ctaHref: `${localizePath(ROUTES.contact, locale)}?country=tunisia`,
+    waUrl: buildWhatsAppUrl('Hello Concorde Events Tunisia, I would like to enquire about an event.', SITE.offices.tunisia.whatsappNumber),
+  },
+  {
+    office: SITE.offices.qatar,
+    ctaLabel: dict.home.whereCtaQatar,
+    ctaHref: `${localizePath(ROUTES.contact, locale)}?country=qatar`,
+    waUrl: buildWhatsAppUrl('Hello Concorde Events Qatar, I would like to enquire about an event.', SITE.offices.qatar.whatsappNumber),
+  },
+];
+---
+
+<section class={`where-section section-pad surface-${surface}`}>
+  <div class="container">
+    <div class="where-head" data-reveal-group>
+      <p class="t-nav t-muted" data-reveal>{dict.home.whereKicker}</p>
+      <h2 class="t-h2" data-reveal set:html={dict.home.whereTitle} />
+      <p class="where-intro" data-reveal>{dict.home.whereIntro}</p>
+    </div>
+
+    <div class="where-grid" data-reveal-group>
+      {
+        offices.map(({ office, ctaLabel, ctaHref, waUrl }) => (
+          <article class="office-panel surface-white" data-reveal>
+            <div class="office-media img-frame img-zoom">
+              <Picture
+                src={getImage(office.imageKey)}
+                formats={['avif', 'webp']}
+                widths={[640, 1000, 1400]}
+                sizes="(max-width: 900px) 100vw, 48vw"
+                alt={tField(office.imageAlt, locale)}
+                loading="lazy"
+                class="office-img"
+              />
+            </div>
+
+            <div class="office-body">
+              <p class="t-nav t-muted">{tField(office.city, locale)}</p>
+              <h3 class="t-h2 office-name">{tField(office.name, locale)}</h3>
+
+              <ul class="office-services">
+                {office.services[locale].map((svc) => (
+                  <li>
+                    <span class="dash" aria-hidden="true">—</span>
+                    <span>{svc}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="office-contact t-nav">
+                <a href={`tel:${office.phone.replace(/\s+/g, '')}`}>{office.phoneDisplay}</a>
+                <span aria-hidden="true">·</span>
+                <a href={waUrl} target="_blank" rel="noopener noreferrer">{dict.contact.whatsappDirect}</a>
+              </div>
+
+              <div class="office-action">
+                <a href={ctaHref} class="editorial-link">
+                  <span>{ctaLabel}</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .where-head {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: clamp(36px, 4.5vw, 64px);
+  }
+
+  .where-intro {
+    opacity: 0.8;
+  }
+
+  .where-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+  }
+
+  .office-panel {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-light);
+  }
+
+  .office-media {
+    aspect-ratio: 16 / 10;
+    background-color: var(--stone);
+  }
+
+  .office-media :global(picture),
+  .office-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .office-body {
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+  }
+
+  .office-name {
+    font-size: clamp(32px, 3vw, 48px);
+  }
+
+  .office-services {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    opacity: 0.84;
+  }
+
+  .office-services li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .office-services .dash {
+    color: var(--muted);
+  }
+
+  .office-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+
+  .office-contact a {
+    color: var(--ink);
+  }
+
+  .office-action {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .where-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

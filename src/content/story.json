@@ -1,0 +1,94 @@
+[
+  {
+    "id": "beginnings-tunisia",
+    "number": "01",
+    "year": "[YEAR]",
+    "metric": "[NUMBER] founding pieces",
+    "todoConfirm": true,
+    "title": {
+      "en": "The beginnings in Tunisia",
+      "fr": "Les débuts en Tunisie",
+      "ar": "البدايات في تونس"
+    },
+    "body": {
+      "en": "Concorde Events opened in Tunis in [YEAR] with a focused collection of [NUMBER] signature pieces and a simple ambition: bring interior-architecture standards to event furniture hire.",
+      "fr": "Concorde Events voit le jour à Tunis en [YEAR] avec une première collection de [NUMBER] pièces choisies et une ambition claire : apporter l'exigence de l'architecture intérieure à la location événementielle.",
+      "ar": "انطلقت كونكورد إيفنتس من تونس العاصمة سنة [YEAR] بمجموعة أولى تضم [NUMBER] قطعة مختارة وطموح واضح: إدخال معايير العمارة الداخلية إلى كراء أثاث الفعاليات."
+    },
+    "image": "service-location",
+    "alt": {
+      "en": "Curated furniture vignette of olive velvet armchairs and brass side tables in our showroom",
+      "fr": "Sélection de fauteuils en velours olive et tables en laiton dans notre showroom",
+      "ar": "تشكيلة مختارة من كراسي المخمل الزيتوني والطاولات النحاسية في قاعة العرض"
+    }
+  },
+  {
+    "id": "national-tunisia",
+    "number": "02",
+    "year": "[YEAR]",
+    "metric": "[NUMBER] national events",
+    "todoConfirm": true,
+    "title": {
+      "en": "National events across Tunisia",
+      "fr": "Rayonnement national à travers la Tunisie",
+      "ar": "حضور وطني في مختلف جهات تونس"
+    },
+    "body": {
+      "en": "From Gammarth and Sidi Bou Said to Hammamet, Sousse, Djerba and Tozeur, our in-house workshop and dedicated fleet dressed [NUMBER] weddings, private receptions and national corporate productions.",
+      "fr": "De Gammarth et Sidi Bou Saïd jusqu'à Hammamet, Sousse, Djerba et Tozeur, notre atelier et notre flotte interne ont habillé [NUMBER] mariages, réceptions privées et événements d'entreprise.",
+      "ar": "من قمرت وسيدي بوسعيد إلى الحمامات وسوسة وجربة وتوزر، رافقت ورشتنا وأسطولنا [NUMBER] حفل زفاف واستقبال خاص وفعالية مهنية عبر البلاد."
+    },
+    "image": "land-01",
+    "alt": {
+      "en": "Outdoor wedding dinner set under Tunisian olive trees at golden hour",
+      "fr": "Dîner de mariage dressé sous les oliviers tunisiens à l'heure dorée",
+      "ar": "عشاء زفاف منسق تحت أشجار الزيتون التونسية عند الساعة الذهبية"
+    }
+  },
+  {
+    "id": "first-international",
+    "number": "03",
+    "year": "[YEAR]",
+    "metric": "[NUMBER] international productions",
+    "todoConfirm": true,
+    "title": {
+      "en": "First international commissions",
+      "fr": "Premières productions internationales",
+      "ar": "أولى المشاريع الدولية"
+    },
+    "body": {
+      "en": "By [YEAR], wedding planners, luxury hotels and international agencies invited Concorde Events beyond Tunisia's borders — entrusting us with [NUMBER] cross-border celebrations and institutional events.",
+      "fr": "Dès [YEAR], wedding planners, hôtels de luxe et agences internationales font appel à Concorde Events au-delà des frontières, nous confiant [NUMBER] réceptions et galas internationaux.",
+      "ar": "منذ سنة [YEAR]، دعا منظمو الأعراس والفنادق الراقية والوكالات الدولية كونكورد إيفنتس لتنفيذ [NUMBER] مشروعاً دولياً وحفل استقبال خارج الحدود."
+    },
+    "image": "land-04",
+    "alt": {
+      "en": "Grand ballroom gala setup with brushed gold chairs, ivory linen and crystal chandeliers",
+      "fr": "Grande salle de gala avec chaises dorées, lin ivoire et lustres en cristal",
+      "ar": "قاعة احتفالات كبرى بكراسي ذهبية ومفارش عاجية وثريات كريستال"
+    }
+  },
+  {
+    "id": "opening-qatar",
+    "number": "04",
+    "year": "[YEAR]",
+    "metric": "Tunisia & Qatar",
+    "todoConfirm": true,
+    "title": {
+      "en": "Opening in Qatar",
+      "fr": "Implantation au Qatar",
+      "ar": "الافتتاح والتوسع في قطر"
+    },
+    "body": {
+      "en": "In [YEAR], Concorde Events established operations in Doha to serve weddings, private majlis gatherings and flagship corporate events across Qatar with the same calm precision and craft.",
+      "fr": "En [YEAR], Concorde Events s'implante à Doha pour accompagner mariages, majlis privés et grands événements d'entreprise au Qatar avec la même exigence de matière et de précision.",
+      "ar": "في سنة [YEAR]، افتتحت كونكورد إيفنتس حضورها في الدوحة لمرافقة حفلات الزفاف والمجالس الخاصة والفعاليات الكبرى في قطر بنفس الدقة والحرفية."
+    },
+    "image": "land-qatar-02",
+    "alt": {
+      "en": "Sunset desert lounge dinner set on layered woven rugs with floor cushions and brass lanterns",
+      "fr": "Salon et dîner dans les dunes au coucher du soleil sur tapis tissés et lanternes en laiton",
+      "ar": "جلسة وعشاء صحراوي عند الغروب على سجاد منسوج وفوانيس نحاسية"
+    }
+  }
+]

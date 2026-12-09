@@ -1,8 +1,11 @@
 ---
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SplitScreen from '@/components/SplitScreen.astro';
+import StoryTimeline from '@/components/StoryTimeline.astro';
+import WhereWeWork from '@/components/WhereWeWork.astro';
 
 interface Props {
   locale: Locale;
@@ -12,22 +15,22 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 
 const storyAlt = {
-  fr: 'Cour tunisienne blanche et bleue aménagée avec salons en lin ivoire et fauteuils en rotin',
   en: 'White and blue Tunisian courtyard furnished with ivory linen sofas and rattan armchairs',
+  fr: 'Cour tunisienne blanche et bleue aménagée avec salons en lin ivoire et fauteuils en rotin',
   ar: 'فناء تونسي أبيض وأزرق مجهز بأرائك كتان عاجي وكراسي خيزران',
 }[locale];
 
 const workshopAlt = {
-  fr: "Intérieur organisé de l'entrepôt et atelier Concorde Events avec rangées de chaises et mobilier protégé",
   en: 'Clean organised interior of the Concorde Events furniture warehouse and workshop',
+  fr: "Intérieur organisé de l'entrepôt et atelier Concorde Events avec rangées de chaises et mobilier protégé",
   ar: 'الداخل المنظم لمستودع وورشة كونكورد إيفنتس',
 }[locale];
 ---
 
 <BaseLayout
   locale={locale}
-  currentPath="/a-propos"
-  title={dict.nav.apropos}
+  currentPath={ROUTES.about}
+  title={dict.nav.about}
   description={dict.about.intro}
 >
   <section class="page-hero surface-paper">
@@ -42,11 +45,27 @@ const workshopAlt = {
     titleHtml={dict.about.storyTitle}
     body={dict.about.storyBody}
     ctaLabel={dict.home.heroCta}
-    ctaHref={localizePath('/collection', locale)}
+    ctaHref={localizePath(ROUTES.collection, locale)}
     imageKey="land-03"
     imageAlt={storyAlt}
     surface="white"
   />
+
+  <!-- Full Story Timeline from story.json -->
+  <StoryTimeline locale={locale} showCta={false} surface="paper" />
+
+  <!-- Why International Clients Trust Us -->
+  <section class="section-pad surface-white">
+    <div class="container trust-grid" data-reveal-group>
+      <div>
+        <p class="t-nav t-muted trust-kicker" data-reveal>{dict.about.trustKicker}</p>
+        <h2 class="t-h2" data-reveal set:html={dict.about.trustTitle} />
+      </div>
+      <div class="trust-body" data-reveal>
+        <p>{dict.about.trustBody}</p>
+      </div>
+    </div>
+  </section>
 
   <section class="section-pad surface-ink">
     <div class="container" data-reveal-group>
@@ -65,19 +84,39 @@ const workshopAlt = {
     </div>
   </section>
 
+  <WhereWeWork locale={locale} surface="paper" />
+
   <SplitScreen
     titleHtml={dict.about.workshopTitle}
     body={dict.about.workshopBody}
     ctaLabel={dict.home.finalCtaButton}
-    ctaHref={localizePath('/contact', locale)}
+    ctaHref={localizePath(ROUTES.contact, locale)}
     imageKey="land-08"
     imageAlt={workshopAlt}
     reverse={true}
-    surface="paper"
+    surface="white"
   />
 </BaseLayout>
 
 <style>
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .trust-kicker {
+    margin-bottom: 16px;
+  }
+
+  .trust-body p {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 300;
+    line-height: 1.32;
+  }
+
   .about-values-head {
     margin-bottom: clamp(36px, 4.5vw, 64px);
   }
@@ -107,6 +146,7 @@ const workshopAlt = {
   }
 
   @media (max-width: 860px) {
+    .trust-grid,
     .about-values {
       grid-template-columns: 1fr;
     }
