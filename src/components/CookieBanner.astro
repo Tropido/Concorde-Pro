@@ -10,31 +10,56 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 ---
 
-<div class="cookie-banner surface-ink" data-cookie-banner hidden role="region" aria-label="Cookies">
-  <div class="cookie-banner__inner">
-    <p class="cookie-banner__text">{dict.legal.cookieText}</p>
-    <div class="cookie-banner__actions">
-      <button type="button" class="btn-outline" data-cookie-choice="refused">
-        {dict.legal.cookieRefuse}
-      </button>
-      <button type="button" class="btn-solid btn-solid--light" data-cookie-choice="accepted">
-        {dict.legal.cookieAccept}
-      </button>
-    </div>
+<!-- Compact bottom-left card (max 360px), never overlaps hero CTA or bottom-right selection bar -->
+<div class="cookie-banner" data-cookie-banner hidden role="region" aria-label="Cookies">
+  <p class="cookie-banner__text">{dict.legal.cookieText}</p>
+  <div class="cookie-banner__actions">
+    <button type="button" class="cookie-btn cookie-btn--ghost t-nav" data-cookie-choice="refused">
+      {dict.legal.cookieRefuse}
+    </button>
+    <button type="button" class="cookie-btn cookie-btn--solid t-nav" data-cookie-choice="accepted">
+      {dict.legal.cookieAccept}
+    </button>
   </div>
 </div>
 
 <script>
+  let cookieScrollCleanup: (() => void) | null = null;
+
   function initCookieBanner() {
+    cookieScrollCleanup?.();
+    cookieScrollCleanup = null;
+
     const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
     if (!banner) return;
+
+    let saved: string | null = null;
     try {
-      const saved = window.localStorage.getItem('concorde_cookie_consent');
-      if (!saved) {
-        banner.hidden = false;
-      }
+      saved = window.localStorage.getItem('concorde_cookie_consent');
     } catch {
-      banner.hidden = false;
+      saved = null;
+    }
+
+    if (saved) {
+      banner.hidden = true;
+      return;
+    }
+
+    // Never cover the hero CTA at the top of the home page: reveal once scrolled past hero
+    const hasHero = Boolean(document.querySelector('.hero-video'));
+    const syncVisibility = () => {
+      if (!hasHero) {
+        banner.hidden = false;
+        return;
+      }
+      const threshold = Math.min(340, window.innerHeight * 0.45);
+      banner.hidden = window.scrollY < threshold;
+    };
+
+    syncVisibility();
+    if (hasHero) {
+      window.addEventListener('scroll', syncVisibility, { passive: true });
+      cookieScrollCleanup = () => window.removeEventListener('scroll', syncVisibility);
     }
 
     banner.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((btn) => {
@@ -44,10 +69,10 @@ const dict = getDict(locale);
         const choice = btn.dataset.cookieChoice || 'refused';
         try {
           window.localStorage.setItem('concorde_cookie_consent', choice);
-        } catch {
-          // ignore
-        }
+        } catch {}
         banner.hidden = true;
+        cookieScrollCleanup?.();
+        cookieScrollCleanup = null;
       });
     });
   }
@@ -58,27 +83,27 @@ const dict = getDict(locale);
 <style>
   .cookie-banner {
     position: fixed;
-    inset-block-end: calc(var(--sticky-banner-height) + 16px);
-    inset-inline-end: var(--gutter);
+    inset-block-end: 20px;
+    inset-inline-start: var(--gutter);
     z-index: var(--z-cookie);
-    width: min(420px, calc(100vw - 2 * var(--gutter)));
-    padding: 20px 22px;
+    width: min(350px, calc(100vw - 2 * var(--gutter)));
+    background-color: var(--cream);
+    color: var(--espresso);
+    border: 1px solid var(--linen);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .cookie-banner[hidden] {
     display: none;
   }
 
-  .cookie-banner__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
   .cookie-banner__text {
     font-size: 13px;
     line-height: 1.5;
-    opacity: 0.9;
+    color: var(--taupe-text);
   }
 
   .cookie-banner__actions {
@@ -86,8 +111,38 @@ const dict = getDict(locale);
     gap: 10px;
   }
 
-  .cookie-banner__actions .btn-outline,
-  .cookie-banner__actions .btn-solid {
-    padding: 10px 16px;
+  .cookie-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .cookie-btn--ghost {
+    border: 1px solid var(--linen);
+    color: var(--espresso);
+  }
+
+  .cookie-btn--ghost:hover {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  .cookie-btn--solid {
+    background-color: var(--espresso);
+    color: var(--cream);
+    border: 1px solid var(--espresso);
+  }
+
+  .cookie-btn--solid:hover {
+    background-color: var(--bronze);
+    border-color: var(--bronze);
+  }
+
+  @media (max-width: 640px) {
+    .cookie-banner {
+      inset-block-end: 16px;
+    }
   }
 </style>

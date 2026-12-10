@@ -11,59 +11,90 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 ---
 
-<aside class="sticky-banner" data-sticky-banner aria-label={dict.selection.bannerSelection}>
-  <div class="sticky-banner__inner container">
-    <button type="button" class="sticky-banner__info t-nav" data-open-drawer>
-      <span>{dict.selection.bannerSelection}</span>
-      <span class="sticky-banner__count" data-selection-count>(0)</span>
-    </button>
+<!-- Appears ONLY after at least 1 item has been added to selection; fades out smoothly at footer -->
+<aside class="sticky-banner" data-sticky-banner hidden aria-label={dict.selection.bannerSelection}>
+  <button type="button" class="sticky-banner__info t-nav" data-open-drawer>
+    <span>{dict.selection.bannerSelection}</span>
+    <span class="sticky-banner__count" data-selection-count>(0)</span>
+  </button>
 
-    <a href={localizePath(ROUTES.mySelection, locale)} class="editorial-link editorial-link--plain">
-      <span>{dict.selection.bannerCta}</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
+  <span class="sticky-sep" aria-hidden="true">|</span>
+
+  <a href={localizePath(ROUTES.mySelection, locale)} class="sticky-banner__cta t-nav">
+    <span>{dict.selection.bannerCta}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
 </aside>
+
+<script>
+  import { getTotalCount } from '@/scripts/selection';
+
+  function toggleStickyVisibility() {
+    const banner = document.querySelector<HTMLElement>('[data-sticky-banner]');
+    if (!banner) return;
+    banner.hidden = getTotalCount() === 0;
+  }
+
+  window.addEventListener('concorde:selection-changed', toggleStickyVisibility);
+  document.addEventListener('astro:page-load', toggleStickyVisibility);
+</script>
 
 <style>
   .sticky-banner {
     position: fixed;
-    inset-block-end: 0;
-    inset-inline: 0;
+    inset-block-end: 20px;
+    inset-inline-end: var(--gutter);
     z-index: var(--z-sticky-banner);
-    background-color: var(--ink);
-    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 22px;
+    height: 46px;
+    background-color: var(--umber);
+    color: var(--ivory);
+    border: 1px solid rgba(205, 182, 138, 0.35);
     transition: transform 0.35s var(--ease-editorial), opacity 0.3s ease;
   }
 
-  /* Smoothly slide & fade out when the footer enters — never switches to relative, zero layout jump */
+  .sticky-banner[hidden] {
+    display: none;
+  }
+
   .sticky-banner.is-hidden-at-footer {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(120%);
     pointer-events: none;
   }
 
-  .sticky-banner__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: var(--sticky-banner-height);
-    gap: 16px;
-  }
-
-  .sticky-banner__info {
+  .sticky-banner__info,
+  .sticky-banner__cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--white);
-    transition: opacity var(--dur-link) ease;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ivory);
   }
 
-  .sticky-banner__info:hover {
-    opacity: 0.78;
+  .sticky-banner__cta {
+    color: var(--gold);
   }
 
-  .sticky-banner__count {
-    opacity: 0.75;
+  .sticky-sep {
+    opacity: 0.3;
+  }
+
+  @media (max-width: 640px) {
+    .sticky-banner {
+      inset-block-end: 0;
+      inset-inline: 0;
+      width: 100%;
+      justify-content: space-between;
+      border-inline: 0;
+      border-bottom: 0;
+    }
+
+    .sticky-sep {
+      display: none;
+    }
   }
 </style>

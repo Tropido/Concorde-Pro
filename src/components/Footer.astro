@@ -18,183 +18,360 @@ const tn = SITE.offices.tunisia;
 const qa = SITE.offices.qatar;
 ---
 
-<footer class="site-footer surface-ink" data-site-footer>
+<footer class="site-footer surface-umber" data-site-footer>
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <p class="t-nav footer-heading">{dict.footer.navigation}</p>
-        <ul class="footer-links">
-          <li><a href={localizePath(ROUTES.collection, locale)}>{dict.nav.collection}</a></li>
-          <li><a href={localizePath(ROUTES.services, locale)}>{dict.nav.services}</a></li>
-          <li><a href={localizePath(ROUTES.ourWork, locale)}>{dict.nav.ourWork}</a></li>
-          <li><a href={localizePath(ROUTES.professionals, locale)}>{dict.nav.professionals}</a></li>
-        </ul>
-      </div>
+    <!-- Opening Serif Tagline + Enquire -->
+    <div class="footer-top">
+      <p class="footer-tagline" set:html={dict.footer.tagline} />
+      <a href={localizePath(ROUTES.contact, locale)} class="editorial-link footer-enquire">
+        <span>{dict.footer.enquire}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
 
+    <!-- Desktop/Tablet 4 Columns -->
+    <div class="footer-columns">
       <div class="footer-col">
         <p class="t-nav footer-heading">{dict.footer.explore}</p>
         <ul class="footer-links">
+          <li><a href={localizePath(ROUTES.collection, locale)}>{dict.nav.furnitureRental}</a></li>
+          <li><a href={localizePath(ROUTES.ourWork, locale)}>{dict.nav.ourWork}</a></li>
           <li><a href={localizePath(ROUTES.about, locale)}>{dict.nav.about}</a></li>
           <li><a href={localizePath(ROUTES.faq, locale)}>{dict.nav.faq}</a></li>
-          <li><a href={localizePath(ROUTES.mySelection, locale)}>{dict.nav.selection}</a></li>
-          <li><a href={localizePath(ROUTES.contact, locale)}>{dict.nav.contact}</a></li>
         </ul>
       </div>
 
-      <!-- Tunisia Office -->
+      <div class="footer-col">
+        <p class="t-nav footer-heading">{dict.footer.services}</p>
+        <ul class="footer-links">
+          <li><a href={localizePath(ROUTES.service('event-design-scenography'), locale)}>{dict.nav.eventDesign}</a></li>
+          <li><a href={localizePath(ROUTES.service('weddings-private-celebrations'), locale)}>{dict.nav.weddings}</a></li>
+          <li><a href={localizePath(ROUTES.professionals, locale)}>{dict.nav.corporateHospitality}</a></li>
+          <li><a href={localizePath(ROUTES.service('bespoke-customisation'), locale)}>{dict.nav.services}</a></li>
+        </ul>
+      </div>
+
       <div class="footer-col">
         <p class="t-nav footer-heading">{dict.footer.tunisiaOffice}</p>
         <ul class="footer-links">
           <li><a href={`tel:${tn.phone.replace(/\s+/g, '')}`}>{tn.phoneDisplay}</a></li>
           <li><a href={`mailto:${tn.email}`}>{tn.email}</a></li>
           <li>
-            <a
-              href={buildWhatsAppUrl('Hello Concorde Events Tunisia,', tn.whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {dict.contact.whatsappDirect}
+            <a href={buildWhatsAppUrl('Hello Concorde Events Tunisia,', tn.whatsappNumber)} target="_blank" rel="noopener noreferrer">
+              WhatsApp · {tn.city[locale]}
             </a>
           </li>
-          <li class="footer-address">{tn.address[locale]}</li>
         </ul>
       </div>
 
-      <!-- Qatar Office -->
       <div class="footer-col">
         <p class="t-nav footer-heading">{dict.footer.qatarOffice}</p>
         <ul class="footer-links">
           <li><a href={`tel:${qa.phone.replace(/\s+/g, '')}`}>{qa.phoneDisplay}</a></li>
           <li><a href={`mailto:${qa.email}`}>{qa.email}</a></li>
           <li>
-            <a
-              href={buildWhatsAppUrl('Hello Concorde Events Qatar,', qa.whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {dict.contact.whatsappDirect}
+            <a href={buildWhatsAppUrl('Hello Concorde Events Qatar,', qa.whatsappNumber)} target="_blank" rel="noopener noreferrer">
+              WhatsApp · {qa.city[locale]}
             </a>
           </li>
-          <li class="footer-address">{qa.address[locale]}</li>
         </ul>
       </div>
+    </div>
 
-      <!-- Social & Language -->
-      <div class="footer-col">
-        <p class="t-nav footer-heading">{dict.footer.follow}</p>
+    <!-- Mobile Collapsible Accordions (keeps mobile footer <= 1.3 screens) -->
+    <div class="footer-accordions">
+      <details class="footer-acc">
+        <summary class="t-nav footer-acc__sum">{dict.footer.explore}</summary>
         <ul class="footer-links">
-          <li>
-            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram ({SITE.social.instagramHandle})
-            </a>
-          </li>
-          <li>
-            <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-          </li>
+          <li><a href={localizePath(ROUTES.collection, locale)}>{dict.nav.furnitureRental}</a></li>
+          <li><a href={localizePath(ROUTES.ourWork, locale)}>{dict.nav.ourWork}</a></li>
+          <li><a href={localizePath(ROUTES.about, locale)}>{dict.nav.about}</a></li>
+          <li><a href={localizePath(ROUTES.faq, locale)}>{dict.nav.faq}</a></li>
         </ul>
-        <div class="footer-lang">
-          <LanguageSwitcher locale={locale} currentPath={currentPath} />
-        </div>
-      </div>
+      </details>
+
+      <details class="footer-acc">
+        <summary class="t-nav footer-acc__sum">{dict.footer.services}</summary>
+        <ul class="footer-links">
+          <li><a href={localizePath(ROUTES.service('event-design-scenography'), locale)}>{dict.nav.eventDesign}</a></li>
+          <li><a href={localizePath(ROUTES.service('weddings-private-celebrations'), locale)}>{dict.nav.weddings}</a></li>
+          <li><a href={localizePath(ROUTES.professionals, locale)}>{dict.nav.corporateHospitality}</a></li>
+          <li><a href={localizePath(ROUTES.services, locale)}>{dict.nav.services}</a></li>
+        </ul>
+      </details>
+
+      <details class="footer-acc">
+        <summary class="t-nav footer-acc__sum">{dict.footer.offices} · {dict.footer.tunisiaOffice} &amp; {dict.footer.qatarOffice}</summary>
+        <ul class="footer-links">
+          <li><a href={`tel:${tn.phone.replace(/\s+/g, '')}`}>{dict.footer.tunisiaOffice}: {tn.phoneDisplay}</a></li>
+          <li><a href={`mailto:${tn.email}`}>{tn.email}</a></li>
+          <li><a href={`tel:${qa.phone.replace(/\s+/g, '')}`}>{dict.footer.qatarOffice}: {qa.phoneDisplay}</a></li>
+          <li><a href={`mailto:${qa.email}`}>{qa.email}</a></li>
+        </ul>
+      </details>
     </div>
 
-    <div class="footer-meta">
-      <div class="footer-legal">
-        <a href={localizePath(ROUTES.legalNotice, locale)} class="t-nav">{dict.footer.mentions}</a>
-        <a href={localizePath(ROUTES.privacy, locale)} class="t-nav">{dict.footer.privacy}</a>
-      </div>
-      <p class="t-nav footer-copy">
-        © {year} {SITE.brandName}. {dict.footer.rights}
-      </p>
+    <!-- Fitted SVG Wordmark — never overflows or clips -->
+    <div class="footer-wordmark" data-footer-wordmark>
+      <Logo size="footer" />
     </div>
-  </div>
 
-  <div class="footer-wordmark container">
-    <Logo size="footer" />
+    <!-- Compact Single-Line Bottom Bar -->
+    <div class="footer-bottom">
+      <form
+        class="footer-news"
+        data-footer-newsletter
+        data-endpoint={SITE.formEndpoint}
+        data-success={dict.home.newsletterSuccess}
+      >
+        <label for={`footer-email-${locale}`} class="sr-only">{dict.home.newsletterPlaceholder}</label>
+        <input
+          id={`footer-email-${locale}`}
+          type="email"
+          name="email"
+          required
+          placeholder={dict.home.newsletterPlaceholder}
+          autocomplete="email"
+        />
+        <button type="submit" class="t-nav footer-news__btn">{dict.home.newsletterSubmit} →</button>
+        <span class="footer-news__status" data-footer-news-status aria-live="polite"></span>
+      </form>
+
+      <div class="footer-bottom__right">
+        <LanguageSwitcher locale={locale} currentPath={currentPath} />
+        <span class="dot" aria-hidden="true">·</span>
+        <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href={localizePath(ROUTES.legalNotice, locale)}>{dict.footer.mentions}</a>
+        <a href={localizePath(ROUTES.privacy, locale)}>{dict.footer.privacy}</a>
+        <span class="footer-copy">© {year} {SITE.brandName}</span>
+      </div>
+    </div>
   </div>
 </footer>
 
-<style>
-  /* No hairline rules in footer — sections separated purely with editorial space */
-  .site-footer {
-    padding-top: clamp(72px, 8vw, 124px);
-    padding-bottom: calc(clamp(32px, 4vw, 56px) + var(--sticky-banner-height));
+<script>
+  function bindFooterNewsletter() {
+    document.querySelectorAll<HTMLFormElement>('[data-footer-newsletter]').forEach((form) => {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = form.querySelector<HTMLInputElement>('input[name="email"]');
+        const status = form.querySelector<HTMLElement>('[data-footer-news-status]');
+        const email = input?.value.trim() || '';
+        const endpoint = form.dataset.endpoint || '';
+        if (!email) return;
+
+        if (endpoint) {
+          try {
+            await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ type: 'newsletter', email }),
+            });
+          } catch {}
+        }
+        if (status) status.textContent = form.dataset.success || 'Subscribed.';
+        if (input) input.value = '';
+      });
+    });
   }
 
-  .footer-grid {
+  document.addEventListener('astro:page-load', bindFooterNewsletter);
+</script>
+
+<style>
+  /* Compact refined footer: target <= 560px at 1440px, <= 720px at 768px, <= 1.3 screens on 390px */
+  .site-footer {
+    padding-top: clamp(36px, 3.8vw, 52px);
+    padding-bottom: clamp(20px, 2.2vw, 28px);
+    color: var(--ivory);
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px 32px;
+    margin-bottom: clamp(24px, 2.6vw, 34px);
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.3vw, 34px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+
+  .footer-enquire {
+    color: var(--gold);
+  }
+
+  .footer-columns {
     display: grid;
-    grid-template-columns: 0.8fr 0.8fr 1.15fr 1.15fr 0.9fr;
-    gap: clamp(28px, 3.5vw, 52px);
-    padding-bottom: clamp(48px, 6vw, 84px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 36px;
+    margin-bottom: clamp(22px, 2.2vw, 30px);
   }
 
   .footer-heading {
-    color: var(--muted);
-    margin-bottom: 20px;
+    color: var(--gold);
+    margin-bottom: 12px;
   }
 
   .footer-links {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     font-size: 14px;
-    letter-spacing: 0;
+    line-height: 1.4;
   }
 
   .footer-links a {
+    color: rgba(247, 243, 236, 0.8);
     display: inline-block;
-    color: var(--white);
   }
 
-  .footer-address {
-    opacity: 0.72;
-    line-height: 1.5;
+  .footer-links a:hover {
+    color: var(--ivory);
   }
 
-  .footer-lang {
-    margin-top: 24px;
+  /* Mobile accordions hidden on desktop/tablet */
+  .footer-accordions {
+    display: none;
+    margin-bottom: 28px;
   }
 
-  .footer-meta {
+  .footer-acc {
+    border-top: 1px solid var(--border-dark);
+    padding-block: 12px;
+  }
+
+  .footer-acc:last-child {
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .footer-acc__sum {
+    list-style: none;
+    cursor: pointer;
+    color: var(--gold);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding-block: 16px 24px;
-    color: var(--muted);
+    justify-content: space-between;
+    min-height: 36px;
   }
 
-  .footer-legal {
-    display: flex;
-    gap: 24px;
+  .footer-acc__sum::-webkit-details-marker {
+    display: none;
   }
 
-  .footer-legal a {
-    color: var(--muted);
+  .footer-acc__sum::after {
+    content: '+';
+    font-size: 16px;
+    letter-spacing: 0;
   }
 
-  .footer-legal a:hover {
-    color: var(--white);
-    opacity: 1;
+  .footer-acc[open] .footer-acc__sum::after {
+    content: '−';
+  }
+
+  .footer-acc .footer-links {
+    padding-top: 10px;
+    padding-bottom: 4px;
   }
 
   .footer-wordmark {
-    margin-top: clamp(32px, 4.5vw, 64px);
-    color: var(--white);
-    opacity: 0.94;
-    overflow: hidden;
+    margin-bottom: clamp(16px, 1.8vw, 22px);
   }
 
-  @media (max-width: 1100px) {
-    .footer-grid {
+  .footer-bottom {
+    border-top: 1px solid var(--border-dark);
+    padding-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    font-size: 12px;
+    color: rgba(247, 243, 236, 0.65);
+  }
+
+  .footer-news {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(247, 243, 236, 0.25);
+    padding-bottom: 4px;
+    flex: 0 1 300px;
+  }
+
+  .footer-news input {
+    background: transparent;
+    border: 0;
+    color: var(--ivory);
+    font-size: 12px;
+    padding: 4px 0;
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .footer-news input::placeholder {
+    color: rgba(247, 243, 236, 0.55);
+  }
+
+  .footer-news input:focus {
+    outline: none;
+  }
+
+  .footer-news__btn {
+    color: var(--gold);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .footer-news__status {
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  .footer-bottom__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+
+  .footer-bottom__right a:hover {
+    color: var(--ivory);
+  }
+
+  .dot {
+    opacity: 0.35;
+  }
+
+  @media (max-width: 960px) {
+    .footer-columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 32px;
     }
   }
 
-  @media (max-width: 540px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .footer-columns {
+      display: none;
+    }
+
+    .footer-accordions {
+      display: block;
+    }
+
+    .footer-news {
+      width: 100%;
+      flex: 1 1 100%;
     }
   }
 </style>
