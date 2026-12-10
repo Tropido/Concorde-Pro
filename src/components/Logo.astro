@@ -8,43 +8,94 @@ interface Props {
 const { size = 'header' } = Astro.props;
 ---
 
-<span class={`wordmark wordmark--${size}`} aria-label={SITE.brandName}>
-  {SITE.wordmark}
-</span>
+{
+  size === 'header' ? (
+    <span class="logo-lockup" aria-label={SITE.brandName}>
+      <svg class="logo-monogram" viewBox="0 0 64 36" width="44" height="25" aria-hidden="true">
+        <path
+          d="M27.5 7.5C20.5 7.5 15 12.2 15 18.2C15 24.2 20.5 28.8 27.5 28.8C31.2 28.8 34.4 27.4 36.5 25.1"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+        />
+        <path
+          d="M49 9H34.5V27.5H49M34.5 18.2H46.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+        />
+        <line x1="6" y1="18.2" x2="10.5" y2="18.2" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+        <line x1="53.5" y1="18.2" x2="58" y2="18.2" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+      </svg>
+      <span class="logo-wordmark">{SITE.wordmark}</span>
+    </span>
+  ) : (
+    <svg
+      class="footer-wordmark-svg"
+      viewBox="0 0 1200 112"
+      role="img"
+      aria-label={SITE.brandName}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <text
+        x="600"
+        y="90"
+        text-anchor="middle"
+        fill="currentColor"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-weight="400"
+        font-size="94"
+        letter-spacing="18"
+      >
+        CONCORDE EVENTS
+      </text>
+    </svg>
+  )
+}
 
 <style>
-  .wordmark {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: var(--ls-wordmark);
+  .logo-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
     line-height: 1;
-    white-space: nowrap;
+    color: inherit;
   }
 
-  .wordmark--header {
-    font-size: clamp(16px, 1.3vw, 20px);
+  .logo-monogram {
+    display: block;
+    transition: transform 0.35s var(--ease-editorial), opacity 0.3s ease;
+  }
+
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-inline-start: 0.3em;
+  }
+
+  .footer-wordmark-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ivory);
+    opacity: 0.92;
   }
 
   @media (max-width: 540px) {
-    .wordmark--header {
-      font-size: 14px;
-      letter-spacing: 0.08em;
+    .logo-monogram {
+      width: 36px;
+      height: 20px;
     }
-  }
 
-  .wordmark--footer {
-    display: block;
-    width: 100%;
-    text-align: center;
-    font-size: clamp(32px, 8.6vw, 136px);
-    letter-spacing: 0.08em;
-    line-height: 0.92;
-  }
-
-  :global([lang='ar']) .wordmark {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: 0.1em;
+    .logo-wordmark {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      padding-inline-start: 0.22em;
+    }
   }
 </style>
