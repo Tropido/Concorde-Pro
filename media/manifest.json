@@ -1,0 +1,173 @@
+{
+  "stylePrefix": "Editorial luxury event photography for an international event furniture and design house. Medium-format look, soft natural daylight or warm golden-hour light, airy and calm, ivory, sand, linen, warm white and soft gold with touches of olive green and bronze; refined Mediterranean and Gulf elegance; perfectly built furniture, crisp linen, real textures; styled like Architectural Digest and Vogue Living. No people facing camera, no text, no logos, no watermarks.",
+  "items": [
+    {
+      "id": "hero-reception",
+      "type": "video",
+      "aspect": "16:9",
+      "output": "public/video/hero-reception",
+      "prompt": "Slow cinematic dolly along a long candlelit wedding table under olive trees in the Tunisian countryside at golden hour, ivory linen, gold chargers, crystal glasses, white flowers, festoon lights glowing, warm haze, gentle breeze moving the tablecloth. Slow steady camera, no cuts, no people facing camera.",
+      "alt": {
+        "en": "Candlelit wedding dinner table under Tunisian olive trees at golden hour",
+        "fr": "Table de mariage éclairée à la bougie sous les oliviers tunisiens à l'heure dorée",
+        "ar": "مائدة زفاف مضاءة بالشموع تحت أشجار الزيتون التونسية عند الساعة الذهبية"
+      }
+    },
+    {
+      "id": "hero-doha",
+      "type": "video",
+      "aspect": "16:9",
+      "output": "public/video/hero-doha",
+      "prompt": "Slow aerial-to-terrace glide towards an elegant rooftop reception in Doha at blue hour, ivory lounge sofas, brass lanterns, the West Bay skyline softly lit in the background, calm water reflections. Slow steady camera, no cuts.",
+      "alt": {
+        "en": "Rooftop terrace reception in Doha at blue hour overlooking the West Bay skyline",
+        "fr": "Réception sur une terrasse à Doha à l'heure bleue face à la skyline de West Bay",
+        "ar": "استقبال على تراس في الدوحة عند الغسق مع إطلالة على أفق الخليج الغربي"
+      }
+    },
+    {
+      "id": "story-tunis",
+      "type": "video",
+      "aspect": "16:9",
+      "output": "public/video/story-tunis",
+      "prompt": "Slow push-in through a white and blue Sidi Bou Said-style courtyard dressed for a reception, bougainvillea, arched doorways, rattan armchairs, soft afternoon sun. Slow steady camera, no cuts.",
+      "alt": {
+        "en": "Sunlit Sidi Bou Said courtyard dressed with reception lounges and rattan armchairs",
+        "fr": "Cour blanche et bleue façon Sidi Bou Saïd aménagée pour une réception",
+        "ar": "فناء مضيء بطراز سيدي بوسعيد مجهز بجلسات استقبال"
+      }
+    },
+    {
+      "id": "story-desert",
+      "type": "video",
+      "aspect": "16:9",
+      "output": "public/video/story-desert",
+      "prompt": "Slow lateral move across a luxury majlis-style lounge set in the desert at sunset, low ivory seating, layered rugs, brass lanterns, dunes glowing behind. Slow steady camera, no cuts.",
+      "alt": {
+        "en": "Luxury desert majlis lounge at sunset with low ivory seating and brass lanterns",
+        "fr": "Salon majlis dans le désert au coucher du soleil avec assises basses ivoire et lanternes",
+        "ar": "مجلس صحراوي فاخر عند الغروب بمقاعد عاجية منخفضة وفوانيس نحاسية"
+      }
+    },
+    {
+      "id": "svc-rental",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/service-location.jpg",
+      "prompt": "Furniture rental showroom vignette in warm ivory: olive velvet and cream linen armchairs, travertine and brushed brass side tables, pleated linen lamps, soft sunlit architectural interior.",
+      "alt": {
+        "en": "Curated furniture rental showroom vignette in warm ivory and olive velvet",
+        "fr": "Mise en scène showroom de mobilier en ivoire chaud et velours olive",
+        "ar": "تشكيلة عرض أثاث باللون العاجي الدافئ ومخمل الزيتون"
+      }
+    },
+    {
+      "id": "svc-design",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/service-scenographie.jpg",
+      "prompt": "Event designer's wooden table in natural light: tactile linen, olive and bronze velvet swatches, warm stone palette chips, architectural floor plan sketches with no readable text, brass candlestick.",
+      "alt": {
+        "en": "Event designer moodboard table with linen and velvet swatches and floor plans",
+        "fr": "Table de scénographe avec échantillons de lin, velours et plans d'implantation",
+        "ar": "طاولة مصمم الفعاليات بعينات الكتان والمخمل ومخططات التوزيع"
+      }
+    },
+    {
+      "id": "svc-wedding",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/svc-wedding.jpg",
+      "prompt": "Sunlit Mediterranean garden wedding ceremony aisle leading to a sculptural floral arch of white roses and olive branches, pale wooden chairs dressed in ivory linen, golden afternoon light.",
+      "alt": {
+        "en": "Mediterranean garden wedding ceremony aisle with white rose arch",
+        "fr": "Allée de cérémonie de mariage dans un jardin méditerranéen avec arche de roses blanches",
+        "ar": "ممر مراسم زفاف في حديقة متوسطية مع قوس من الورود البيضاء"
+      }
+    },
+    {
+      "id": "svc-gala",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/svc-gala.jpg",
+      "prompt": "Airy grand ballroom prepared for an ivory and champagne-gold corporate gala: floor-length warm ivory tablecloths, brushed gold chairs, crystal stemware, sculptural white florals, glowing chandeliers.",
+      "alt": {
+        "en": "Grand ballroom styled in ivory linen and champagne gold for a corporate gala",
+        "fr": "Grande salle de bal habillée d'ivoire et d'or champagne pour un gala d'entreprise",
+        "ar": "قاعة احتفالات فاخرة باللون العاجي والذهبي لحفل عشاء مهني"
+      }
+    },
+    {
+      "id": "svc-hospitality",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/svc-hospitality.jpg",
+      "prompt": "Five-star hotel limestone terrace furnished for a luxury reception: cream linen lounge sofas, brushed brass coffee tables, olive trees in stone planters, calm daylight overlooking water.",
+      "alt": {
+        "en": "Five-star hotel terrace furnished with ivory reception lounges and brass tables",
+        "fr": "Terrasse d'hôtel cinq étoiles aménagée de salons ivoire et tables en laiton",
+        "ar": "تراس فندق خمس نجوم مجهز بصالونات استقبال عاجية وطاولات نحاسية"
+      }
+    },
+    {
+      "id": "svc-bespoke",
+      "type": "image",
+      "aspect": "4:5",
+      "output": "src/assets/images/svc-bespoke.jpg",
+      "prompt": "Quiet luxury upholstery atelier: hands upholstering a carved wooden armchair frame in warm bronze velvet on an aged oak bench, neatly stacked linen and velvet rolls in soft daylight, no faces.",
+      "alt": {
+        "en": "Artisan upholstery atelier crafting a bespoke bronze velvet armchair",
+        "fr": "Atelier de tapisserie façonnant un fauteuil sur mesure en velours bronze",
+        "ar": "ورشة تنجيد حرفية تصنع كرسياً مخصصاً من المخمل البرونزي"
+      }
+    },
+    {
+      "id": "arch-lounge",
+      "type": "image",
+      "aspect": "3:4",
+      "output": "src/assets/images/arch-lounge.jpg",
+      "prompt": "Sunlit ivory reception lounge corner framed by pale plaster architecture: curved cream linen sofa, travertine coffee table, olive branches in stoneware ceramic vessel, calm daylight.",
+      "alt": {
+        "en": "Sunlit ivory reception lounge corner with cream linen sofa and travertine table",
+        "fr": "Salon de réception baigné de lumière avec canapé en lin crème et table en travertin",
+        "ar": "ركن صالون استقبال مشرق بأريكة كتان عاجية وطاولة ترافرتين"
+      }
+    },
+    {
+      "id": "arch-majlis",
+      "type": "image",
+      "aspect": "3:4",
+      "output": "src/assets/images/arch-majlis.jpg",
+      "prompt": "Refined Gulf-style contemporary majlis lounge under pale limestone arches: low cream linen banquettes, bronze and olive silk cushions, pierced brass lanterns, soft natural afternoon light.",
+      "alt": {
+        "en": "Contemporary Gulf-style majlis lounge framed by pale limestone arches",
+        "fr": "Salon majlis contemporain sous des arches de pierre claire",
+        "ar": "مجلس خليجي معاصر تحت أقواس من الحجر الفاتح"
+      }
+    },
+    {
+      "id": "office-tunis",
+      "type": "image",
+      "aspect": "3:2",
+      "output": "src/assets/images/land-02.jpg",
+      "prompt": "Tunis seaside limestone terrace reception above the Mediterranean at golden-blue hour: warm ivory lounge sofas, low hammered brass tables, glowing glass lanterns, sea beyond.",
+      "alt": {
+        "en": "Seaside terrace reception in Gammarth, Tunis overlooking the Mediterranean",
+        "fr": "Réception en terrasse à Gammarth, Tunis face à la Méditerranée",
+        "ar": "استقبال في تراس مطل على البحر في قمرت بتونس"
+      }
+    },
+    {
+      "id": "office-doha",
+      "type": "image",
+      "aspect": "3:2",
+      "output": "src/assets/images/land-qatar-01.jpg",
+      "prompt": "Doha luxury rooftop terrace reception at blue hour with West Bay skyline softly lit across calm bay water: cream linen sofas, low brushed brass coffee tables, hurricane lanterns.",
+      "alt": {
+        "en": "Luxury rooftop terrace reception in Doha with the West Bay skyline at blue hour",
+        "fr": "Terrasse de réception à Doha face à la skyline de West Bay à l'heure bleue",
+        "ar": "تراس استقبال فاخر في الدوحة مع إطلالة على الخليج الغربي عند الغسق"
+      }
+    }
+  ]
+}

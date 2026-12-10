@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2026-12-10",
+  "note": "All files listed below are AI-generated atmosphere media or synthesized motion loops from AI stills. Replace product packshots and Our Work portfolio images with genuine Concorde Events photography. Re-run `npm run generate:media -- --force <videoId>` with GEMINI_API_KEY in .env.local to upgrade videos to native Veo 3.1 footage.",
+  "items": {
+    "land-qatar-01": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/land-qatar-01.jpg",
+      "date": "2026-12-10",
+      "prompt": "Luxury rooftop terrace reception in Doha at blue hour with ivory linen lounge sofas, brass tables, glowing glass lanterns, West Bay skyline across calm bay water.",
+      "aiGenerated": true
+    },
+    "land-qatar-02": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/land-qatar-02.jpg",
+      "date": "2026-12-10",
+      "prompt": "Luxury desert majlis lounge near Doha at sunset with low tailored ivory and olive seating on woven rugs, hammered brass trays and glowing lanterns.",
+      "aiGenerated": true
+    },
+    "svc-wedding": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/svc-wedding.jpg",
+      "date": "2026-12-10",
+      "prompt": "Airy sunlit Mediterranean garden wedding ceremony aisle with white rose floral arch and pale wooden chairs dressed in ivory linen.",
+      "aiGenerated": true
+    },
+    "svc-hospitality": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/svc-hospitality.jpg",
+      "date": "2026-12-10",
+      "prompt": "Five-star hotel limestone terrace furnished for a reception with ivory linen sofas, travertine side tables, brass lanterns and olive trees.",
+      "aiGenerated": true
+    },
+    "svc-bespoke": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/svc-bespoke.jpg",
+      "date": "2026-12-10",
+      "prompt": "Quiet luxury upholstery atelier showing hands upholstering a carved wooden armchair in warm bronze velvet on an aged timber bench.",
+      "aiGenerated": true
+    },
+    "svc-gala": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/svc-gala.jpg",
+      "date": "2026-12-10",
+      "prompt": "Bright airy grand ballroom prepared for an ivory-and-gold corporate gala with floor-length linen, champagne-gold chairs and crystal chandeliers.",
+      "aiGenerated": true
+    },
+    "arch-majlis": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/arch-majlis.jpg",
+      "date": "2026-12-10",
+      "prompt": "Refined Gulf-style contemporary majlis lounge under pale limestone arches with low cream linen banquettes and pierced brass lanterns.",
+      "aiGenerated": true
+    },
+    "arch-lounge": {
+      "type": "image",
+      "model": "gemini-image-generator",
+      "output": "src/assets/images/arch-lounge.jpg",
+      "date": "2026-12-10",
+      "prompt": "Sunlit ivory reception lounge corner framed by pale plaster architecture with curved cream linen sofa and travertine coffee table.",
+      "aiGenerated": true
+    },
+    "hero-reception": {
+      "type": "video",
+      "model": "ffmpeg-ken-burns-from-ai-still (upgradeable via Veo 3.1 in scripts/generate-media.mjs)",
+      "output": "public/video/hero-reception.{webm,mp4,-poster.jpg}",
+      "date": "2026-12-10",
+      "prompt": "Slow cinematic dolly along a long candlelit wedding table under olive trees in Tunisia at golden hour.",
+      "aiGenerated": true
+    },
+    "hero-doha": {
+      "type": "video",
+      "model": "ffmpeg-ken-burns-from-ai-still (upgradeable via Veo 3.1 in scripts/generate-media.mjs)",
+      "output": "public/video/hero-doha.{webm,mp4,-poster.jpg}",
+      "date": "2026-12-10",
+      "prompt": "Slow glide towards an elegant rooftop reception in Doha at blue hour overlooking West Bay skyline.",
+      "aiGenerated": true
+    },
+    "story-tunis": {
+      "type": "video",
+      "model": "ffmpeg-ken-burns-from-ai-still (upgradeable via Veo 3.1 in scripts/generate-media.mjs)",
+      "output": "public/video/story-tunis.{webm,mp4,-poster.jpg}",
+      "date": "2026-12-10",
+      "prompt": "Slow push-in through a white and blue Sidi Bou Said courtyard dressed for a reception.",
+      "aiGenerated": true
+    },
+    "story-desert": {
+      "type": "video",
+      "model": "ffmpeg-ken-burns-from-ai-still (upgradeable via Veo 3.1 in scripts/generate-media.mjs)",
+      "output": "public/video/story-desert.{webm,mp4,-poster.jpg}",
+      "date": "2026-12-10",
+      "prompt": "Slow lateral move across a luxury desert majlis lounge at sunset near Doha.",
+      "aiGenerated": true
+    }
+  }
+}
