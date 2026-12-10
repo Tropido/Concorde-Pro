@@ -1,0 +1,954 @@
+{
+  "missingRedirects": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "widths": {
+    "360": {
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "overflow": false,
+      "bodyFontSize": 16,
+      "h1FontSize": 26,
+      "h1Lines": 3,
+      "marginDiff": 0,
+      "footer": {
+        "height": 573,
+        "wordmarkWidth": 320,
+        "wordmarkHeight": 30,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 800,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 1007,
+          "screens": 1.26
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 755,
+          "screens": 0.94
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 2289,
+          "screens": 2.86
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 692,
+          "screens": 0.86
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 717,
+          "screens": 0.9
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1810,
+          "screens": 2.26
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 1024,
+          "screens": 1.28
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1720,
+          "screens": 2.15
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "390": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "overflow": false,
+      "bodyFontSize": 16,
+      "h1FontSize": 27,
+      "h1Lines": 3,
+      "marginDiff": 0,
+      "footer": {
+        "height": 576,
+        "wordmarkWidth": 350,
+        "wordmarkHeight": 33,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 844,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 995,
+          "screens": 1.18
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 754,
+          "screens": 0.89
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 2245,
+          "screens": 2.66
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 715,
+          "screens": 0.85
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 756,
+          "screens": 0.9
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1819,
+          "screens": 2.16
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 973,
+          "screens": 1.15
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1637,
+          "screens": 1.94
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "430": {
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "overflow": false,
+      "bodyFontSize": 16.005,
+      "h1FontSize": 30,
+      "h1Lines": 3,
+      "marginDiff": 0,
+      "footer": {
+        "height": 579,
+        "wordmarkWidth": 387,
+        "wordmarkHeight": 36,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 932,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 963,
+          "screens": 1.03
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 787,
+          "screens": 0.84
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 2287,
+          "screens": 2.45
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 743,
+          "screens": 0.8
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 803,
+          "screens": 0.86
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1749,
+          "screens": 1.88
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 948,
+          "screens": 1.02
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1638,
+          "screens": 1.76
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "768": {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 753,
+      "overflow": false,
+      "bodyFontSize": 16.512,
+      "h1FontSize": 38,
+      "h1Lines": 3,
+      "marginDiff": 15,
+      "footer": {
+        "height": 565,
+        "wordmarkWidth": 676,
+        "wordmarkHeight": 63,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 1024,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 993,
+          "screens": 0.97
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1751,
+          "screens": 1.71
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 2899,
+          "screens": 2.83
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 858,
+          "screens": 0.84
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 708,
+          "screens": 0.69
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1683,
+          "screens": 1.64
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 811,
+          "screens": 0.79
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1187,
+          "screens": 1.16
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "820": {
+      "width": 820,
+      "height": 1180,
+      "scrollWidth": 805,
+      "overflow": false,
+      "bodyFontSize": 16.59,
+      "h1FontSize": 32,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 570,
+        "wordmarkWidth": 723,
+        "wordmarkHeight": 67,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 1040,
+          "screens": 0.88
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 1011,
+          "screens": 0.86
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1834,
+          "screens": 1.55
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 3038,
+          "screens": 2.57
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 870,
+          "screens": 0.74
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 746,
+          "screens": 0.63
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1097,
+          "screens": 0.93
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 826,
+          "screens": 0.7
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1202,
+          "screens": 1.02
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "1024": {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "bodyFontSize": 16.896,
+      "h1FontSize": 39,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 438,
+        "wordmarkWidth": 907,
+        "wordmarkHeight": 85,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 768,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 874,
+          "screens": 1.14
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1253,
+          "screens": 1.63
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 1298,
+          "screens": 1.69
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 920,
+          "screens": 1.2
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 892,
+          "screens": 1.16
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1172,
+          "screens": 1.53
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 764,
+          "screens": 0.99
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1046,
+          "screens": 1.36
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "1180": {
+      "width": 1180,
+      "height": 820,
+      "scrollWidth": 1165,
+      "overflow": false,
+      "bodyFontSize": 17,
+      "h1FontSize": 45,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 470,
+        "wordmarkWidth": 1047,
+        "wordmarkHeight": 98,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 820,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 927,
+          "screens": 1.13
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1431,
+          "screens": 1.75
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 1328,
+          "screens": 1.62
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 925,
+          "screens": 1.13
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 1004,
+          "screens": 1.22
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1163,
+          "screens": 1.42
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 846,
+          "screens": 1.03
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1059,
+          "screens": 1.29
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "1280": {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1265,
+      "overflow": false,
+      "bodyFontSize": 17,
+      "h1FontSize": 49,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 491,
+        "wordmarkWidth": 1137,
+        "wordmarkHeight": 106,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 800,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 961,
+          "screens": 1.2
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1757,
+          "screens": 2.2
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 1379,
+          "screens": 1.72
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 992,
+          "screens": 1.24
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 1056,
+          "screens": 1.32
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1191,
+          "screens": 1.49
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 853,
+          "screens": 1.07
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1078,
+          "screens": 1.35
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "1440": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "bodyFontSize": 17,
+      "h1FontSize": 55,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 504,
+        "wordmarkWidth": 1176,
+        "wordmarkHeight": 110,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 900,
+          "screens": 1
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 997,
+          "screens": 1.11
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1832,
+          "screens": 2.04
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 1430,
+          "screens": 1.59
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 1026,
+          "screens": 1.14
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 1087,
+          "screens": 1.21
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1232,
+          "screens": 1.37
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 906,
+          "screens": 1.01
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1108,
+          "screens": 1.23
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 350,
+      "stickyVisible": false,
+      "stickyRect": null
+    },
+    "1920": {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "bodyFontSize": 17,
+      "h1FontSize": 62,
+      "h1Lines": 2,
+      "marginDiff": 15,
+      "footer": {
+        "height": 505,
+        "wordmarkWidth": 1176,
+        "wordmarkHeight": 110,
+        "wordmarkClippedBottom": false,
+        "wordmarkClippedRight": false
+      },
+      "sections": [
+        {
+          "idx": 0,
+          "cls": "hero-video",
+          "height": 1040,
+          "screens": 0.96
+        },
+        {
+          "idx": 1,
+          "cls": "intro-section.section-pad",
+          "height": 1060,
+          "screens": 0.98
+        },
+        {
+          "idx": 2,
+          "cls": "svc-grid-section.section-pad",
+          "height": 1893,
+          "screens": 1.75
+        },
+        {
+          "idx": 3,
+          "cls": "story-section.section-pad",
+          "height": 1496,
+          "screens": 1.39
+        },
+        {
+          "idx": 4,
+          "cls": "ch-section.section-pad",
+          "height": 1089,
+          "screens": 1.01
+        },
+        {
+          "idx": 5,
+          "cls": "style-finder.section-pad",
+          "height": 1150,
+          "screens": 1.06
+        },
+        {
+          "idx": 6,
+          "cls": "where-section.section-pad",
+          "height": 1298,
+          "screens": 1.2
+        },
+        {
+          "idx": 7,
+          "cls": "faq-section.section-pad",
+          "height": 1012,
+          "screens": 0.94
+        },
+        {
+          "idx": 8,
+          "cls": "request-section.section-pad",
+          "height": 1171,
+          "screens": 1.08
+        }
+      ],
+      "brokenImgCount": 0,
+      "brokenImgs": [],
+      "hiddenReveals": 0,
+      "cookieWidth": 0,
+      "stickyVisible": false,
+      "stickyRect": null
+    }
+  },
+  "pages": {
+    "collection-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "collection-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 576
+    },
+    "product-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "product-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 576
+    },
+    "our-work-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "our-work-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 576
+    },
+    "about-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "about-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 576
+    },
+    "contact-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "contact-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 576
+    },
+    "ar-home-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "ar-home-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 578
+    },
+    "ar-collection-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "ar-collection-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 578
+    },
+    "ar-contact-1440": {
+      "overflow": false,
+      "scrollWidth": 1425,
+      "width": 1440,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 504
+    },
+    "ar-contact-390": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "width": 390,
+      "brokenImgCount": 0,
+      "hiddenReveals": 0,
+      "footerHeight": 578
+    }
+  },
+  "fonts": {
+    "en": [
+      "Cormorant Garamond:400:normal",
+      "Cormorant Garamond:400:italic",
+      "Tenor Sans:400:normal",
+      "Karla:400:normal"
+    ],
+    "ar": [
+      "Cormorant Garamond:400:normal",
+      "Amiri:400:normal",
+      "IBM Plex Sans Arabic:400:normal"
+    ]
+  },
+  "menuCheck": {
+    "open": true,
+    "links": 0
+  },
+  "selectionOverlapCheck": {
+    "visible": true,
+    "rect": {
+      "left": 1061,
+      "right": 1353,
+      "width": 292,
+      "height": 46
+    }
+  }
+}
