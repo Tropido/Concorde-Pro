@@ -1,12 +1,14 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import '@fontsource/cormorant-garamond/300.css';
-import '@fontsource/cormorant-garamond/300-italic.css';
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource/cormorant-garamond/400-italic.css';
-import '@fontsource-variable/syne';
-import cormorantLatin300 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2?url';
-import syneLatinVar from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
+import '@fontsource/tenor-sans/400.css';
+import '@fontsource/karla/300.css';
+import '@fontsource/karla/400.css';
+import '@fontsource/karla/500.css';
+import cormorantLatin400 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import tenorLatin400 from '@fontsource/tenor-sans/files/tenor-sans-latin-400-normal.woff2?url';
+import karlaLatin400 from '@fontsource/karla/files/karla-latin-400-normal.woff2?url';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 
@@ -30,6 +32,7 @@ interface Props {
   hideStickyBanner?: boolean;
   loadSplideCss?: boolean;
   loadLightboxCss?: boolean;
+  preloadHeroPoster?: string;
   ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
@@ -43,6 +46,7 @@ const {
   hideStickyBanner = false,
   loadSplideCss = false,
   loadLightboxCss = false,
+  preloadHeroPoster,
   ogImage = '/images/og-default.jpg',
   jsonLd,
 } = Astro.props;
@@ -126,9 +130,11 @@ const localBusinessSchema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Preload the two above-the-fold fonts -->
-    <link rel="preload" href={cormorantLatin300} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={syneLatinVar} as="font" type="font/woff2" crossorigin />
+    <!-- Preload primary above-the-fold fonts -->
+    <link rel="preload" href={cormorantLatin400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={tenorLatin400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={karlaLatin400} as="font" type="font/woff2" crossorigin />
+    {preloadHeroPoster && <link rel="preload" href={preloadHeroPoster} as="image" fetchpriority="high" />}
 
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="fr" href={frUrl} />
@@ -198,9 +204,13 @@ const localBusinessSchema = {
           )
         );
         if (needsCarousels) {
-          const mod = await import('@/scripts/carousels');
-          mod.initCarousels();
-          cleanupCarouselsFn = mod.cleanupCarousels;
+          try {
+            const mod = await import('@/scripts/carousels');
+            mod.initCarousels();
+            cleanupCarouselsFn = mod.cleanupCarousels;
+          } catch {
+            // Ignore transient navigation aborts
+          }
         }
       }
 

@@ -1,105 +1,108 @@
 /* ==========================================================================
-   Concorde Events — Design Tokens & Typography
+   Concorde Events — Soft-Luxury Design Tokens & Typography
+   Inspired by Angelo Cappellini & Vesta Home
    ========================================================================== */
 
-/* TODO(font): When licensed Argesta Hairline webfont files are obtained
-   (Atipo Foundry commercial web licence), drop them into:
-     public/fonts/argesta-hairline.woff2
-     public/fonts/argesta-hairline-italic.woff2
-   Then uncomment the @font-face declarations below and prepend 'Argesta'
-   to --font-display:
-
-@font-face {
-  font-family: 'Argesta';
-  src: url('/fonts/argesta-hairline.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Argesta';
-  src: url('/fonts/argesta-hairline-italic.woff2') format('woff2');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-*/
-
 :root {
-  /* Core Palette (Elite Hire editorial mood) */
-  --ink: #252318;
-  --paper: #F3F0EA;
-  --stone: #EAE9E8;
-  --white: #FFFFFF;
-  --muted: #92908A;
-  --night: #1A1818;
+  /* Soft-Luxury Palette — No pure black, no pure white */
+  --ivory: #F7F3EC;      /* main page ground */
+  --cream: #FBF8F3;      /* header, elevated surfaces on ivory */
+  --sand: #ECE5D8;       /* alternate warm sections */
+  --linen: #E2D9C9;      /* hairline dividers, subtle fills */
+  --taupe: #8C8174;      /* decorative secondary tone */
+  --taupe-text: #6B6155; /* WCAG AA (>= 5.2:1) secondary text on ivory/cream */
+  --bronze: #5C4630;     /* accent: links, hover fills, focus rings */
+  --gold: #CDB68A;       /* kickers on dark/video, subtle accents */
+  --umber: #2E2923;      /* deliberate dark moments & footer */
+  --espresso: #1C1A17;   /* primary ink on light, deepest dark */
 
-  /* Derived borders & scrims */
-  --border-light: rgba(37, 35, 24, 0.14);
-  --border-dark: rgba(255, 255, 255, 0.18);
-  --scrim-hero: rgba(26, 24, 24, 0.36);
+  /* Semantic aliases (kept for compatibility across interior views) */
+  --ink: var(--espresso);
+  --paper: var(--ivory);
+  --stone: var(--sand);
+  --white: var(--cream);
+  --muted: var(--taupe-text);
+  --night: var(--espresso);
+
+  /* Subtle tonal borders & scrims */
+  --border-light: var(--linen);
+  --border-dark: rgba(247, 243, 236, 0.16);
+  --scrim-hero: linear-gradient(
+    to bottom,
+    rgba(28, 26, 23, 0.56) 0%,
+    rgba(28, 26, 23, 0.16) 24%,
+    rgba(28, 26, 23, 0.12) 52%,
+    rgba(28, 26, 23, 0.74) 100%
+  );
   --scrim-card: linear-gradient(
     to top,
-    rgba(26, 24, 24, 0.64) 0%,
-    rgba(26, 24, 24, 0.18) 45%,
-    rgba(26, 24, 24, 0) 100%
+    rgba(28, 26, 23, 0.68) 0%,
+    rgba(28, 26, 23, 0.16) 50%,
+    rgba(28, 26, 23, 0) 100%
   );
 
-  /* Self-hosted Typography Families */
+  /* Three Self-Hosted Luxury Typefaces */
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Syne Variable', 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-menu: 'Tenor Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Fluid Type Scale — Five Steps Only */
+  --fs-small: 12px;
   --fs-nav: 11px;
-  --fs-body: clamp(15px, 0.9rem + 0.2vw, 17px);
-  --fs-kicker: clamp(14px, 0.8rem + 0.4vw, 18px);
-  --fs-h2: clamp(36px, 2rem + 2.4vw, 60px);
-  --fs-hero: clamp(44px, 2.2rem + 3.6vw, 84px);
+  --fs-body: clamp(16px, 0.96rem + 0.15vw, 17px);
+  --fs-lead: clamp(20px, 1.12rem + 0.4vw, 24px);
+  --fs-kicker: 12px;
+  --fs-h2: clamp(34px, 1.85rem + 2vw, 56px);
+  --fs-hero: clamp(44px, 2.2rem + 3.2vw, 84px);
+  --fs-display: clamp(44px, 2.2rem + 3.4vw, 88px);
 
   /* Typography Metrics */
-  --lh-display: 1.0;
-  --lh-body: 1.48;
-  --ls-display: -0.025em;
-  --ls-body: -0.015em;
-  --ls-upper: 0.075em;
-  --ls-wordmark: 0.12em;
+  --lh-display: 1.05;
+  --lh-body: 1.65;
+  --ls-display: -0.01em;
+  --ls-body: 0em;
+  --ls-upper: 0.22em;
+  --ls-wordmark: 0.3em;
 
-  /* Strict Editorial Geometry — square corners, zero shadows */
+  /* Geometry */
   --radius: 0px;
+  --radius-arch: 999px 999px 0 0;
 
-  /* Layout & Spacing */
-  --container-max: 1440px;
-  --gutter: clamp(20px, 3.5vw, 56px);
-  --section-pad: clamp(64px, 7.5vw, 128px);
-  --header-height: 76px;
-  --sticky-banner-height: 52px;
+  /* Unified Layout Grid */
+  --container-max: 1320px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-pad: clamp(72px, 9.5vw, 168px);
+  --header-height: 96px;
+  --header-height-scrolled: 68px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-link: 0.2s;
-  --dur-img: 0.4s;
+  --dur-link: 0.28s;
+  --dur-img: 0.8s;
   --dur-accordion: 0.35s;
 
   /* Z-index layers */
   --z-base: 1;
   --z-header: 90;
   --z-sticky-banner: 85;
-  --z-drawer: 110;
-  --z-menu: 100;
-  --z-cookie: 120;
+  --z-menu: 105;
+  --z-drawer: 115;
+  --z-cookie: 100;
+  --z-curtain: 140;
 }
 
-/* Arabic / RTL Typography overrides — never faux-bold or letter-spaced */
+/* Arabic / RTL Typography overrides — Amiri + IBM Plex Sans Arabic, never letter-spaced */
 :root[lang='ar'],
 [dir='rtl'] {
   --font-display: 'Amiri', Georgia, serif;
+  --font-menu: 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --ls-display: 0em;
   --ls-body: 0em;
   --ls-upper: 0em;
   --ls-wordmark: 0em;
-  --lh-display: 1.18;
-  --lh-body: 1.65;
+  --lh-display: 1.22;
+  --lh-body: 1.72;
   --fs-nav: 13px;
+  --fs-small: 13px;
 }

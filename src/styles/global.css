@@ -1,17 +1,16 @@
 /* ==========================================================================
-   Concorde Events — Global Editorial Stylesheet
+   Concorde Events — Soft-Luxury Global Stylesheet
    ========================================================================== */
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  border-radius: 0;
 }
 
 html {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--ivory);
+  color: var(--espresso);
   font-family: var(--font-body);
   font-size: 16px;
   font-synthesis: none;
@@ -23,19 +22,15 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--ivory);
+  color: var(--espresso);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: 500;
+  font-weight: 400;
   line-height: var(--lh-body);
   letter-spacing: var(--ls-body);
   overflow-x: clip;
-}
-
-[lang='ar'] body,
-[dir='rtl'] body {
-  font-weight: 400;
+  transition: color 0.35s ease;
 }
 
 img,
@@ -69,17 +64,18 @@ button {
 a {
   color: inherit;
   text-decoration: none;
-  transition: opacity var(--dur-link) ease;
+  transition: opacity var(--dur-link) ease, color var(--dur-link) ease;
 }
 
-a:hover {
-  opacity: 0.8;
-}
-
-/* Accessible focus rings */
+/* Accessible focus rings in bronze */
 :focus-visible {
-  outline: 1.5px solid currentColor;
+  outline: 1.5px solid var(--bronze);
   outline-offset: 4px;
+}
+
+.surface-ink :focus-visible,
+[data-theme-tone='dark'] :focus-visible {
+  outline-color: var(--gold);
 }
 
 /* Typography Hierarchy */
@@ -89,7 +85,7 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: var(--ls-display);
   line-height: var(--lh-display);
 }
@@ -100,13 +96,6 @@ h3 em,
 h4 em,
 .display em {
   font-style: italic;
-  font-weight: 300;
-}
-
-[lang='ar'] h1,
-[lang='ar'] h2,
-[lang='ar'] h3,
-[lang='ar'] h4 {
   font-weight: 400;
 }
 
@@ -115,7 +104,6 @@ h4 em,
 [lang='ar'] h3 em,
 [lang='ar'] h4 em {
   font-style: normal;
-  font-weight: 400;
 }
 
 p {
@@ -129,7 +117,7 @@ ol {
   list-style: none;
 }
 
-/* Container & Surfaces */
+/* Unified Container & Surfaces */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -141,31 +129,46 @@ ol {
   padding-block: var(--section-pad);
 }
 
-.surface-paper {
-  background-color: var(--paper);
-  color: var(--ink);
+.surface-paper,
+.surface-ivory {
+  background-color: var(--ivory);
+  color: var(--espresso);
 }
 
-.surface-white {
-  background-color: var(--white);
-  color: var(--ink);
+.surface-white,
+.surface-cream {
+  background-color: var(--cream);
+  color: var(--espresso);
 }
 
-.surface-stone {
-  background-color: var(--stone);
-  color: var(--ink);
+.surface-stone,
+.surface-sand {
+  background-color: var(--sand);
+  color: var(--espresso);
 }
 
-.surface-ink {
-  background-color: var(--ink);
-  color: var(--white);
+.surface-ink,
+.surface-umber {
+  background-color: var(--umber);
+  color: var(--ivory);
 }
 
-/* Editorial Typography Utility Classes */
-.t-hero {
+/* Transparent sections that inherit body's scroll-tweened background */
+.surface-flow {
+  background-color: transparent;
+  color: inherit;
+}
+
+.surface-flow[data-theme-tone='dark'] {
+  color: var(--ivory);
+}
+
+/* Editorial Typography Utilities */
+.t-hero,
+.t-display {
   font-family: var(--font-display);
-  font-size: var(--fs-hero);
-  font-weight: 300;
+  font-size: var(--fs-display);
+  font-weight: 400;
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
 }
@@ -173,59 +176,111 @@ ol {
 .t-h2 {
   font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: 300;
+  font-weight: 400;
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
 }
 
-.t-kicker {
+.t-lead {
   font-family: var(--font-body);
-  font-size: var(--fs-kicker);
-  font-weight: 500;
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.t-kicker,
+.t-nav {
+  font-family: var(--font-menu);
+  font-size: var(--fs-nav);
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: var(--ls-upper);
   line-height: 1.25;
 }
 
-.t-nav {
+.t-small {
   font-family: var(--font-body);
-  font-size: var(--fs-nav);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--ls-upper);
-  line-height: 1.2;
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
 .t-muted {
-  color: var(--muted);
+  color: var(--taupe-text);
 }
 
-/* Editorial Action Links & Buttons */
+.surface-ink .t-muted,
+.surface-umber .t-muted,
+[data-theme-tone='dark'] .t-muted {
+  color: rgba(247, 243, 236, 0.72);
+}
+
+.t-gold {
+  color: var(--gold);
+}
+
+.t-bronze {
+  color: var(--bronze);
+}
+
+/* Signature Architectural Arch Mask */
+.arch-mask {
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+}
+
+/* Editorial Link — underline draws left-to-right on hover */
 .editorial-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-body);
+  font-family: var(--font-menu);
   font-size: var(--fs-nav);
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: var(--ls-upper);
-  padding-block: 6px;
-  border-bottom: 1px solid currentColor;
-  transition: opacity var(--dur-link) ease;
+  padding-block: 8px;
+  min-height: 44px;
+  color: inherit;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 6px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-editorial), background-color 0.25s ease;
+}
+
+[dir='rtl'] .editorial-link::after {
+  transform-origin: right center;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.editorial-link--plain::after {
+  transform: scaleX(0);
+}
+
+.editorial-link--plain:hover::after,
+.editorial-link--plain:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .editorial-link .arrow {
   display: inline-block;
-  transition: transform var(--dur-link) var(--ease-editorial);
-}
-
-.editorial-link:hover {
-  opacity: 0.8;
+  transition: transform 0.35s var(--ease-editorial);
 }
 
 .editorial-link:hover .arrow {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 [dir='rtl'] .editorial-link .arrow {
@@ -233,67 +288,73 @@ ol {
 }
 
 [dir='rtl'] .editorial-link:hover .arrow {
-  transform: scaleX(-1) translateX(4px);
+  transform: scaleX(-1) translateX(5px);
 }
 
-.editorial-link--plain {
-  border-bottom: 0;
-  padding-block: 4px;
-}
-
+/* Buttons — fill with --bronze on hover */
 .btn-solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background-color: var(--ink);
-  color: var(--white);
-  padding: 16px 28px;
-  font-family: var(--font-body);
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 30px;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  border: 1px solid var(--espresso);
+  font-family: var(--font-menu);
   font-size: var(--fs-nav);
-  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--ls-upper);
-  border: 1px solid var(--ink);
-  transition: opacity var(--dur-link) ease, background-color var(--dur-link) ease, color var(--dur-link) ease;
+  transition: background-color 0.35s var(--ease-editorial), border-color 0.35s ease, color 0.25s ease;
 }
 
 .btn-solid:hover {
-  opacity: 0.86;
+  background-color: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--cream);
 }
 
 .btn-solid--light {
-  background-color: var(--white);
-  color: var(--ink);
-  border-color: var(--white);
+  background-color: var(--cream);
+  color: var(--espresso);
+  border-color: var(--cream);
+}
+
+.btn-solid--light:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso);
 }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 28px;
   background-color: transparent;
   color: currentColor;
-  padding: 15px 26px;
-  font-family: var(--font-body);
+  border: 1px solid currentColor;
+  font-family: var(--font-menu);
   font-size: var(--fs-nav);
-  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--ls-upper);
-  border: 1px solid currentColor;
-  transition: opacity var(--dur-link) ease, background-color var(--dur-link) ease;
+  transition: background-color 0.35s var(--ease-editorial), border-color 0.35s ease, color 0.35s ease;
 }
 
 .btn-outline:hover {
-  opacity: 0.8;
+  background-color: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--cream);
 }
 
-/* Image hover zoom (editorial 1.03 over 0.4s) */
+/* Image hover zoom (soft 1.03 over 0.8s) */
 .img-frame {
   position: relative;
   overflow: hidden;
-  background-color: var(--paper);
+  background-color: var(--sand);
 }
 
 .img-frame img {
@@ -308,35 +369,41 @@ a:hover .img-zoom img {
   transform: scale(1.03);
 }
 
-/* Page Hero Band (interior pages) */
+/* Interior Page Hero Band */
 .page-hero {
-  padding-top: calc(var(--header-height) + clamp(48px, 6vw, 88px));
-  padding-bottom: clamp(40px, 5vw, 72px);
-  border-bottom: 1px solid var(--border-light);
+  padding-top: calc(var(--header-height) + clamp(48px, 6vw, 96px));
+  padding-bottom: clamp(44px, 5vw, 76px);
 }
 
 .page-hero--dark {
-  background-color: var(--ink);
-  color: var(--white);
-  border-bottom-color: var(--border-dark);
+  background-color: var(--umber);
+  color: var(--ivory);
 }
 
 .page-hero__kicker {
   margin-bottom: 16px;
-  opacity: 0.72;
+  color: var(--bronze);
+}
+
+.page-hero--dark .page-hero__kicker {
+  color: var(--gold);
 }
 
 .page-hero__title {
-  max-width: 16ch;
+  max-width: 18ch;
 }
 
 .page-hero__intro {
-  margin-top: 24px;
+  margin-top: 22px;
   max-width: 58ch;
-  opacity: 0.85;
+  color: var(--taupe-text);
 }
 
-/* Form Elements (minimal editorial underline/square inputs) */
+.page-hero--dark .page-hero__intro {
+  color: rgba(247, 243, 236, 0.78);
+}
+
+/* Minimal Editorial Forms */
 .field {
   display: flex;
   flex-direction: column;
@@ -344,10 +411,11 @@ a:hover .img-zoom img {
 }
 
 .field label {
-  font-size: var(--fs-nav);
+  font-family: var(--font-menu);
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: var(--ls-upper);
-  color: var(--muted);
+  color: var(--taupe-text);
 }
 
 .field input,
@@ -356,11 +424,17 @@ a:hover .img-zoom img {
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--linen);
   padding: 12px 0;
   font-size: var(--fs-body);
   color: inherit;
   transition: border-color var(--dur-link) ease;
+}
+
+.surface-sand .field input,
+.surface-sand .field select,
+.surface-sand .field textarea {
+  border-bottom-color: rgba(28, 26, 23, 0.24);
 }
 
 .surface-ink .field input,
@@ -373,15 +447,15 @@ a:hover .img-zoom img {
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-bottom-color: currentColor;
+  border-bottom-color: var(--bronze);
 }
 
 .field textarea {
-  min-height: 110px;
+  min-height: 100px;
   resize: vertical;
 }
 
-/* Visually hidden for screen readers */
+/* Visually hidden */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -394,9 +468,7 @@ a:hover .img-zoom img {
   border: 0;
 }
 
-/* Safe Motion Reveal Baseline:
-   Gated by :not(.is-revealed) so once revealed, clearing inline GSAP props
-   NEVER re-hides content. Always visible if JS fails or reduced motion is on. */
+/* Safe Progressive Motion Baseline */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal]:not(.is-revealed) {
     opacity: 0;
@@ -408,7 +480,7 @@ a:hover .img-zoom img {
   }
 
   html.js [data-clip-reveal]:not(.is-revealed) img {
-    transform: scale(1.08);
+    transform: scale(1.04);
   }
 }
 
@@ -434,14 +506,32 @@ a:hover .img-zoom img {
   }
 }
 
-/* View Transitions cross-fade 0.35s */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.35s;
-  animation-timing-function: ease;
+/* Soft Ivory Curtain Wipe for Astro View Transitions (0.6s) */
+@keyframes concorde-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
-/* Splide clean defaults */
+@keyframes concorde-curtain-in {
+  from { opacity: 0; clip-path: inset(0 0 12% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+::view-transition-old(root) {
+  animation: 0.35s var(--ease-editorial) both concorde-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.6s var(--ease-editorial) both concorde-curtain-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
 .splide__arrow {
   background: transparent;
   opacity: 1;
