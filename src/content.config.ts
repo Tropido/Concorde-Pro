@@ -99,7 +99,8 @@ const projects = defineCollection({
     id: z.string(),
     slug: z.string(),
     placeholder: z.boolean().default(true),
-    ratio: z.enum(['3:4', '3:2']),
+    year: z.string().default('[YEAR]'),
+    ratio: z.enum(['3:4', '3:2', '4:5', '1:1']),
     title: localizedTextSchema,
     type: localizedTextSchema,
     place: localizedTextSchema,
@@ -135,7 +136,29 @@ const story = defineCollection({
     title: localizedTextSchema,
     body: localizedTextSchema,
     image: z.string(),
+    videoId: z.string().optional(),
     alt: localizedTextSchema,
+  }),
+});
+
+const figures = defineCollection({
+  loader: file('src/content/figures.json'),
+  schema: z.object({
+    id: z.string(),
+    value: z.string(),
+    placeholder: z.boolean().default(true),
+    todoConfirm: z.boolean().default(true),
+    label: localizedTextSchema,
+  }),
+});
+
+const partners = defineCollection({
+  loader: file('src/content/partners.json'),
+  schema: z.object({
+    id: z.string(),
+    name: z.string(),
+    logo: z.string(),
+    url: z.string().optional(),
   }),
 });
 
@@ -147,4 +170,6 @@ export const collections = {
   projects,
   faq,
   story,
+  figures,
+  partners,
 };

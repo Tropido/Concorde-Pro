@@ -1,0 +1,254 @@
+---
+import { getImage as astroGetImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const stylesCol = await getCollection('styles');
+
+const styles = await Promise.all(
+  stylesCol.map(async (s) => {
+    const meta = getImage(s.data.image);
+    const opt = await astroGetImage({ src: meta, width: 1600, format: 'webp', quality: 84 });
+    return {
+      id: s.data.id,
+      number: s.data.number,
+      title: tField(s.data.title, locale),
+      description: tField(s.data.description, locale),
+      alt: tField(s.data.alt, locale),
+      href: `${localizePath(ROUTES.collection, locale)}?style=${s.data.id}`,
+      webpSrc: opt.src,
+      width: meta.width,
+      height: meta.height,
+    };
+  })
+);
+
+const first = styles[0];
+---
+
+<!-- Vesta-style full-width interactive "Find your style" atmosphere selector -->
+<section class="style-finder section-pad surface-flow" data-theme-bg="sand" data-theme-tone="light" data-style-finder>
+  <div class="container">
+    <div class="sf-head" data-reveal-group>
+      <p class="t-kicker t-bronze" data-reveal>{dict.home.stylesKicker}</p>
+      <h2 class="t-h2" data-reveal set:html={dict.home.stylesTitle} />
+    </div>
+
+    <!-- Tracked text tabs (works by hover on desktop & tap on mobile) -->
+    <div class="sf-tabs" role="tablist" aria-label={dict.home.stylesKicker} data-drag-scroll>
+      {
+        styles.map((st, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={`sf-tab t-nav ${idx === 0 ? 'is-active' : ''}`}
+            data-sf-tab
+            data-src={st.webpSrc}
+            data-alt={st.alt}
+            data-title={st.title}
+            data-desc={st.description}
+            data-href={st.href}
+          >
+            {st.title}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Full-width interactive visual with overlaid editorial card -->
+    <div class="sf-stage">
+      <img
+        src={first.webpSrc}
+        alt={first.alt}
+        width={first.width}
+        height={first.height}
+        loading="lazy"
+        class="sf-img"
+        data-sf-img
+      />
+      <div class="sf-scrim" aria-hidden="true"></div>
+
+      <div class="sf-caption">
+        <h3 class="t-h2 sf-caption__title" data-sf-title>{first.title}</h3>
+        <p class="sf-caption__desc" data-sf-desc>{first.description}</p>
+        <a href={first.href} class="editorial-link sf-caption__link" data-sf-link>
+          <span>{dict.home.stylesCta}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initStyleFinders() {
+    document.querySelectorAll<HTMLElement>('[data-style-finder]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sf-tab]'));
+      const img = root.querySelector<HTMLImageElement>('[data-sf-img]');
+      const titleEl = root.querySelector<HTMLElement>('[data-sf-title]');
+      const descEl = root.querySelector<HTMLElement>('[data-sf-desc]');
+      const linkEl = root.querySelector<HTMLAnchorElement>('[data-sf-link]');
+      if (!img || !tabs.length) return;
+
+      const preloaded = new Set<string>();
+      const preload = () => {
+        tabs.forEach((t) => {
+          const s = t.dataset.src;
+          if (s && !preloaded.has(s)) {
+            preloaded.add(s);
+            const i = new Image();
+            i.src = s;
+          }
+        });
+      };
+
+      const select = (tab: HTMLButtonElement) => {
+        preload();
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        const nextSrc = tab.dataset.src || '';
+        if (nextSrc && img.src !== nextSrc) {
+          img.style.opacity = '0.3';
+          window.setTimeout(() => {
+            img.src = nextSrc;
+            img.alt = tab.dataset.alt || '';
+            img.style.opacity = '1';
+          }, 160);
+        }
+        if (titleEl) titleEl.textContent = tab.dataset.title || '';
+        if (descEl) descEl.textContent = tab.dataset.desc || '';
+        if (linkEl) linkEl.href = tab.dataset.href || '#';
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('mouseenter', () => {
+          if (!window.matchMedia('(pointer: coarse)').matches) select(tab);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initStyleFinders);
+</script>
+
+<style>
+  .sf-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .sf-tabs {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.3vw, 18px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--linen);
+  }
+
+  .sf-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sf-tab {
+    flex-shrink: 0;
+    min-height: 44px;
+    font-size: 10.5px;
+    letter-spacing: 0.11em;
+    color: var(--taupe-text);
+    position: relative;
+    transition: color 0.25s ease;
+  }
+
+  .sf-tab:hover,
+  .sf-tab.is-active {
+    color: var(--espresso);
+  }
+
+  .sf-tab.is-active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -15px;
+    height: 1.5px;
+    background-color: var(--bronze);
+  }
+
+  .sf-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+    overflow: hidden;
+    background-color: var(--espresso);
+  }
+
+  .sf-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s ease;
+  }
+
+  .sf-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-card);
+    pointer-events: none;
+  }
+
+  .sf-caption {
+    position: absolute;
+    inset-block-end: clamp(24px, 4vw, 48px);
+    inset-inline-start: clamp(20px, 4vw, 48px);
+    inset-inline-end: clamp(20px, 4vw, 48px);
+    max-width: 540px;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sf-caption__title {
+    color: var(--cream);
+  }
+
+  .sf-caption__desc {
+    color: rgba(251, 248, 243, 0.88);
+    font-size: 15px;
+  }
+
+  .sf-caption__link {
+    color: var(--gold);
+  }
+
+  @media (max-width: 640px) {
+    .sf-stage {
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+    }
+  }
+</style>

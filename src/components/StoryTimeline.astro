@@ -9,21 +9,23 @@ import { getImage } from '@/lib/images';
 interface Props {
   locale: Locale;
   showCta?: boolean;
-  surface?: 'paper' | 'white';
+  darkMoment?: boolean;
 }
 
-const { locale, showCta = true, surface = 'white' } = Astro.props;
+const { locale, showCta = true, darkMoment = true } = Astro.props;
 const dict = getDict(locale);
 const milestonesCol = await getCollection('story');
 
 const milestones = await Promise.all(
   milestonesCol.map(async (m) => {
     const meta = getImage(m.data.image);
-    const opt = await astroGetImage({ src: meta, width: 1200, format: 'webp', quality: 84 });
+    const opt = await astroGetImage({ src: meta, width: 1280, format: 'webp', quality: 84 });
     return {
       ...m.data,
       meta,
       webpSrc: opt.src,
+      posterSrc: m.data.videoId ? `/video/${m.data.videoId}-poster.jpg` : opt.src,
+      mp4Src: m.data.videoId ? `/video/${m.data.videoId}.mp4` : '',
       titleText: tField(m.data.title, locale),
       bodyText: tField(m.data.body, locale),
       altText: tField(m.data.alt, locale),
@@ -34,16 +36,21 @@ const milestones = await Promise.all(
 const first = milestones[0];
 ---
 
-<section class={`story-section section-pad surface-${surface}`} data-story-timeline>
+<section
+  class={`story-section section-pad ${darkMoment ? 'surface-flow story-dark' : 'surface-ivory'}`}
+  data-theme-bg={darkMoment ? 'umber' : undefined}
+  data-theme-tone={darkMoment ? 'dark' : 'light'}
+  data-story-timeline
+>
   <div class="container">
     <div class="story-head" data-reveal-group>
-      <p class="t-nav t-muted" data-reveal>{dict.home.storyKicker}</p>
+      <p class={`t-kicker ${darkMoment ? 't-gold' : 't-bronze'}`} data-reveal>{dict.home.storyKicker}</p>
       <h2 class="t-h2 story-heading" data-reveal set:html={dict.home.storyTitle} />
       <p class="story-intro" data-reveal>{dict.home.storyIntro}</p>
     </div>
 
     <div class="story-split">
-      <!-- Sticky Image Column -->
+      <!-- Pinned Editorial Video / Image Column -->
       <div class="story-media-col">
         <div class="story-sticky-frame">
           <img
@@ -55,14 +62,30 @@ const first = milestones[0];
             class="story-main-img"
             data-story-img
           />
+          {
+            first.mp4Src && (
+              <video
+                class="story-main-video"
+                data-story-video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster={first.posterSrc}
+                aria-hidden="true"
+              >
+                <source src={first.mp4Src} type="video/mp4" />
+              </video>
+            )
+          }
           <div class="story-img-caption">
-            <span class="t-nav" data-story-caption-year>{first.year}</span>
+            <span class="t-nav t-gold" data-story-caption-year>{first.year}</span>
             <span class="t-nav" data-story-caption-title>{first.titleText}</span>
           </div>
         </div>
       </div>
 
-      <!-- Milestones Column -->
+      <!-- Compact Milestones Column -->
       <div class="story-list">
         {
           milestones.map((item, idx) => (
@@ -71,14 +94,16 @@ const first = milestones[0];
               data-story-item
               data-img-src={item.webpSrc}
               data-img-alt={item.altText}
+              data-mp4-src={item.mp4Src}
+              data-poster-src={item.posterSrc}
               data-year={item.year}
               data-title={item.titleText}
               data-reveal
             >
               <div class="story-item__top">
-                <span class="t-nav t-muted">{item.number}</span>
-                <span class="t-nav story-year">{item.year}</span>
-                <span class="t-nav t-muted story-metric">{item.metric}</span>
+                <span class="t-nav story-num">{item.number}</span>
+                <span class={`t-nav ${darkMoment ? 't-gold' : 't-bronze'}`}>{item.year}</span>
+                <span class="t-nav story-metric">{item.metric}</span>
               </div>
               <h3 class="story-item__title">{item.titleText}</h3>
               <p class="story-item__body">{item.bodyText}</p>
@@ -114,17 +139,32 @@ const first = milestones[0];
 
 <script>
   function initStoryTimelines() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 961px)').matches;
+
     document.querySelectorAll<HTMLElement>('[data-story-timeline]').forEach((root) => {
       if (root.dataset.bound === '1') return;
       root.dataset.bound = '1';
 
       const img = root.querySelector<HTMLImageElement>('[data-story-img]');
+      const video = root.querySelector<HTMLVideoElement>('[data-story-video]');
       const yearEl = root.querySelector<HTMLElement>('[data-story-caption-year]');
       const titleEl = root.querySelector<HTMLElement>('[data-story-caption-title]');
       const items = Array.from(root.querySelectorAll<HTMLElement>('[data-story-item]'));
       if (!img || !items.length) return;
 
       let activeIdx = 0;
+
+      const playVideoFor = (mp4: string, poster: string) => {
+        if (!video || reduced || !isDesktop || !mp4) return;
+        const source = video.querySelector('source');
+        if (source && source.getAttribute('src') !== mp4) {
+          source.setAttribute('src', mp4);
+          video.poster = poster;
+          video.load();
+        }
+        video.play().then(() => video.classList.add('is-playing')).catch(() => {});
+      };
 
       const activate = (idx: number) => {
         if (idx === activeIdx) return;
@@ -134,16 +174,21 @@ const first = milestones[0];
 
         const src = item.dataset.imgSrc || '';
         const alt = item.dataset.imgAlt || '';
+        const mp4 = item.dataset.mp4Src || '';
+        const poster = item.dataset.posterSrc || src;
+
+        if (yearEl) yearEl.textContent = item.dataset.year || '';
+        if (titleEl) titleEl.textContent = item.dataset.title || '';
+
         if (src && img.src !== src) {
-          img.style.opacity = '0.25';
+          img.style.opacity = '0.35';
           window.setTimeout(() => {
             img.src = src;
             img.alt = alt;
-            if (yearEl) yearEl.textContent = item.dataset.year || '';
-            if (titleEl) titleEl.textContent = item.dataset.title || '';
             img.style.opacity = '1';
           }, 150);
         }
+        playVideoFor(mp4, poster);
       };
 
       const observer = new IntersectionObserver(
@@ -155,8 +200,20 @@ const first = milestones[0];
             }
           });
         },
-        { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 }
+        { rootMargin: '-32% 0px -45% 0px', threshold: 0.1 }
       );
+
+      // Start initial ambient video once section enters viewport on desktop
+      const secObs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            playVideoFor(items[0].dataset.mp4Src || '', items[0].dataset.posterSrc || '');
+            secObs.disconnect();
+          }
+        },
+        { rootMargin: '120px' }
+      );
+      secObs.observe(root);
 
       items.forEach((item, idx) => {
         observer.observe(item);
@@ -169,52 +226,73 @@ const first = milestones[0];
 </script>
 
 <style>
+  .story-dark {
+    background-color: var(--umber);
+    color: var(--ivory);
+  }
+
   .story-head {
-    max-width: 680px;
+    max-width: 640px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-bottom: clamp(40px, 5vw, 72px);
+    gap: 12px;
+    margin-bottom: clamp(28px, 3.8vw, 52px);
   }
 
   .story-intro {
-    opacity: 0.8;
-    max-width: 56ch;
+    opacity: 0.82;
+    max-width: 54ch;
   }
 
   .story-split {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: clamp(32px, 5vw, 84px);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
     align-items: start;
   }
 
   .story-media-col {
     position: sticky;
-    top: calc(var(--header-height) + 32px);
+    top: calc(var(--header-height-scrolled) + 32px);
   }
 
   .story-sticky-frame {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    background-color: var(--night);
+    background-color: var(--espresso);
   }
 
-  .story-main-img {
+  .story-main-img,
+  .story-main-video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.3s ease;
+  }
+
+  .story-main-img {
+    transition: opacity 0.35s ease;
+  }
+
+  .story-main-video {
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+
+  .story-main-video.is-playing {
+    opacity: 1;
   }
 
   .story-img-caption {
     position: absolute;
     inset-block-end: 0;
     inset-inline: 0;
-    padding: 20px 24px;
+    z-index: 2;
+    padding: 18px 22px;
     background: var(--scrim-card);
-    color: var(--white);
+    color: var(--ivory);
     display: flex;
     justify-content: space-between;
     gap: 16px;
@@ -226,17 +304,25 @@ const first = milestones[0];
   }
 
   .story-item {
-    padding-block: clamp(28px, 4vw, 48px);
-    border-top: 1px solid var(--border-light);
+    padding-block: clamp(16px, 2.2vw, 28px);
+    border-top: 1px solid var(--border-dark);
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    opacity: 0.6;
+    gap: 8px;
+    opacity: 0.72;
     transition: opacity 0.3s ease;
   }
 
+  .surface-ivory .story-item {
+    border-top-color: var(--linen);
+  }
+
   .story-item:last-of-type {
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .surface-ivory .story-item:last-of-type {
+    border-bottom-color: var(--linen);
   }
 
   .story-item.is-active,
@@ -251,26 +337,28 @@ const first = milestones[0];
     gap: 14px;
   }
 
-  .story-year {
-    color: var(--ink);
+  .story-num,
+  .story-metric {
+    opacity: 0.65;
   }
 
   .story-item__title {
     font-family: var(--font-display);
-    font-size: clamp(28px, 2.6vw, 40px);
-    font-weight: 300;
-    line-height: 1.08;
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 400;
+    line-height: 1.1;
   }
 
   .story-item__body {
-    opacity: 0.82;
-    max-width: 54ch;
+    opacity: 0.84;
+    font-size: 15.5px;
+    max-width: 52ch;
   }
 
   .story-item__mobile-img {
     display: none;
     margin-top: 10px;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
   }
 
@@ -281,7 +369,7 @@ const first = milestones[0];
   }
 
   .story-cta {
-    margin-top: 32px;
+    margin-top: 28px;
   }
 
   @media (max-width: 960px) {

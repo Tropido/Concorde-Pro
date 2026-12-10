@@ -1,0 +1,174 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from '@/lib/images';
+import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath, tField, type LocalizedText } from '@/i18n/utils';
+
+export interface ServiceItem {
+  slug: string;
+  number: string;
+  title: LocalizedText;
+  short: LocalizedText;
+  heroImage: string;
+  alt: LocalizedText;
+}
+
+interface Props {
+  locale: Locale;
+  services: ServiceItem[];
+}
+
+const { locale, services } = Astro.props;
+const dict = getDict(locale);
+---
+
+<section class="svc-grid-section section-pad surface-flow" data-theme-bg="sand" data-theme-tone="light">
+  <div class="container">
+    <div class="svc-grid-head" data-reveal-group>
+      <p class="t-kicker t-bronze" data-reveal>{dict.home.servicesKicker}</p>
+      <h2 class="t-h2" data-reveal set:html={dict.home.servicesTitle} />
+    </div>
+
+    <div class="svc-cards" data-reveal-group>
+      {
+        services.map((svc, idx) => (
+          <a href={localizePath(ROUTES.service(svc.slug), locale)} class="svc-card" data-reveal>
+            <div class={`svc-card__media img-frame img-zoom ${idx === 1 ? 'arch-mask' : ''}`} data-clip-reveal>
+              <Picture
+                src={getImage(svc.heroImage)}
+                formats={['avif', 'webp']}
+                widths={[480, 760, 1080]}
+                sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 30vw"
+                alt={tField(svc.alt, locale)}
+                loading="lazy"
+                class="svc-card__img"
+              />
+            </div>
+
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">{tField(svc.title, locale)}</h3>
+              <p class="svc-card__desc">{tField(svc.short, locale)}</p>
+              <span class="editorial-link svc-card__cta">
+                <span>{dict.home.servicesCta}</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-grid-head {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+
+  /* Angelo Cappellini style: open images, no boxes, no borders, subtle vertical offset on middle column */
+  .svc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.6vw, 52px) clamp(20px, 2.6vw, 40px);
+  }
+
+  @media (min-width: 1180px) {
+    .svc-card:nth-child(3n + 2) {
+      margin-top: 36px;
+    }
+  }
+
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .svc-card__media {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    background-color: var(--linen);
+  }
+
+  .svc-card__media :global(picture),
+  .svc-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .svc-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .svc-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2vw, 30px);
+    font-weight: 400;
+    line-height: 1.12;
+  }
+
+  .svc-card__desc {
+    color: var(--taupe-text);
+    font-size: 15px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .svc-card__cta {
+    color: var(--bronze);
+    margin-top: 2px;
+  }
+
+  @media (max-width: 1180px) {
+    .svc-card__media {
+      aspect-ratio: 1 / 1;
+    }
+
+    .svc-card {
+      gap: 14px;
+    }
+
+    .svc-card__desc {
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .svc-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    /* Smooth horizontal snap swipe row on mobile so section never becomes an endless tall stack */
+    .svc-cards {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 20px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .svc-cards::-webkit-scrollbar {
+      display: none;
+    }
+
+    .svc-card {
+      flex: 0 0 80vw;
+      scroll-snap-align: start;
+    }
+  }
+</style>

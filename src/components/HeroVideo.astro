@@ -1,0 +1,231 @@
+---
+import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<section class="hero-video" aria-label={dict.home.heroKicker}>
+  <!-- LCP poster image renders immediately while video streams cleanly -->
+  <img
+    src="/video/hero-reception-poster.jpg"
+    alt={dict.home.heroKicker}
+    width="1920"
+    height="1080"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    class="hero-video__poster"
+  />
+
+  <video
+    class="hero-video__media"
+    data-hero-video
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="/video/hero-reception-poster.jpg"
+    aria-hidden="true"
+  >
+    <source src="/video/hero-reception.webm" type="video/webm" />
+    <source src="/video/hero-reception.mp4" type="video/mp4" />
+  </video>
+
+  <div class="hero-video__scrim" aria-hidden="true"></div>
+
+  <div class="hero-video__overlay container">
+    <div class="hero-video__copy">
+      <p class="t-kicker t-gold hero-video__kicker" data-hero-enter>{dict.home.heroKicker}</p>
+      <h1 class="t-display hero-video__title" data-hero-enter set:html={dict.home.heroTitle} />
+      <div class="hero-video__action" data-hero-enter>
+        <a href={localizePath(ROUTES.collection, locale)} class="editorial-link hero-video__cta">
+          <span>{dict.home.heroCta}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-video__scroll" aria-hidden="true" data-hero-enter>
+      <span class="t-nav">{dict.home.scrollCue}</span>
+      <span class="scroll-line"><span class="scroll-line__fill"></span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initHeroVideo() {
+    const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+    if (!video) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const saveData = Boolean(navConn?.saveData);
+
+    if (reduced || saveData) {
+      video.pause();
+      video.removeAttribute('autoplay');
+      return;
+    }
+
+    const playSmooth = () => {
+      video.play().then(() => {
+        video.classList.add('is-playing');
+      }).catch(() => {
+        // Poster remains visible gracefully if browser blocks autoplay
+      });
+    };
+
+    if (video.readyState >= 2) {
+      playSmooth();
+    } else {
+      video.addEventListener('canplay', playSmooth, { once: true });
+      video.load();
+    }
+  }
+
+  document.addEventListener('astro:page-load', initHeroVideo);
+</script>
+
+<style>
+  .hero-video {
+    position: relative;
+    height: 100svh;
+    min-height: 580px;
+    max-height: 1040px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--espresso);
+    color: var(--cream);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hero-video__poster,
+  .hero-video__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: sepia(10%) contrast(1.02) saturate(0.95);
+  }
+
+  .hero-video__poster {
+    z-index: 0;
+    animation: hero-settle 2.4s var(--ease-editorial) both;
+  }
+
+  .hero-video__media {
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .hero-video__media.is-playing {
+    opacity: 1;
+  }
+
+  @keyframes hero-settle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+
+  .hero-video__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--scrim-hero);
+    pointer-events: none;
+  }
+
+  .hero-video__overlay {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: clamp(44px, 6.5vw, 88px);
+    padding-top: calc(var(--header-height) + 40px);
+  }
+
+  .hero-video__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(16px, 2vw, 22px);
+    max-width: 1000px;
+  }
+
+  .hero-video__kicker {
+    color: var(--gold);
+    letter-spacing: 0.28em;
+  }
+
+  .hero-video__title {
+    color: var(--cream);
+    font-size: clamp(32px, 3.85vw, 62px);
+    line-height: 1.05;
+    max-width: 28ch;
+  }
+
+  .hero-video__cta {
+    color: var(--cream);
+  }
+
+  .hero-video__scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: rgba(247, 243, 236, 0.8);
+    flex-shrink: 0;
+  }
+
+  .scroll-line {
+    position: relative;
+    width: 1px;
+    height: 52px;
+    background-color: rgba(247, 243, 236, 0.28);
+    overflow: hidden;
+  }
+
+  .scroll-line__fill {
+    position: absolute;
+    inset-inline: 0;
+    top: -100%;
+    height: 100%;
+    background-color: var(--gold);
+    animation: scroll-drop 2.2s var(--ease-editorial) infinite;
+  }
+
+  @keyframes scroll-drop {
+    0% { top: -100%; }
+    65%, 100% { top: 100%; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-video__scroll {
+      display: none;
+    }
+
+    .hero-video__title {
+      font-size: clamp(26px, 6.9vw, 38px);
+      line-height: 1.08;
+      max-width: 20ch;
+    }
+
+    .hero-video__kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+    }
+  }
+</style>

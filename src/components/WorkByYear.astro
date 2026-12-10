@@ -1,0 +1,215 @@
+---
+import { Picture, getImage as astroGetImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
+import { getDict, localizePath, tField } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const isDev = import.meta.env.DEV;
+
+const allProjects = await getCollection('projects');
+const realProjects = allProjects.filter((p) => !p.data.placeholder);
+// Strictly real Concorde Events photos only in production; DEV shows preview with clear banner
+const visibleProjects = realProjects.length > 0 ? realProjects : isDev ? allProjects : [];
+
+const years = Array.from(new Set(visibleProjects.map((p) => p.data.year || '[YEAR]')));
+
+const prepared = await Promise.all(
+  visibleProjects.map(async (p) => {
+    const meta = getImage(p.data.coverImage);
+    const full = await astroGetImage({ src: meta, width: 1600, format: 'webp', quality: 86 });
+    return {
+      ...p.data,
+      meta,
+      fullSrc: full.src,
+    };
+  })
+);
+---
+
+{
+  prepared.length > 0 && (
+    <section class="work-section section-pad surface-flow" data-theme-bg="ivory" data-theme-tone="light" data-work-years>
+      <div class="container">
+        <div class="work-head" data-reveal-group>
+          <div>
+            <p class="t-kicker t-bronze" data-reveal>{dict.home.ourWorkKicker}</p>
+            <h2 class="t-h2" data-reveal set:html={dict.home.ourWorkTitle} />
+          </div>
+          <a href={localizePath(ROUTES.ourWork, locale)} class="editorial-link" data-reveal>
+            <span>{dict.home.ourWorkCta}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        {realProjects.length === 0 && isDev && (
+          <p class="t-nav work-dev-note">{dict.home.ourWorkAwaiting}</p>
+        )}
+
+        {years.length > 1 && (
+          <div class="year-tabs" role="tablist">
+            <button type="button" class="year-tab t-nav is-active" data-year-filter="all" aria-selected="true">
+              All
+            </button>
+            {years.map((yr) => (
+              <button type="button" class="year-tab t-nav" data-year-filter={yr} aria-selected="false">
+                {yr}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div class="work-masonry">
+          {prepared.map((proj) => (
+            <article class="work-item" data-work-card data-year={proj.year}>
+              <a
+                href={proj.fullSrc}
+                class="work-media img-frame img-zoom"
+                data-gallery-lightbox
+                data-gallery="our-work"
+                data-glightbox={`title: ${tField(proj.title, locale)}; description: ${tField(proj.place, locale)} · ${tField(proj.type, locale)}`}
+              >
+                <Picture
+                  src={proj.meta}
+                  formats={['avif', 'webp']}
+                  widths={[480, 820]}
+                  sizes="(max-width: 768px) 100vw, 31vw"
+                  alt={tField(proj.alt, locale)}
+                  loading="lazy"
+                  class="work-img"
+                />
+              </a>
+              <div class="work-meta">
+                <h3 class="work-title">{tField(proj.title, locale)}</h3>
+                <p class="t-small t-muted">
+                  {tField(proj.place, locale)} · {tField(proj.type, locale)}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  function initWorkYearTabs() {
+    document.querySelectorAll<HTMLElement>('[data-work-years]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-year-filter]'));
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-work-card]'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const yr = tab.dataset.yearFilter || 'all';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          cards.forEach((c) => {
+            c.hidden = yr !== 'all' && c.dataset.year !== yr;
+          });
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initWorkYearTabs);
+</script>
+
+<style>
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .work-head p {
+    margin-bottom: 10px;
+  }
+
+  .work-dev-note {
+    padding: 12px 16px;
+    border: 1px solid var(--linen);
+    background-color: var(--cream);
+    color: var(--bronze);
+    margin-bottom: 24px;
+  }
+
+  .year-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--linen);
+    padding-bottom: 12px;
+  }
+
+  .year-tab {
+    color: var(--taupe-text);
+    min-height: 40px;
+  }
+
+  .year-tab.is-active {
+    color: var(--espresso);
+    border-bottom: 1.5px solid var(--bronze);
+  }
+
+  .work-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+
+  .work-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .work-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .work-item:nth-child(2n) .work-media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .work-media :global(picture),
+  .work-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  @media (max-width: 900px) {
+    .work-masonry {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .work-masonry {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

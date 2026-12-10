@@ -7,21 +7,22 @@ import { getImage } from '@/lib/images';
 
 interface Props {
   locale: Locale;
-  surface?: 'paper' | 'white';
 }
 
-const { locale, surface = 'paper' } = Astro.props;
+const { locale } = Astro.props;
 const dict = getDict(locale);
 
 const offices = [
   {
     office: SITE.offices.tunisia,
+    imgKey: 'arch-lounge',
     ctaLabel: dict.home.whereCtaTunisia,
     ctaHref: `${localizePath(ROUTES.contact, locale)}?country=tunisia`,
     waUrl: buildWhatsAppUrl('Hello Concorde Events Tunisia, I would like to enquire about an event.', SITE.offices.tunisia.whatsappNumber),
   },
   {
     office: SITE.offices.qatar,
+    imgKey: 'arch-majlis',
     ctaLabel: dict.home.whereCtaQatar,
     ctaHref: `${localizePath(ROUTES.contact, locale)}?country=qatar`,
     waUrl: buildWhatsAppUrl('Hello Concorde Events Qatar, I would like to enquire about an event.', SITE.offices.qatar.whatsappNumber),
@@ -29,24 +30,24 @@ const offices = [
 ];
 ---
 
-<section class={`where-section section-pad surface-${surface}`}>
+<section class="where-section section-pad surface-flow" data-theme-bg="ivory" data-theme-tone="light">
   <div class="container">
     <div class="where-head" data-reveal-group>
-      <p class="t-nav t-muted" data-reveal>{dict.home.whereKicker}</p>
+      <p class="t-kicker t-bronze" data-reveal>{dict.home.whereKicker}</p>
       <h2 class="t-h2" data-reveal set:html={dict.home.whereTitle} />
       <p class="where-intro" data-reveal>{dict.home.whereIntro}</p>
     </div>
 
     <div class="where-grid" data-reveal-group>
       {
-        offices.map(({ office, ctaLabel, ctaHref, waUrl }) => (
-          <article class="office-panel surface-white" data-reveal>
-            <div class="office-media img-frame img-zoom">
+        offices.map(({ office, imgKey, ctaLabel, ctaHref, waUrl }) => (
+          <article class="office-col" data-reveal>
+            <div class="office-media arch-mask img-frame img-zoom" data-clip-reveal>
               <Picture
-                src={getImage(office.imageKey)}
+                src={getImage(imgKey)}
                 formats={['avif', 'webp']}
-                widths={[640, 1000, 1400]}
-                sizes="(max-width: 900px) 100vw, 48vw"
+                widths={[520, 860, 1200]}
+                sizes="(max-width: 820px) 100vw, 44vw"
                 alt={tField(office.imageAlt, locale)}
                 loading="lazy"
                 class="office-img"
@@ -54,7 +55,7 @@ const offices = [
             </div>
 
             <div class="office-body">
-              <p class="t-nav t-muted">{tField(office.city, locale)}</p>
+              <p class="t-kicker t-bronze">{tField(office.city, locale)}</p>
               <h3 class="t-h2 office-name">{tField(office.name, locale)}</h3>
 
               <ul class="office-services">
@@ -66,7 +67,7 @@ const offices = [
                 ))}
               </ul>
 
-              <div class="office-contact t-nav">
+              <div class="office-contact">
                 <a href={`tel:${office.phone.replace(/\s+/g, '')}`}>{office.phoneDisplay}</a>
                 <span aria-hidden="true">·</span>
                 <a href={waUrl} target="_blank" rel="noopener noreferrer">{dict.contact.whatsappDirect}</a>
@@ -88,32 +89,36 @@ const offices = [
 
 <style>
   .where-head {
-    max-width: 680px;
+    max-width: 620px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-bottom: clamp(36px, 4.5vw, 64px);
+    gap: 12px;
+    margin-bottom: clamp(32px, 4vw, 56px);
   }
 
   .where-intro {
-    opacity: 0.8;
+    color: var(--taupe-text);
   }
 
+  /* Open, airy side-by-side layout — no boxed borders */
   .where-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 44px);
+    gap: clamp(36px, 5vw, 84px);
+    align-items: start;
   }
 
-  .office-panel {
+  .office-col {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--border-light);
+    gap: 28px;
   }
 
   .office-media {
-    aspect-ratio: 16 / 10;
-    background-color: var(--stone);
+    aspect-ratio: 4 / 4.6;
+    max-height: 440px;
+    width: 100%;
+    background-color: var(--sand);
   }
 
   .office-media :global(picture),
@@ -124,23 +129,22 @@ const offices = [
   }
 
   .office-body {
-    padding: clamp(24px, 3vw, 40px);
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    flex: 1;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .office-name {
-    font-size: clamp(32px, 3vw, 48px);
+    font-size: clamp(30px, 2.8vw, 44px);
   }
 
   .office-services {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 15px;
-    opacity: 0.84;
+    gap: 8px;
+    color: var(--taupe-text);
+    font-size: 15.5px;
   }
 
   .office-services li {
@@ -149,7 +153,7 @@ const offices = [
   }
 
   .office-services .dash {
-    color: var(--muted);
+    color: var(--bronze);
   }
 
   .office-contact {
@@ -157,22 +161,29 @@ const offices = [
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    color: var(--muted);
-    padding-top: 8px;
+    font-size: 14px;
+    color: var(--espresso);
+    padding-top: 6px;
   }
 
-  .office-contact a {
-    color: var(--ink);
+  .office-contact a:hover {
+    color: var(--bronze);
   }
 
   .office-action {
-    margin-top: auto;
-    padding-top: 8px;
+    margin-top: 4px;
+    color: var(--bronze);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 780px) {
     .where-grid {
       grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .office-media {
+      aspect-ratio: 4 / 4;
+      max-height: 360px;
     }
   }
 </style>

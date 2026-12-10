@@ -1,0 +1,46 @@
+[
+  {
+    "id": "events-dressed",
+    "value": "[NUMBER]+",
+    "placeholder": true,
+    "todoConfirm": true,
+    "label": {
+      "en": "Events dressed",
+      "fr": "Événements habillés",
+      "ar": "مناسبة مُنسَّقة"
+    }
+  },
+  {
+    "id": "pieces-in-stock",
+    "value": "[NUMBER]+",
+    "placeholder": true,
+    "todoConfirm": true,
+    "label": {
+      "en": "Pieces in stock",
+      "fr": "Pièces en stock",
+      "ar": "قطعة في المخزون"
+    }
+  },
+  {
+    "id": "countries",
+    "value": "2",
+    "placeholder": true,
+    "todoConfirm": true,
+    "label": {
+      "en": "Countries · Tunisia & Qatar",
+      "fr": "Pays · Tunisie & Qatar",
+      "ar": "دولتان · تونس وقطر"
+    }
+  },
+  {
+    "id": "years",
+    "value": "[NUMBER]",
+    "placeholder": true,
+    "todoConfirm": true,
+    "label": {
+      "en": "Years of craft",
+      "fr": "Années de savoir-faire",
+      "ar": "سنوات من الخبرة"
+    }
+  }
+]

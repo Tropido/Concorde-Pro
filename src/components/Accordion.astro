@@ -71,33 +71,34 @@ const { items } = Astro.props;
 
 <style>
   .accordion {
-    border-top: 1px solid var(--border-light);
+    border-top: 1px solid var(--linen);
   }
 
   .accordion-item {
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--linen);
   }
 
   .accordion-trigger {
     width: 100%;
+    min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-block: clamp(20px, 2.5vw, 30px);
+    padding-block: clamp(18px, 2.2vw, 26px);
     text-align: start;
-    transition: opacity var(--dur-link) ease;
+    transition: color var(--dur-link) ease;
   }
 
   .accordion-trigger:hover {
-    opacity: 0.78;
+    color: var(--bronze);
   }
 
   .accordion-question {
     font-family: var(--font-display);
-    font-size: clamp(24px, 2.2vw, 34px);
-    font-weight: 300;
-    line-height: 1.15;
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 400;
+    line-height: 1.18;
   }
 
   .accordion-icon {

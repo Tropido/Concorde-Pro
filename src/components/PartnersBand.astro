@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/config/site';
+import { getDict } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const partners = await getCollection('partners');
+---
+
+<!-- Dark moment 2: renders ONLY when real partner logos exist in src/content/partners.json -->
+{
+  partners.length > 0 && (
+    <section class="partners-section section-pad surface-flow" data-theme-bg="umber" data-theme-tone="dark">
+      <div class="container">
+        <p class="t-kicker t-gold partners-kicker">{dict.home.partnersKicker}</p>
+        <p class="t-h2 partners-statement">{dict.home.partnersStatement}</p>
+
+        <div class="partners-marquee" aria-label={dict.home.partnersKicker}>
+          <div class="partners-track">
+            {[...partners, ...partners].map((p) => (
+              <div class="partner-item">
+                <img src={p.data.logo} alt={p.data.name} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .partners-section {
+    background-color: var(--umber);
+    color: var(--ivory);
+  }
+
+  .partners-kicker {
+    margin-bottom: 14px;
+  }
+
+  .partners-statement {
+    max-width: 24ch;
+    margin-bottom: 48px;
+  }
+
+  .partners-marquee {
+    overflow: hidden;
+  }
+
+  .partners-track {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+  }
+
+  .partner-item img {
+    height: 44px;
+    width: auto;
+    opacity: 0.78;
+    filter: brightness(0) invert(1);
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>

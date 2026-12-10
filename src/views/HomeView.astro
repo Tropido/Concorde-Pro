@@ -1,18 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import type { Locale } from '@/config/site';
 import { ROUTES } from '@/config/routes';
 import { getDict, localizePath, tField } from '@/i18n/utils';
+import { getImage } from '@/lib/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HeroStrip from '@/components/HeroStrip.astro';
-import SplitScreen from '@/components/SplitScreen.astro';
+import HeroVideo from '@/components/HeroVideo.astro';
+import ServicesGrid from '@/components/ServicesGrid.astro';
 import StoryTimeline from '@/components/StoryTimeline.astro';
 import CollectionHighlight, { type HighlightItem } from '@/components/CollectionHighlight.astro';
-import ServiceList from '@/components/ServiceList.astro';
-import ProjectCarousel from '@/components/ProjectCarousel.astro';
+import WorkByYear from '@/components/WorkByYear.astro';
+import StyleFinder from '@/components/StyleFinder.astro';
+import PartnersBand from '@/components/PartnersBand.astro';
 import WhereWeWork from '@/components/WhereWeWork.astro';
-import ProcessSlider from '@/components/ProcessSlider.astro';
-import NewsletterBand from '@/components/NewsletterBand.astro';
+import Accordion from '@/components/Accordion.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
 
 interface Props {
   locale: Locale;
@@ -20,11 +23,16 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
+const isDev = import.meta.env.DEV;
 
 const categoriesCol = await getCollection('categories');
-const stylesCol = await getCollection('styles');
 const servicesCol = await getCollection('services');
-const projectsCol = await getCollection('projects');
+const faqCol = await getCollection('faq');
+const figuresCol = await getCollection('figures');
+
+// Hide key-figures row in production while any figure is still a placeholder
+const hasPlaceholderFigure = figuresCol.some((f) => f.data.placeholder);
+const showFigures = !hasPlaceholderFigure || isDev;
 
 const categoryHighlights: HighlightItem[] = categoriesCol.map((c) => ({
   id: c.data.id,
@@ -36,17 +44,7 @@ const categoryHighlights: HighlightItem[] = categoriesCol.map((c) => ({
   alt: tField(c.data.alt, locale),
 }));
 
-const styleHighlights: HighlightItem[] = stylesCol.map((s) => ({
-  id: s.data.id,
-  number: s.data.number,
-  title: tField(s.data.title, locale),
-  href: `${localizePath(ROUTES.collection, locale)}?style=${s.data.id}`,
-  bigImageKey: s.data.image,
-  thumbImageKey: s.data.image,
-  alt: tField(s.data.alt, locale),
-}));
-
-const serviceRows = servicesCol.map((s) => ({
+const serviceItems = servicesCol.map((s) => ({
   slug: s.data.slug,
   number: s.data.number,
   title: s.data.title,
@@ -55,204 +53,268 @@ const serviceRows = servicesCol.map((s) => ({
   alt: s.data.alt,
 }));
 
-const projectTeasers = projectsCol.map((p) => ({
-  slug: p.data.slug,
-  placeholder: p.data.placeholder,
-  ratio: p.data.ratio,
-  title: p.data.title,
-  place: p.data.place,
-  date: p.data.date,
-  coverImage: p.data.coverImage,
-  alt: p.data.alt,
+const faqItems = faqCol.slice(0, 6).map((entry) => ({
+  id: entry.data.id,
+  question: tField(entry.data.question, locale),
+  answer: tField(entry.data.answer, locale).replace(/\s*\[TODO: confirm with client\]/g, ''),
 }));
 
-const land01Alt = {
-  en: 'Outdoor wedding dinner in a Tunisian olive grove at golden hour',
-  fr: "Dîner de mariage en plein air dans une oliveraie tunisienne à l'heure dorée",
-  ar: 'عشاء زفاف في بستان زيتون تونسي عند الساعة الذهبية',
-}[locale];
-
-const highlightAlt = {
-  en: 'Signature event seating set along a candlelit banquet table',
-  fr: 'Assises de réception dorées et velours olive autour d’une table éclairée à la bougie',
-  ar: 'مقاعد استقبال فاخرة حول مائدة مضاءة بالشموع',
+const introImgAlt = {
+  en: 'Sunlit ivory reception lounge with curved cream linen sofa and travertine table',
+  fr: 'Salon de réception baigné de lumière avec canapé en lin crème et table en travertin',
+  ar: 'صالون استقبال مشرق بأريكة كتان عاجية وطاولة ترافرتين',
 }[locale];
 ---
 
-<BaseLayout locale={locale} currentPath={ROUTES.home} overHero={true} loadSplideCss={true}>
-  <!-- 1. Hero auto-scrolling strip -->
-  <HeroStrip locale={locale} />
+<BaseLayout
+  locale={locale}
+  currentPath={ROUTES.home}
+  overHero={true}
+  preloadHeroPoster="/video/hero-reception-poster.jpg"
+  loadLightboxCss={true}
+>
+  <!-- 1. Hero landscape video (Angelo Cappellini style) -->
+  <HeroVideo locale={locale} />
 
-  <!-- 2. "We do things differently" split-screen -->
-  <SplitScreen
-    kicker={dict.home.differentKicker}
-    titleHtml={dict.home.differentTitle}
-    body={dict.home.differentBody}
-    ctaLabel={dict.home.differentCta}
-    ctaHref={localizePath(ROUTES.about, locale)}
-    imageKey="land-01"
-    imageAlt={land01Alt}
-    surface="paper"
-  />
+  <!-- 2. Intro Statement + Overlapping Editorial Frame + Key Figures (Vesta style) -->
+  <section class="intro-section section-pad surface-flow" data-theme-bg="ivory" data-theme-tone="light">
+    <div class="container">
+      <div class="intro-editorial" data-reveal-group>
+        <div class="intro-copy">
+          <p class="t-kicker t-bronze intro-kicker" data-reveal>{dict.home.differentKicker}</p>
+          <h2 class="t-h2 intro-statement" data-reveal set:html={dict.home.introStatement} />
+          <p class="intro-body" data-reveal>{dict.home.introBody}</p>
+          <div class="intro-action" data-reveal>
+            <a href={localizePath(ROUTES.about, locale)} class="editorial-link">
+              <span>{dict.home.introCta}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
 
-  <!-- 3. "From Tunisia to the world" editorial timeline -->
-  <StoryTimeline locale={locale} showCta={true} surface="white" />
+        <div class="intro-media arch-mask img-frame" data-clip-reveal>
+          <Picture
+            src={getImage('arch-lounge')}
+            formats={['avif', 'webp']}
+            widths={[520, 860, 1200]}
+            sizes="(max-width: 900px) 100vw, 40vw"
+            alt={introImgAlt}
+            loading="lazy"
+            class="intro-img"
+          />
+        </div>
+      </div>
 
-  <!-- 4. Signature product highlight split-screen -->
-  <SplitScreen
-    kicker={dict.home.highlightKicker}
-    titleHtml={dict.home.highlightTitle}
-    body={dict.home.highlightBody}
-    ctaLabel={dict.home.highlightCta}
-    ctaHref={localizePath(ROUTES.product('medallion-armchair-olive'), locale)}
-    imageKey="cat-seating-big"
-    imageAlt={highlightAlt}
-    imageRatio="3/4"
-    reverse={true}
-    surface="paper"
-  />
+      {
+        showFigures && (
+          <dl class="figures-row" data-reveal-group>
+            {figuresCol.map((fig) => (
+              <div class="figure-item" data-reveal>
+                <dt class="figure-val">{fig.data.value}</dt>
+                <dd class="t-nav figure-label">{tField(fig.data.label, locale)}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
+  </section>
 
-  <!-- 5. "Our collection" hover-swap split-screen -->
+  <!-- 3. What We Do — 6 Angelo-style services -->
+  <ServicesGrid locale={locale} services={serviceItems} />
+
+  <!-- 4. Our Story: Tunisia -> Qatar (Dark moment 1: --umber) -->
+  <StoryTimeline locale={locale} showCta={true} darkMoment={true} />
+
+  <!-- 5. Furniture Rental Collection (Light & compact) -->
   <CollectionHighlight
+    kicker={dict.home.collectionKicker}
     headingHtml={dict.home.collectionTitle}
     ctaLabel={dict.home.collectionCta}
     items={categoryHighlights}
   />
 
-  <!-- 6. Dark statement module on --ink -->
-  <section class="dark-statement section-pad surface-ink">
-    <div class="container dark-statement__inner" data-reveal-group>
-      <h2 class="t-hero dark-statement__title" data-reveal set:html={dict.home.darkStatement} />
-      <p class="dark-statement__body" data-reveal>{dict.home.darkBody}</p>
-      <div data-reveal>
-        <a href={localizePath(ROUTES.collection, locale)} class="editorial-link">
-          <span>{dict.home.darkCta}</span>
+  <!-- 6. Our Work, year by year (real photos only in prod) -->
+  <WorkByYear locale={locale} />
+
+  <!-- 7. Find Your Style (Vesta-style interactive full-width band) -->
+  <StyleFinder locale={locale} />
+
+  <!-- 8. Partners & Clients (Dark moment 2 — hidden until real partner logos exist) -->
+  <PartnersBand locale={locale} />
+
+  <!-- 9. Where We Work — Tunisia & Qatar with arched portraits -->
+  <WhereWeWork locale={locale} />
+
+  <!-- 10. FAQ Accordion -->
+  <section class="faq-section section-pad surface-flow" data-theme-bg="ivory" data-theme-tone="light">
+    <div class="container faq-split" data-reveal-group>
+      <div class="faq-head" data-reveal>
+        <p class="t-kicker t-bronze">{dict.home.faqKicker}</p>
+        <h2 class="t-h2" set:html={dict.home.faqTitle} />
+        <a href={localizePath(ROUTES.faq, locale)} class="editorial-link faq-more">
+          <span>{dict.nav.faq}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- 7. Editorial Services list -->
-  <ServiceList locale={locale} services={serviceRows} surface="paper" />
-
-  <!-- 8. "Styles & inspiration" second collection-highlight -->
-  <CollectionHighlight
-    headingHtml={dict.home.stylesTitle}
-    ctaLabel={dict.home.stylesCta}
-    items={styleHighlights}
-    reverse={true}
-  />
-
-  <!-- 9. Portfolio teaser horizontal drag carousel -->
-  <ProjectCarousel locale={locale} projects={projectTeasers} />
-
-  <!-- 10. "Where we work" — Tunisia & Qatar side-by-side panels -->
-  <WhereWeWork locale={locale} surface="white" />
-
-  <!-- 11. "How it works" 4-step process slider -->
-  <ProcessSlider locale={locale} />
-
-  <!-- 12. Professionals band on --ink -->
-  <section class="pro-band section-pad surface-ink">
-    <div class="container pro-band__grid" data-reveal-group>
-      <div>
-        <p class="t-nav pro-band__kicker" data-reveal>{dict.home.proKicker}</p>
-        <h2 class="t-h2 pro-band__title" data-reveal set:html={dict.home.proTitle} />
-      </div>
-      <div class="pro-band__right">
-        <p class="pro-band__body" data-reveal>{dict.home.proBody}</p>
-        <div data-reveal>
-          <a href={localizePath(ROUTES.professionals, locale)} class="editorial-link">
-            <span>{dict.home.proCta}</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+      <div class="faq-body" data-reveal>
+        <Accordion items={faqItems} />
       </div>
     </div>
   </section>
 
-  <!-- 13. Newsletter band on --stone -->
-  <NewsletterBand locale={locale} />
-
-  <!-- 14. Final CTA (aligned strictly on the shared .container grid) -->
-  <section class="final-cta section-pad surface-paper">
-    <div class="container final-cta__grid" data-reveal-group>
-      <h2 class="t-hero final-cta__title" data-reveal set:html={dict.home.finalCtaTitle} />
-      <div class="final-cta__action" data-reveal>
-        <a href={localizePath(ROUTES.contact, locale)} class="btn-solid">
-          <span>{dict.home.finalCtaButton}</span>
-          <span aria-hidden="true">→</span>
-        </a>
+  <!-- 11. Request Information (Angelo-style inline form on sand) -->
+  <section class="request-section section-pad surface-flow" data-theme-bg="sand" data-theme-tone="light">
+    <div class="container request-grid" data-reveal-group>
+      <div class="request-head" data-reveal>
+        <p class="t-kicker t-bronze">{dict.home.requestKicker}</p>
+        <h2 class="t-h2" set:html={dict.home.requestTitle} />
+        <p class="request-intro">{dict.home.requestIntro}</p>
+      </div>
+      <div class="request-form-col" data-reveal>
+        <QuoteForm locale={locale} mode="standard" includeSelection={true} />
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .dark-statement__inner {
-    max-width: 960px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(22px, 3vw, 36px);
-  }
-
-  .dark-statement__title {
-    max-width: 18ch;
-  }
-
-  .dark-statement__body {
-    max-width: 56ch;
-    opacity: 0.78;
-  }
-
-  .pro-band__grid {
+  /* Anti-boxy overlapping editorial composition */
+  .intro-editorial {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(32px, 5vw, 80px);
-    align-items: end;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
   }
 
-  .pro-band__kicker {
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
-
-  .pro-band__title {
-    max-width: 17ch;
-  }
-
-  .pro-band__right {
+  .intro-copy {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 28px;
+    gap: 22px;
   }
 
-  .pro-band__body {
-    opacity: 0.8;
+  @media (min-width: 961px) {
+    .intro-copy {
+      margin-inline-end: -64px;
+      padding-block: 24px;
+    }
+
+    .intro-statement {
+      background-color: transparent;
+      max-width: 20ch;
+    }
+  }
+
+  .intro-body {
     max-width: 48ch;
+    color: var(--taupe-text);
   }
 
-  .final-cta__grid {
+  .intro-action {
+    color: var(--bronze);
+  }
+
+  .intro-media {
+    aspect-ratio: 3 / 4;
+    max-height: 580px;
+    width: 100%;
+    background-color: var(--sand);
+  }
+
+  .intro-media :global(picture),
+  .intro-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Vesta-style key figures row */
+  .figures-row {
+    margin: clamp(48px, 6vw, 88px) 0 0;
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--linen);
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(24px, 5vw, 80px);
-    align-items: end;
-    padding-block: clamp(16px, 2.5vw, 36px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  .final-cta__action {
+  .figure-item {
     display: flex;
-    justify-content: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
-  @media (max-width: 860px) {
-    .pro-band__grid,
-    .final-cta__grid {
+  .figure-val {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 3.4vw, 52px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--espresso);
+  }
+
+  .figure-label {
+    margin: 0;
+    color: var(--taupe-text);
+  }
+
+  /* FAQ split */
+  .faq-split {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .faq-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .faq-more {
+    margin-top: 8px;
+    color: var(--bronze);
+  }
+
+  /* Inline Request Information */
+  .request-grid {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .request-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .request-intro {
+    color: var(--taupe-text);
+    max-width: 44ch;
+  }
+
+  @media (max-width: 960px) {
+    .intro-editorial,
+    .faq-split,
+    .request-grid {
       grid-template-columns: 1fr;
+    }
+
+    /* Stack image-first on mobile */
+    .intro-media {
+      order: -1;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+    }
+
+    .figures-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

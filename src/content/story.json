@@ -11,15 +11,16 @@
       "ar": "البدايات في تونس"
     },
     "body": {
-      "en": "Concorde Events opened in Tunis in [YEAR] with a focused collection of [NUMBER] signature pieces and a simple ambition: bring interior-architecture standards to event furniture hire.",
+      "en": "Concorde Events opened in Tunis in [YEAR] with a focused collection of [NUMBER] signature pieces and a clear ambition: bring interior-architecture standards to event furniture hire.",
       "fr": "Concorde Events voit le jour à Tunis en [YEAR] avec une première collection de [NUMBER] pièces choisies et une ambition claire : apporter l'exigence de l'architecture intérieure à la location événementielle.",
       "ar": "انطلقت كونكورد إيفنتس من تونس العاصمة سنة [YEAR] بمجموعة أولى تضم [NUMBER] قطعة مختارة وطموح واضح: إدخال معايير العمارة الداخلية إلى كراء أثاث الفعاليات."
     },
-    "image": "service-location",
+    "image": "land-03",
+    "videoId": "story-tunis",
     "alt": {
-      "en": "Curated furniture vignette of olive velvet armchairs and brass side tables in our showroom",
-      "fr": "Sélection de fauteuils en velours olive et tables en laiton dans notre showroom",
-      "ar": "تشكيلة مختارة من كراسي المخمل الزيتوني والطاولات النحاسية في قاعة العرض"
+      "en": "Sunlit white and blue courtyard in Sidi Bou Said dressed with reception lounges",
+      "fr": "Cour blanche et bleue de Sidi Bou Saïd aménagée pour une réception",
+      "ar": "فناء مشرق في سيدي بوسعيد مجهز بصالونات استقبال"
     }
   },
   {
@@ -39,6 +40,7 @@
       "ar": "من قمرت وسيدي بوسعيد إلى الحمامات وسوسة وجربة وتوزر، رافقت ورشتنا وأسطولنا [NUMBER] حفل زفاف واستقبال خاص وفعالية مهنية عبر البلاد."
     },
     "image": "land-01",
+    "videoId": "hero-reception",
     "alt": {
       "en": "Outdoor wedding dinner set under Tunisian olive trees at golden hour",
       "fr": "Dîner de mariage dressé sous les oliviers tunisiens à l'heure dorée",
@@ -61,11 +63,12 @@
       "fr": "Dès [YEAR], wedding planners, hôtels de luxe et agences internationales font appel à Concorde Events au-delà des frontières, nous confiant [NUMBER] réceptions et galas internationaux.",
       "ar": "منذ سنة [YEAR]، دعا منظمو الأعراس والفنادق الراقية والوكالات الدولية كونكورد إيفنتس لتنفيذ [NUMBER] مشروعاً دولياً وحفل استقبال خارج الحدود."
     },
-    "image": "land-04",
+    "image": "land-qatar-01",
+    "videoId": "hero-doha",
     "alt": {
-      "en": "Grand ballroom gala setup with brushed gold chairs, ivory linen and crystal chandeliers",
-      "fr": "Grande salle de gala avec chaises dorées, lin ivoire et lustres en cristal",
-      "ar": "قاعة احتفالات كبرى بكراسي ذهبية ومفارش عاجية وثريات كريستال"
+      "en": "Luxury rooftop terrace reception in Doha at blue hour overlooking the West Bay skyline",
+      "fr": "Réception sur une terrasse à Doha à l'heure bleue face à la skyline de West Bay",
+      "ar": "استقبال فاخر على تراس في الدوحة عند الغسق مع إطلالة على الخليج الغربي"
     }
   },
   {
@@ -85,10 +88,11 @@
       "ar": "في سنة [YEAR]، افتتحت كونكورد إيفنتس حضورها في الدوحة لمرافقة حفلات الزفاف والمجالس الخاصة والفعاليات الكبرى في قطر بنفس الدقة والحرفية."
     },
     "image": "land-qatar-02",
+    "videoId": "story-desert",
     "alt": {
-      "en": "Sunset desert lounge dinner set on layered woven rugs with floor cushions and brass lanterns",
-      "fr": "Salon et dîner dans les dunes au coucher du soleil sur tapis tissés et lanternes en laiton",
-      "ar": "جلسة وعشاء صحراوي عند الغروب على سجاد منسوج وفوانيس نحاسية"
+      "en": "Luxury desert majlis lounge at sunset near Doha with low ivory seating and brass lanterns",
+      "fr": "Salon majlis dans le désert près de Doha au coucher du soleil",
+      "ar": "مجلس صحراوي فاخر بالقرب من الدوحة عند الغروب"
     }
   }
 ]
