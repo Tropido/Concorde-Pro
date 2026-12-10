@@ -35,9 +35,11 @@
 
     { "source": "/services/location-de-mobilier", "destination": "/services/furniture-hire", "statusCode": 301 },
     { "source": "/services/design-scenographie", "destination": "/services/event-design-scenography", "statusCode": 301 },
-    { "source": "/services/livraison-installation-reprise", "destination": "/services/delivery-setup-collection", "statusCode": 301 },
+    { "source": "/services/livraison-installation-reprise", "destination": "/services/furniture-hire", "statusCode": 301 },
+    { "source": "/services/delivery-setup-collection", "destination": "/services/furniture-hire", "statusCode": 301 },
     { "source": "/services/sur-mesure-personnalisation", "destination": "/services/bespoke-customisation", "statusCode": 301 },
-    { "source": "/services/accompagnement-professionnels", "destination": "/services/trade-corporate-support", "statusCode": 301 },
+    { "source": "/services/accompagnement-professionnels", "destination": "/services/hospitality-contract", "statusCode": 301 },
+    { "source": "/services/trade-corporate-support", "destination": "/services/hospitality-contract", "statusCode": 301 },
 
     { "source": "/produit/chaise-napoleon-doree", "destination": "/product/napoleon-chair-gold", "statusCode": 301 },
     { "source": "/produit/chaise-fantome-cristal", "destination": "/product/crystal-ghost-chair", "statusCode": 301 },

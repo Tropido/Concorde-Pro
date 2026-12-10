@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import type { Locale } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 import { getDict, localizePath } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ServiceList from '@/components/ServiceList.astro';
+import ServicesGrid from '@/components/ServicesGrid.astro';
 
 interface Props {
   locale: Locale;
@@ -13,7 +14,7 @@ const { locale } = Astro.props;
 const dict = getDict(locale);
 const servicesCol = await getCollection('services');
 
-const rows = servicesCol.map((s) => ({
+const items = servicesCol.map((s) => ({
   slug: s.data.slug,
   number: s.data.number,
   title: s.data.title,
@@ -25,27 +26,27 @@ const rows = servicesCol.map((s) => ({
 
 <BaseLayout
   locale={locale}
-  currentPath="/services"
+  currentPath={ROUTES.services}
   title={dict.nav.services}
   description={dict.services.intro}
 >
-  <section class="page-hero surface-paper">
+  <section class="page-hero surface-ivory">
     <div class="container">
-      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.services.kicker}</p>
-      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.services.title} />
+      <p class="t-kicker page-hero__kicker" data-hero-enter>{dict.services.kicker}</p>
+      <h1 class="t-display page-hero__title" data-hero-enter set:html={dict.services.title} />
       <p class="page-hero__intro" data-hero-enter>{dict.services.intro}</p>
     </div>
   </section>
 
-  <ServiceList locale={locale} services={rows} surface="white" />
+  <ServicesGrid locale={locale} services={items} />
 
-  <section class="section-pad surface-ink">
+  <section class="section-pad surface-ivory">
     <div class="container svc-cta" data-reveal-group>
       <h2 class="t-h2" data-reveal>{dict.services.ctaTitle}</h2>
       <div data-reveal>
-        <a href={localizePath('/contact', locale)} class="editorial-link">
+        <a href={localizePath(ROUTES.contact, locale)} class="btn-solid">
           <span>{dict.services.ctaButton}</span>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

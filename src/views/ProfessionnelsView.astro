@@ -29,7 +29,7 @@ const proImgAlt = {
   description={dict.pro.intro}
   loadSplideCss={true}
 >
-  <section class="page-hero page-hero--dark">
+  <section class="page-hero surface-sand">
     <div class="container">
       <p class="t-nav page-hero__kicker" data-hero-enter>{dict.pro.kicker}</p>
       <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.pro.title} />
@@ -37,11 +37,11 @@ const proImgAlt = {
     </div>
   </section>
 
-  <!-- Wide Warehouse / Pro Logistics Visual -->
+  <!-- Wide Hospitality & Contract Visual -->
   <section class="pro-visual">
     <div class="pro-visual-frame" data-clip-reveal>
       <Picture
-        src={getImage('land-08')}
+        src={getImage('svc-hospitality')}
         formats={['avif', 'webp']}
         widths={[768, 1280, 1800]}
         sizes="100vw"
@@ -120,7 +120,7 @@ const proImgAlt = {
   .pro-benefit__title {
     font-family: var(--font-display);
     font-size: clamp(26px, 2.4vw, 36px);
-    font-weight: 300;
+    font-weight: 400;
   }
 
   .pro-benefit__body {

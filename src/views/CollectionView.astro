@@ -284,21 +284,24 @@ const finishFamilies = [
 
   .chip {
     flex-shrink: 0;
-    padding: 8px 14px;
-    border: 1px solid var(--border-light);
-    color: var(--ink);
+    min-height: 40px;
+    padding: 6px 2px;
+    margin-inline-end: 18px;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    color: var(--taupe-text);
     background-color: transparent;
-    transition: background-color var(--dur-link) ease, color var(--dur-link) ease, border-color var(--dur-link) ease;
+    transition: color var(--dur-link) ease, border-color var(--dur-link) ease;
   }
 
   .chip:hover {
-    border-color: var(--ink);
+    color: var(--espresso);
   }
 
   .chip.is-active {
-    background-color: var(--ink);
-    color: var(--white);
-    border-color: var(--ink);
+    background-color: transparent;
+    color: var(--espresso);
+    border-bottom-color: var(--bronze);
   }
 
   .filter-meta {

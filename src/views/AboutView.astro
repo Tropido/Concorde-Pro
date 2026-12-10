@@ -5,6 +5,7 @@ import { getDict, localizePath } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SplitScreen from '@/components/SplitScreen.astro';
 import StoryTimeline from '@/components/StoryTimeline.astro';
+import PartnersBand from '@/components/PartnersBand.astro';
 import WhereWeWork from '@/components/WhereWeWork.astro';
 
 interface Props {
@@ -33,10 +34,10 @@ const workshopAlt = {
   title={dict.nav.about}
   description={dict.about.intro}
 >
-  <section class="page-hero surface-paper">
+  <section class="page-hero surface-ivory">
     <div class="container">
-      <p class="t-nav page-hero__kicker" data-hero-enter>{dict.about.kicker}</p>
-      <h1 class="t-hero page-hero__title" data-hero-enter set:html={dict.about.title} />
+      <p class="t-kicker page-hero__kicker" data-hero-enter>{dict.about.kicker}</p>
+      <h1 class="t-display page-hero__title" data-hero-enter set:html={dict.about.title} />
       <p class="page-hero__intro" data-hero-enter>{dict.about.intro}</p>
     </div>
   </section>
@@ -52,13 +53,13 @@ const workshopAlt = {
   />
 
   <!-- Full Story Timeline from story.json -->
-  <StoryTimeline locale={locale} showCta={false} surface="paper" />
+  <StoryTimeline locale={locale} showCta={false} darkMoment={true} />
 
   <!-- Why International Clients Trust Us -->
-  <section class="section-pad surface-white">
+  <section class="section-pad surface-flow" data-theme-bg="ivory" data-theme-tone="light">
     <div class="container trust-grid" data-reveal-group>
       <div>
-        <p class="t-nav t-muted trust-kicker" data-reveal>{dict.about.trustKicker}</p>
+        <p class="t-kicker t-bronze trust-kicker" data-reveal>{dict.about.trustKicker}</p>
         <h2 class="t-h2" data-reveal set:html={dict.about.trustTitle} />
       </div>
       <div class="trust-body" data-reveal>
@@ -67,14 +68,14 @@ const workshopAlt = {
     </div>
   </section>
 
-  <section class="section-pad surface-ink">
+  <section class="section-pad surface-sand">
     <div class="container" data-reveal-group>
       <h2 class="t-h2 about-values-head" data-reveal set:html={dict.about.valuesTitle} />
       <div class="about-values" data-reveal>
         {
           dict.about.values.map((val, idx) => (
             <div class="about-value">
-              <span class="t-nav t-muted">0{idx + 1}</span>
+              <span class="t-nav t-bronze">0{idx + 1}</span>
               <h3 class="about-value__title">{val.title}</h3>
               <p class="about-value__body">{val.body}</p>
             </div>
@@ -84,7 +85,9 @@ const workshopAlt = {
     </div>
   </section>
 
-  <WhereWeWork locale={locale} surface="paper" />
+  <PartnersBand locale={locale} />
+
+  <WhereWeWork locale={locale} />
 
   <SplitScreen
     titleHtml={dict.about.workshopTitle}
@@ -113,7 +116,7 @@ const workshopAlt = {
   .trust-body p {
     font-family: var(--font-display);
     font-size: clamp(24px, 2.2vw, 32px);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.32;
   }
 
@@ -128,7 +131,7 @@ const workshopAlt = {
   }
 
   .about-value {
-    border-top: 1px solid var(--border-dark);
+    border-top: 1px solid var(--linen);
     padding-top: 24px;
     display: flex;
     flex-direction: column;
@@ -138,11 +141,11 @@ const workshopAlt = {
   .about-value__title {
     font-family: var(--font-display);
     font-size: clamp(26px, 2.4vw, 36px);
-    font-weight: 300;
+    font-weight: 400;
   }
 
   .about-value__body {
-    opacity: 0.78;
+    color: var(--taupe-text);
   }
 
   @media (max-width: 860px) {
