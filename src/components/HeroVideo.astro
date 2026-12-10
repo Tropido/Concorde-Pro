@@ -9,10 +9,18 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDict(locale);
+
+/**
+ * Preview YouTube background video ID requested for the landing hero banner.
+ * NOTE (TODO before commercial launch): `eaIopb53EvE` is a third-party YouTube commercial
+ * ("Homestyle Exclusive" by Paris studio) embedded via youtube-nocookie.com for demo purposes.
+ * Replace with Concorde Events' own footage (or set to '' to fall back to /video/hero-reception.*).
+ */
+const HERO_YOUTUBE_ID = 'eaIopb53EvE';
 ---
 
 <section class="hero-video" aria-label={dict.home.heroKicker}>
-  <!-- LCP poster image renders immediately while video streams cleanly -->
+  <!-- LCP poster image renders immediately while the background video loads cleanly -->
   <img
     src="/video/hero-reception-poster.jpg"
     alt={dict.home.heroKicker}
@@ -24,19 +32,29 @@ const dict = getDict(locale);
     class="hero-video__poster"
   />
 
-  <video
-    class="hero-video__media"
-    data-hero-video
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    poster="/video/hero-reception-poster.jpg"
-    aria-hidden="true"
-  >
-    <source src="/video/hero-reception.webm" type="video/webm" />
-    <source src="/video/hero-reception.mp4" type="video/mp4" />
-  </video>
+  {
+    HERO_YOUTUBE_ID ? (
+      <div
+        class="hero-video__yt-wrap"
+        data-hero-yt={HERO_YOUTUBE_ID}
+        aria-hidden="true"
+      />
+    ) : (
+      <video
+        class="hero-video__media"
+        data-hero-video
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/video/hero-reception-poster.jpg"
+        aria-hidden="true"
+      >
+        <source src="/video/hero-reception.webm" type="video/webm" />
+        <source src="/video/hero-reception.mp4" type="video/mp4" />
+      </video>
+    )
+  }
 
   <div class="hero-video__scrim" aria-hidden="true"></div>
 
@@ -61,12 +79,57 @@ const dict = getDict(locale);
 
 <script>
   function initHeroVideo() {
-    const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-    if (!video) return;
-
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const saveData = Boolean(navConn?.saveData);
+
+    // 1. YouTube background embed mode (injected post-load so LCP stays instant & reduced-motion/save-data stays still)
+    const ytWrap = document.querySelector<HTMLElement>('[data-hero-yt]');
+    if (ytWrap) {
+      if (reduced || saveData || ytWrap.dataset.mounted === '1') return;
+      const ytId = ytWrap.dataset.heroYt;
+      if (!ytId) return;
+      ytWrap.dataset.mounted = '1';
+
+      const params = new URLSearchParams({
+        autoplay: '1',
+        mute: '1',
+        loop: '1',
+        playlist: ytId,
+        controls: '0',
+        playsinline: '1',
+        rel: '0',
+        modestbranding: '1',
+        iv_load_policy: '3',
+        disablekb: '1',
+        fs: '0',
+      });
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?${params.toString()}`;
+      iframe.title = 'Concorde Events ambient showcase video';
+      iframe.className = 'hero-video__yt-frame';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.tabIndex = -1;
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.addEventListener(
+        'load',
+        () => {
+          window.setTimeout(() => {
+            ytWrap.classList.add('is-playing');
+          }, 2200);
+        },
+        { once: true }
+      );
+
+      ytWrap.appendChild(iframe);
+      return;
+    }
+
+    // 2. Self-hosted <video> fallback mode
+    const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+    if (!video) return;
 
     if (reduced || saveData) {
       video.pause();
@@ -75,11 +138,14 @@ const dict = getDict(locale);
     }
 
     const playSmooth = () => {
-      video.play().then(() => {
-        video.classList.add('is-playing');
-      }).catch(() => {
-        // Poster remains visible gracefully if browser blocks autoplay
-      });
+      video
+        .play()
+        .then(() => {
+          video.classList.add('is-playing');
+        })
+        .catch(() => {
+          // Poster remains visible gracefully if browser blocks autoplay
+        });
     };
 
     if (video.readyState >= 2) {
@@ -131,6 +197,33 @@ const dict = getDict(locale);
 
   .hero-video__media.is-playing {
     opacity: 1;
+  }
+
+  /* Full-bleed 16:9 YouTube cover container: zero letterboxing on ultrawide or portrait phones */
+  .hero-video__yt-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+    filter: sepia(8%) contrast(1.02) saturate(0.94);
+  }
+
+  .hero-video__yt-wrap.is-playing {
+    opacity: 1;
+  }
+
+  .hero-video__yt-wrap :global(.hero-video__yt-frame) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100vw, 177.78vh);
+    height: max(100vh, 56.25vw);
+    border: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1.14);
   }
 
   @keyframes hero-settle {
