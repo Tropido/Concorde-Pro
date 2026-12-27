@@ -132,7 +132,7 @@ export const SITE = {
     companyName: 'Concorde Events SARL', // TODO: confirm with client
     matriculeFiscal: '0000000/A/M/000', // TODO: confirm with client
     rne: 'B01000002026', // TODO: confirm with client
-    hosting: 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA', // TODO: confirm with client
+    hosting: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA',
   },
 
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '', // TODO: confirm with client
