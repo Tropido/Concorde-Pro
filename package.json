@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate:media": "node scripts/generate-media.mjs"
+    "generate:media": "node scripts/generate-media.mjs",
+    "cf:preview": "astro build && wrangler dev",
+    "cf:deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@google/genai": "^0.14.0",
-    "ffmpeg-static": "^5.2.0"
+    "ffmpeg-static": "^5.2.0",
+    "wrangler": "^4.177.0"
   }
 }
